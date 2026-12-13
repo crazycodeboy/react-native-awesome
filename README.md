@@ -166,6 +166,7 @@ React Native Awesome 汇集了各类react-native学习资料、工具、组件�
 * [react-native-nba-app](https://github.com/wwayne/react-native-nba-app)：This is why we play。
 * [react-native-gitosc](http://git.oschina.net/rplees/react-native-gitosc)：使用React Native重写的OSChina的Git@OSC客户端。
 * [reading](https://github.com/attentiveness/reading)：iReading App。
+* [Waifu Deck](https://github.com/fancydirty/waifu-deck)：基于 Expo 与 React Native 构建的开源二次元插画滑卡发现与客户端端到端加密多云同步画廊 App。
 
 
 ## 组件  
@@ -173,6 +174,7 @@ React Native Awesome 汇集了各类react-native学习资料、工具、组件�
 ### UI
 
 - [react-native-vector-icons ★2281](https://github.com/oblador/react-native-vector-icons)：用于 React Native的可定制的图标资源库，支持 NavBar/TabBar, image source 以及样式。
+- [react-native-text-avatar](https://github.com/hicay/react-native-text-avatar)：类似 Gmail 的首字母头像组件，根据姓名生成稳定的颜色，支持多种形状和深色模式，无原生代码，支持 Expo。
 
 ### Navigation  
 
@@ -226,11 +228,13 @@ React Native Awesome 汇集了各类react-native学习资料、工具、组件�
 
 * [NativeBase](https://github.com/GeekyAnts/NativeBase)：一款融合了ES6用于在React Native上创建创建高质量的Android&iOS APP的框架。
 * [tcomb-form-native](https://github.com/gcanti/tcomb-form-native)：强大的表单处理控件，支持 JSON 模式，可插拔的外观和感觉。
+* [Teaset](https://github.com/rilyu/teaset)：一款React Native UI框架，提供20+纯JS组件，可与React Native已有组件无缝组合使用，专注于内容展示与操作控制。
 
 ## 库
 
 * [react-native-launch-image](https://github.com/reactnativecn/react-native-launch-image)：用在React Native上手动关闭iOS启动界面（Launch Screen）的工具。[详细说明](http://reactnative.cn/post/2199)  
 * [RNShareSDK](https://github.com/kengsir/RNShareSDK)：一款基于原生平台ShareSDK的ReactNative插件,方便RN开发者集成各大社交平台的分享和授权功能。
+* [react-native-agora](https://github.com/syanbo/react-native-agora): 基于声网音视频SDK封装的React Native模块，方便RN开发者可以轻松集成WebRTC功能，实现电话会议，视频会议，直播等功能。
 
 
 ## 工具
