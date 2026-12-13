@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="docs/art/cover-small.webp">
-    <img src="docs/art/cover.webp" width="76%" alt="React Native Awesome · CrazyCodeBoy 的中文开发指南">
+    <img src="docs/art/cover.webp" width="76%" alt="React Native Awesome · 学习资源精选仓库">
   </picture>
 </p>
 
@@ -11,91 +11,372 @@
   <a href="README.en.md"><img src="docs/art/badges/english.svg" alt="English" height="19"></a>
 </p>
 
-<p align="center"><strong>按功能找组件，读真实项目源码</strong></p>
+<p align="center"><strong>React Native 学习资源精选仓库</strong><br>汇聚知识，分享精华</p>
 
 <a name="目录"></a><a name="资源目录"></a>
 
-<p align="center">
-  <a href="#组件选型"><strong>🧩选组件</strong></a> <a href="#新建应用"><strong>🚀跑示例</strong></a> <a href="#升级旧项目"><strong>🛠换旧库</strong></a>
-</p>
+**[组件](#组件)**　[导航](#底部导航) · [列表](#长列表) · [轮播](#翻页与轮播) · [侧滑](#侧滑删除) · [UI](#ui) · [表单](#输入与表单) · [弹框](#弹框与提示) · [富文本](#文字与富文本) · [音视频](#音视频) · [图片](#照片与相机) · [图标](#图标与样式) · [启动屏](#启动屏) · [动画](#动画与手势) · [地图](#地图与定位) · [图表](#图表与绘图)
 
-<p align="center">
-  <a href="#底部导航">底部导航</a> · <a href="#长列表">长列表</a> · <a href="#侧滑删除">侧滑删除</a><br>
-  <a href="#照片与相机">选照片</a> · <a href="#本地存储">本地存储</a> · <a href="#弹框与提示">弹框提示</a>
-</p>
+**开发**　[框架](#框架) · [工具](#工具) · [跨端](#跨端开发) · [网络](#网络与状态管理) · [库](#库) · [存储](#本地存储) · [通知](#通知与分享) · [设备](#设备与权限) · [开源 App](#开源-app)
 
-<p align="center">
-  <a href="#开源-app">开源 App</a> · <a href="#作者专栏"><strong>作者专栏</strong></a> · <a href="#源码挑战">源码挑战</a><br>
-  <a href="docs/field-guide.md">10 个练习</a> · <a href="docs/collection.md">历年资料 120 条</a>
-</p>
+**学习**　[网站](#资源网站) · [教程](#教程) · [视频](#视频) · [新闻](#新闻与讨论) · [作者专栏](#作者专栏) · [下载](#资源下载) · [历年资料 120 条](docs/collection.md)
 
-> **2026.12**　[周末去哪儿？](#新建应用) 选中一个地点，把列表倒过来。高亮还在原来的地点吗？
+**[实践](#实战练习)**　[10 个练习](docs/field-guide.md) · [示例](#新建应用) · [源码挑战](#源码挑战) · [AI 辅助](#ai-辅助开发) · [选型](#组件选型) · [升级](#升级旧项目) · [调试发布](#调试与发布)
 
-<a name="组件"></a><a name="ui"></a><a name="框架"></a><a name="库"></a>
+## 组件
 
-## 组件选型
+查内置能力看[核心组件与 API](https://reactnative.dev/docs/components-and-apis)。选第三方库时，可用 [React Native Directory](https://reactnative.directory/) 查平台支持，再看[接入步骤](https://reactnative.dev/docs/libraries)。标有「早期」或「已归档」的条目供阅读旧项目时参考。
 
-用 [React Native Directory](https://reactnative.directory/) 查平台支持，接入后按[集成指南](https://reactnative.dev/docs/libraries)在目标设备上验证。
+<a name="ui"></a><a name="material-design"></a>
+
+### UI 组件库
+
+- [React Native Paper](https://oss.callstack.com/react-native-paper/) · Material Design 按钮、卡片和对话框
+- [React Native Elements](https://github.com/react-native-elements/react-native-elements) · 头像、搜索框、徽标等通用控件
+- [Wix UI Lib](https://github.com/wix/react-native-ui-lib) · 用统一的颜色和排版搭建界面
+- [Tamagui](https://github.com/tamagui/tamagui) · 在移动端和 Web 共享组件与主题
+- **早期 Material 组件**　[mrn](https://github.com/binggg/mrn) · [react-native-material-design（已归档）](https://github.com/invertase/react-native-material-design)
+
+### 图标与样式
+
+- [react-native-vector-icons](https://github.com/oblador/react-native-vector-icons) · 按图标集查找导航栏和标签栏图标
+- **文字头像**　[react-native-text-avatar](https://github.com/hicay/react-native-text-avatar/blob/08bdea871da75e7eba7f71794fe0c31fc7ad2c10/src/initials.ts) · [姓名与 emoji 测试](https://github.com/hicay/react-native-text-avatar/blob/08bdea871da75e7eba7f71794fe0c31fc7ad2c10/src/__tests__/initials.test.ts)
+- **样式与主题**　[NativeWind](https://github.com/nativewind/nativewind) · [Restyle](https://github.com/Shopify/restyle) · [useColorScheme](https://reactnative.dev/docs/usecolorscheme)
+- **字体与渐变**　[Expo Font](https://docs.expo.dev/versions/latest/sdk/font/) · [LinearGradient](https://docs.expo.dev/versions/latest/sdk/linear-gradient/)
+- **安全区域与状态栏**　[Safe Area Context](https://github.com/AppAndFlow/react-native-safe-area-context) · [StatusBar](https://reactnative.dev/docs/statusbar)
 
 <a name="navigation"></a><a name="tablayout"></a>
 
 ### 底部导航
 
-想在「首页」与「收藏」之间切换？先看应用里谁在管理页面。
+- **Expo 文件路由**　[Expo Router](https://docs.expo.dev/router/introduction/) · [Stack](https://docs.expo.dev/router/advanced/stack/) · [Tabs](https://docs.expo.dev/router/advanced/tabs/) · [Native tabs](https://docs.expo.dev/router/advanced/native-tabs/)
+- **React Navigation**　[入门](https://reactnavigation.org/docs/getting-started/) · [Native Stack](https://reactnavigation.org/docs/native-stack-navigator/) · [Bottom Tabs](https://reactnavigation.org/docs/bottom-tab-navigator/) · [Material Top Tabs](https://reactnavigation.org/docs/material-top-tab-navigator/) · [Drawer](https://reactnavigation.org/docs/drawer-navigator/)
+- **深链与参数**　[Linking](https://reactnative.dev/docs/linking) · [链接配置](https://reactnavigation.org/docs/configuring-links/) · [路由参数](https://docs.expo.dev/router/reference/url-parameters/)
+- [react-native-screens](https://github.com/software-mansion/react-native-screens) · 导航中的原生屏幕容器
+- **早期路由与导航栏**　[react-native-router-flux](https://github.com/aksonov/react-native-router-flux) · [react-native-navbar](https://github.com/Kureev/react-native-navbar)
+- **早期标签栏**　[react-native-tab-navigator](https://github.com/ptomasroos/react-native-tab-navigator) · [react-native-scrollable-tab-view](https://github.com/ptomasroos/react-native-scrollable-tab-view)
+- **早期侧边栏**　[react-native-drawer-layout](https://github.com/iodine/react-native-drawer-layout) · [react-native-drawer](https://github.com/root-two/react-native-drawer)
 
-- **项目用 Expo Router**　用文件组织页面时，从 [Tabs 布局](https://docs.expo.dev/router/advanced/tabs/)开始。它基于 React Navigation 的底部标签。需要平台原生样式，再看 [Native tabs](https://docs.expo.dev/router/advanced/native-tabs/) 的版本和平台要求。
-- **直接使用 React Navigation**　核对项目中的主版本，照对应版本的 [Bottom Tabs Navigator](https://reactnavigation.org/docs/bottom-tab-navigator/) 配置页面。要在顶部滑动切换分类，看 [Material Top Tabs](https://reactnavigation.org/docs/material-top-tab-navigator/)。
-- **试一试**　「收藏」滚到第 20 行，切去「首页」再回来，看看选中的标签和第一条可见内容是否符合预期。再从[外部链接打开详情页](docs/field-guide.md#导航与深链)，检查返回时落在哪一页。
+<a name="viewpager"></a>
+
+### 翻页与轮播
+
+- [react-native-pager-view](https://github.com/callstack/react-native-pager-view) · 原生分页容器，适合左右滑动的内容页
+- [react-native-reanimated-carousel](https://github.com/dohooo/react-native-reanimated-carousel) · 可自定义切换动画的轮播图
+- [ScrollView · pagingEnabled](https://reactnative.dev/docs/scrollview#pagingenabled) · 让少量卡片按屏停靠
+- **早期轮播**　[react-native-swiper](https://github.com/leecade/react-native-swiper) · [react-native-looped-carousel](https://github.com/phil-r/react-native-looped-carousel)
 
 <a name="listviewscrollview"></a>
 
 ### 长列表
 
-**短表单**可以用 [ScrollView](https://reactnative.dev/docs/scrollview) 一次渲染全部内容。**长列表**从 [FlatList](https://reactnative.dev/docs/flatlist) 开始。要按日期分组、每组都有标题，用 [SectionList](https://reactnative.dev/docs/sectionlist)。
-
-排序后高亮跑到了别的行？把选中的项目 ID 存在列表外，按 ID 设置 `keyExtractor`，用 `extraData` 传入影响行显示的额外状态。[运行地点列表示例](#新建应用) · [查看 App.js](examples/first-list/App.js)
-
-滚远再回来，勾选消失了？检查 [VirtualizedList 的渲染窗口](https://reactnative.dev/docs/virtualizedlist)和[选中项存放的位置](https://zh-hans.react.dev/learn/choosing-the-state-structure)。想练习排序，可以先看[怎样更新数组](https://zh-hans.react.dev/learn/updating-arrays-in-state)，再[调换两条收藏](docs/field-guide.md#调换两条收藏)。
+- [FlatList](https://reactnative.dev/docs/flatlist) · 按需渲染商品、消息等重复行
+- [SectionList](https://reactnative.dev/docs/sectionlist) · 按日期、字母或业务分类分组
+- [FlashList](https://shopify.github.io/flash-list/) · 复用列表项，用于长信息流和商品列表
+- **滚动与刷新**　[ScrollView](https://reactnative.dev/docs/scrollview) · [RefreshControl](https://reactnative.dev/docs/refreshcontrol) · [VirtualizedList](https://reactnative.dev/docs/virtualizedlist)
+- **拖动排序**　[DraggableFlatList](https://github.com/computerjazz/react-native-draggable-flatlist)
+- **列表倒序**　[按 ID 保持选中](examples/first-list/App.js) · [运行示例](#新建应用)
+- **早期下拉刷新**　[react-native-refreshable-listview](https://github.com/jsdf/react-native-refreshable-listview)
+- **早期拖动排序**　[react-native-sortable-listview](https://github.com/deanmcpherson/react-native-sortable-listview) · [react-native-draggablelist](https://github.com/hzzcc/react-native-draggablelist) · [react-native-SortableList](https://github.com/hayeah/react-native-SortableList)
 
 ### 侧滑删除
 
-左滑一行显示「删除」，点按钮后再确认。用 [Reanimated Swipeable](https://docs.swmansion.com/react-native-gesture-handler/docs/components/reanimated_swipeable/) 前，核对 Reanimated 的安装和 `GestureHandlerRootView` 的包裹范围。
+- [Reanimated Swipeable](https://docs.swmansion.com/react-native-gesture-handler/docs/components/reanimated_swipeable/) · 左右滑动露出操作按钮，配合手势与动画库使用
+- [react-native-swipe-list-view](https://github.com/jemise111/react-native-swipe-list-view) · 为列表项配置前后两层视图
+- **Mattermost 源码**　[侧滑菜单](https://github.com/mattermost/mattermost-mobile/blob/f6ff1dae95d4880809b20141346681cfeb39c416/app/screens/global_drafts/components/draft_and_scheduled_post_swipe_actions.tsx) · [取消与确认删除](https://github.com/mattermost/mattermost-mobile/blob/f6ff1dae95d4880809b20141346681cfeb39c416/app/screens/global_drafts/components/draft_and_scheduled_post_swipe_actions.test.tsx#L102-L154)
+- [react-native-swipeout](https://github.com/dancormier/react-native-swipeout) · 已归档，适合对照旧版交互
 
-- **看实现**　[读 Mattermost 的侧滑操作](https://github.com/mattermost/mattermost-mobile/blob/f6ff1dae95d4880809b20141346681cfeb39c416/app/screens/global_drafts/components/draft_and_scheduled_post_swipe_actions.tsx)，对照[按下删除时的确认测试](https://github.com/mattermost/mattermost-mobile/blob/f6ff1dae95d4880809b20141346681cfeb39c416/app/screens/global_drafts/components/draft_and_scheduled_post_swipe_actions.test.tsx#L102-L154)。
-- **上设备试**　上下滚动不应误删。左滑后点删除，再取消，确认内容、顺序和总数都没变。再提供一个无需滑动也能操作的入口。
+### 输入与表单
 
-### 照片与相机
+- **基础控件**　[TextInput](https://reactnative.dev/docs/textinput) · [Switch](https://reactnative.dev/docs/switch) · [Button](https://reactnative.dev/docs/button) · [Pressable](https://reactnative.dev/docs/pressable)
+- **键盘避让**　[KeyboardAvoidingView](https://reactnative.dev/docs/keyboardavoidingview) · [Keyboard Controller](https://github.com/kirillzyusko/react-native-keyboard-controller)
+- [React Hook Form](https://github.com/react-hook-form/react-hook-form) · 管理表单字段、校验与提交
+- **选项与数值**　[Picker](https://github.com/react-native-picker/picker) · [Slider](https://github.com/callstack/react-native-slider)
+- **日期与日历**　[DateTimePicker](https://github.com/react-native-datetimepicker/datetimepicker) · [react-native-calendars](https://github.com/wix/react-native-calendars)
+- [tcomb-form-native](https://github.com/gcanti/tcomb-form-native) · 早期按数据模型生成表单的方案
 
-换头像时，调起系统选图或拍照界面可以用 [ImagePicker](https://docs.expo.dev/versions/latest/sdk/imagepicker/)。想在自己的页面上显示取景框，读 [Camera](https://docs.expo.dev/versions/latest/sdk/camera/)。加载和缓存缩略图看 [Expo Image](https://docs.expo.dev/versions/latest/sdk/image/)。试试[拒绝权限、取消和重拍](docs/field-guide.md#照片日记)。
+<a name="text-rich-content"></a>
 
-### 本地存储
+### 文字与富文本
 
-记住排序偏好，用 [AsyncStorage](https://docs.expo.dev/versions/latest/sdk/async-storage/) 存普通键值，它不会加密数据。要按日期检索大量记录，考虑 [SQLite](https://docs.expo.dev/versions/latest/sdk/sqlite/)。存少量需要加密的值时，先了解 [SecureStore 的限制](https://docs.expo.dev/versions/latest/sdk/securestore/)。
-
-**CrazyCodeBoy 读源码**　[升级后收藏夹全空了，为什么只复制数据还不够？](docs/github-popular.md) 从写入一路追到离线重启。
+- [Text](https://reactnative.dev/docs/text) · 嵌套文字样式、限制行数和处理截断
+- [react-native-live-markdown](https://github.com/Expensify/react-native-live-markdown) · 在输入时显示 Markdown 样式
+- [React Native WebView](https://github.com/react-native-webview/react-native-webview/blob/master/docs/Guide.md) · 嵌入网页、处理消息与页面导航
+- **早期 HTML 渲染**　[react-native-htmlview](https://github.com/jsdf/react-native-htmlview) · [Render HTML（已归档）](https://github.com/meliorence/react-native-render-html)
 
 <a name="弹框"></a>
 
 ### 弹框与提示
 
-只要用户确认一个动作，先看 [Alert](https://reactnative.dev/docs/alert)。要放表单或自定义内容，看 [Modal](https://reactnative.dev/docs/modal)。短暂提示可读作者的 [react-native-easy-toast](https://github.com/crazycodeboy/react-native-easy-toast)。提示盖住按钮时，检查 [pointerEvents](https://reactnative.dev/docs/view#pointerevents)，测试显示和淡出时能否点到底层。
+- [Alert](https://reactnative.dev/docs/alert) · 调用系统确认框
+- [Modal](https://reactnative.dev/docs/modal) · 在当前页面上方展示自定义内容
+- [react-native-easy-toast](https://github.com/crazycodeboy/react-native-easy-toast) · 短消息提示，支持设置位置和显示时长
+- [Bottom Sheet](https://github.com/gorhom/react-native-bottom-sheet) · 可拖动的底部面板
+- **弹层与加载**　[react-native-modal](https://github.com/react-native-modal/react-native-modal) · [Portal](https://github.com/gorhom/react-native-portal) · [ActivityIndicator](https://reactnative.dev/docs/activityindicator)
+- [react-native-popover](https://github.com/jeanregisser/react-native-popover) · 早期锚点气泡组件
 
-### 更多常用功能
+### 动画与手势
 
-<a name="viewpager"></a><a name="text-rich-content"></a><a name="material-design"></a>
+- **内置动画**　[Animated](https://reactnative.dev/docs/animated) · [LayoutAnimation](https://reactnative.dev/docs/layoutanimation) · [动画指南](https://reactnative.dev/docs/animations)
+- [Reanimated](https://docs.swmansion.com/react-native-reanimated/) · 把动画与滚动、手势进度关联
+- **拖动与多点触控**　[Gesture Handler](https://docs.swmansion.com/react-native-gesture-handler/) · [PanResponder](https://reactnative.dev/docs/panresponder)
+- [Lottie](https://github.com/lottie-react-native/lottie-react-native) · 播放设计工具导出的动画
+- **触觉与无障碍**　[Haptics](https://docs.expo.dev/versions/latest/sdk/haptics/) · [AccessibilityInfo](https://reactnative.dev/docs/accessibilityinfo) · [读屏属性](https://reactnative.dev/docs/accessibility)
 
-- **横向翻页**　连续滑动的卡片用 [ScrollView 的分页属性](https://reactnative.dev/docs/scrollview#pagingenabled)，需要按页切换的原生容器可看 [PagerView](https://github.com/callstack/react-native-pager-view)。核对所选版本的架构要求。
-- **文字与布局**　用 [Text](https://reactnative.dev/docs/text) 嵌套不同样式的文字，跟着[个人资料页练习](docs/field-guide.md#第一屏)测试大字体。Material Design 组件可以从 [React Native Paper](https://oss.callstack.com/react-native-paper/) 开始。
-- **通知与动画**　[接收推送](docs/field-guide.md#通知)时检查前后台点击行为。[按钮反馈](docs/field-guide.md#交互与无障碍)要兼顾读屏和减少动态效果设置。
-- **启动屏**　对照 [Expo SplashScreen](https://docs.expo.dev/versions/latest/sdk/splash-screen/)、[react-native-splash-screen](https://github.com/crazycodeboy/react-native-splash-screen) 和[旧项目的隐藏时机](https://github.com/crazycodeboy/GitHubPopular/blob/6579440ee8748991be9baee3e5491ae5a4a6773b/js/page/WelcomePage.js#L18-L37)。用发布构建验证冷启动。
-- **头像和图标**　从 [Text Avatar 姓名测试](https://github.com/hicay/react-native-text-avatar/blob/08bdea871da75e7eba7f71794fe0c31fc7ad2c10/src/__tests__/initials.test.ts)读到[取字实现](https://github.com/hicay/react-native-text-avatar/blob/08bdea871da75e7eba7f71794fe0c31fc7ad2c10/src/initials.ts)，分别试试中文、emoji 和空字符串。图标可查 [Vector Icons](https://github.com/oblador/react-native-vector-icons)。
-- **音视频**　从 [Agora Expo 示例](https://github.com/AgoraIO-Extensions/react-native-agora/blob/515832945193aea1b0442ac7988b7c7facd566c3/examples/expo/app/examples/basic/JoinChannelVideo/JoinChannelVideo.tsx) 追踪预览、加入和离开频道。读代码无需开通服务，实际接入需核对服务条件。
+### 照片与相机
 
-[调试发布](#调试与发布) · [AI 辅助](#ai-辅助开发) · [升级报告示例](tools/README.md) · [电子书](#电子书与下载)
+- **图片显示与缓存**　[Image](https://reactnative.dev/docs/image) · [Expo Image](https://docs.expo.dev/versions/latest/sdk/image/)
+- **调用系统选图**　[Expo ImagePicker](https://docs.expo.dev/versions/latest/sdk/imagepicker/) · [react-native-image-picker](https://github.com/react-native-image-picker/react-native-image-picker)
+- **应用内取景与拍摄**　[Expo Camera](https://docs.expo.dev/versions/latest/sdk/camera/) · [VisionCamera](https://github.com/margelo/react-native-vision-camera)
+- [MediaLibrary](https://docs.expo.dev/versions/latest/sdk/media-library/) · 访问相册、读取媒体资源
 
-[往期组件](docs/collection.md#组件) · [早期框架与库](docs/collection.md#框架与库) · [回到目录](#资源目录)
+### 音视频
 
-<a name="教程"></a><a name="react-native"></a><a name="react-native-1"></a>
+- [Expo Audio](https://docs.expo.dev/versions/latest/sdk/audio/) · 录音与音频播放
+- **视频播放**　[Expo Video](https://docs.expo.dev/versions/latest/sdk/video/) · [react-native-video](https://github.com/TheWidlarzGroup/react-native-video)
+- [React Native Agora](https://github.com/AgoraIO-Extensions/react-native-agora/blob/515832945193aea1b0442ac7988b7c7facd566c3/examples/expo/app/examples/basic/JoinChannelVideo/JoinChannelVideo.tsx) · 视频通话示例，运行时需要配置服务
+
+### 地图与定位
+
+- [react-native-maps](https://github.com/react-native-maps/react-native-maps) · 地图标记、路线与覆盖物，按平台配置地图服务
+- [Expo Location](https://docs.expo.dev/versions/latest/sdk/location/) · 获取坐标和订阅位置变化
+- [Expo Maps](https://docs.expo.dev/versions/latest/sdk/maps/) · 查看原生地图视图和平台构建要求
+
+### 图表与绘图
+
+- [react-native-svg](https://github.com/software-mansion/react-native-svg) · 矢量图形、路径和渐变
+- [React Native Skia](https://github.com/wcandillon/react-native-skia) · 在画布上绘制二维图形
+- [Victory Native](https://github.com/FormidableLabs/victory-native-xl) · 折线、柱状等交互式图表
+
+### 启动屏
+
+- **启动界面**　[Expo SplashScreen](https://docs.expo.dev/versions/latest/sdk/splash-screen/) · [react-native-splash-screen](https://github.com/crazycodeboy/react-native-splash-screen) · [隐藏时机示例](https://github.com/crazycodeboy/GitHubPopular/blob/6579440ee8748991be9baee3e5491ae5a4a6773b/js/page/WelcomePage.js#L18-L37)
+- [react-native-launch-image](https://github.com/reactnativecn/react-native-launch-image) · 早期 iOS 启动图控制
+
+[↑ 返回目录](#资源目录)
+
+## 框架
+
+- [React Native](https://reactnative.dev/docs/getting-started) · 原生应用开发框架，先了解组件、平台和开发环境。
+- [Expo](https://docs.expo.dev/versions/latest/) · 按功能查阅 SDK，查看各模块的平台支持和使用示例。
+- [Ignite](https://github.com/infinitered/ignite) · React Native 项目模板与代码生成工具。
+- [NativeBase](https://github.com/GeekyAnts/NativeBase) · 早期跨平台 UI 框架。
+
+## 库
+
+### 本地存储
+
+- [AsyncStorage](https://docs.expo.dev/versions/latest/sdk/async-storage/) · 保存排序偏好等普通键值，数据不加密
+- [react-native-mmkv](https://github.com/margelo/react-native-mmkv) · 同步读写本地键值
+- [SQLite](https://docs.expo.dev/versions/latest/sdk/sqlite/) · 离线保存数据，按条件查询记录
+- **凭据存储**　[SecureStore](https://docs.expo.dev/versions/latest/sdk/securestore/) · [react-native-keychain](https://github.com/oblador/react-native-keychain)
+- **文件读写与选择**　[FileSystem](https://docs.expo.dev/versions/latest/sdk/filesystem/) · [DocumentPicker](https://docs.expo.dev/versions/latest/sdk/document-picker/) · [React Native Documents](https://github.com/react-native-documents/document-picker)
+
+### 网络与状态管理
+
+- **请求与网络状态**　[Fetch](https://reactnative.dev/docs/network) · [NetInfo](https://github.com/react-native-netinfo/react-native-netinfo) · [Expo Network](https://docs.expo.dev/versions/latest/sdk/network/)
+- [TanStack Query](https://tanstack.com/query/latest/docs/framework/react/react-native) · 数据请求、缓存与重新获取
+- **Redux 生态**　[Redux](https://github.com/reduxjs/redux) · [Redux Toolkit](https://redux.js.org/toolkit/tutorials/quick-start) · [React Redux Hooks](https://redux.js.org/react-redux/api/hooks) · [RTK Query](https://redux.js.org/toolkit/rtk-query/overview)
+- **共享状态**　[Zustand](https://github.com/pmndrs/zustand) · [Jotai](https://github.com/pmndrs/jotai)
+- **多语言**　[react-i18next](https://github.com/i18next/react-i18next) · [Expo Localization](https://docs.expo.dev/versions/latest/sdk/localization/) · [早期 redux-react-native-i18n](https://github.com/derzunov/redux-react-native-i18n)
+
+### 通知与分享
+
+- **消息通知**　[Expo Notifications](https://docs.expo.dev/versions/latest/sdk/notifications/) · [配置推送](https://docs.expo.dev/push-notifications/push-notifications-setup/) · [接收与点击](https://docs.expo.dev/push-notifications/receiving-notifications/)
+- **系统分享**　[Share](https://reactnative.dev/docs/share) · [Expo Sharing](https://docs.expo.dev/versions/latest/sdk/sharing/) · [react-native-share](https://github.com/react-native-share/react-native-share)
+- **剪贴板与打印**　[Clipboard](https://docs.expo.dev/versions/latest/sdk/clipboard/) · [Print](https://docs.expo.dev/versions/latest/sdk/print/)
+- [RNShareSDK](https://github.com/Code4Bull/RNShareSDK) · 早期分享与授权集成
+
+### 设备与权限
+
+- [react-native-permissions](https://github.com/zoontek/react-native-permissions) · 按平台检查和请求权限
+- **设备能力**　[Device](https://docs.expo.dev/versions/latest/sdk/device/) · [Sensors](https://docs.expo.dev/versions/latest/sdk/sensors/) · [ScreenOrientation](https://docs.expo.dev/versions/latest/sdk/screen-orientation/)
+- **通讯录与本机认证**　[Contacts](https://docs.expo.dev/versions/latest/sdk/contacts/) · [LocalAuthentication](https://docs.expo.dev/versions/latest/sdk/local-authentication/)
+- [@authing/rn](https://github.com/Authing/authing-rn-sdk/blob/2851fbd6bd84b6fc837b242ef2b51e5dee2b69d6/package.json) · 旧版登录组件的依赖声明，运行时需要配套服务
+
+[↑ 返回目录](#资源目录)
+
+## 工具
+
+<a name="ide"></a>
+
+### 开发与调试
+
+- **编辑器与原生工程**　[VS Code](https://code.visualstudio.com/) · [WebStorm](https://www.jetbrains.com/webstorm/) · [Android Studio](https://developer.android.com/studio) · [Xcode](https://developer.apple.com/xcode/)
+- **项目与运行时**　[Community CLI](https://github.com/react-native-community/cli) · [Hermes](https://reactnative.dev/docs/hermes) · [Expo Go](https://expo.dev/go)
+- [React Native DevTools](https://reactnative.dev/docs/react-native-devtools) · 检查组件、设置断点和分析性能
+- [Reactotron](https://github.com/infinitered/reactotron) · 在桌面查看应用状态和请求
+- [Storybook](https://github.com/storybookjs/react-native) · 单独预览各个组件的不同状态
+- [Nuclide](https://github.com/facebookarchive/nuclide) · 已归档，早期基于 Atom 的开发工具
+
+### 测试与发布
+
+- **单元与组件测试**　[Jest](https://docs.expo.dev/develop/unit-testing/) · [React Native Testing Library](https://github.com/callstack/react-native-testing-library)
+- **端到端测试**　[Detox](https://github.com/wix/Detox) · [Maestro 工作流](https://docs.expo.dev/eas/workflows/examples/e2e-tests/)
+- **构建与分发**　[EAS Build](https://docs.expo.dev/build/introduction/) · [内部分发](https://docs.expo.dev/build/internal-distribution/) · [提交商店](https://docs.expo.dev/deploy/submit-to-app-stores/)
+- **模板差异**　[Upgrade Helper](https://github.com/react-native-community/upgrade-helper) · [rn-diff-purge](https://github.com/react-native-community/rn-diff-purge)
+- **应用更新**　[EAS Update](https://docs.expo.dev/eas-update/introduction/) · [CodePush（已归档）](https://github.com/microsoft/react-native-code-push)
+
+<a name="一次学习随处可写"></a>
+
+## 跨端开发
+
+- [React Native Web](https://github.com/react/react-native-web) · 在浏览器里使用 React Native 组件
+- **桌面端**　[React Native Windows](https://github.com/microsoft/react-native-windows) · [React Native macOS](https://github.com/microsoft/react-native-macos) · [早期 macOS 实现](https://github.com/ptmt/react-native-macos)
+- [React Native TV](https://github.com/react-native-tvos/react-native-tvos) · 面向 Apple TV 与 Android TV 的分支
+- [更多平台](https://reactnative.dev/docs/out-of-tree-platforms) · 查找其他平台的维护项目
+
+[↑ 返回目录](#资源目录)
+
+<a name="开源app"></a>
+
+## 开源 App
+
+早期项目适合阅读界面和交互实现，运行前先核对当时的依赖版本。
+
+### 实用项目
+
+- **GitHubPopular**　[仓库与收藏夹](https://github.com/crazycodeboy/GitHubPopular) · [应用截图](https://github.com/crazycodeboy/GitHubPopular/tree/6579440ee8748991be9baee3e5491ae5a4a6773b/resource/screenshot) · [收藏读写源码](docs/github-popular.md)
+- **Bluesky**　[社交客户端](https://github.com/bluesky-social/social-app) · [外部链接如何打开详情](https://github.com/bluesky-social/social-app/blob/20343d8505c9f5883cff439bd02dc323e1ea8bb6/src/Navigation.tsx#L1231)
+- **Mattermost**　[团队聊天](https://github.com/mattermost/mattermost-mobile) · [草稿列表的侧滑菜单](https://github.com/mattermost/mattermost-mobile/blob/f6ff1dae95d4880809b20141346681cfeb39c416/app/screens/global_drafts/components/draft_and_scheduled_post_swipe_actions.tsx)
+- [Joplin](https://github.com/laurent22/joplin/tree/dev/packages/app-mobile) · 笔记应用的移动端工程
+- [Expensify](https://github.com/Expensify/App) · 费用与报销应用，查看多端共享的界面代码
+- [Rocket.Chat](https://github.com/RocketChat/Rocket.Chat.ReactNative) · 开源聊天客户端
+- [Waifu Deck](https://github.com/fancydirty/waifu-deck/blob/1544c09cfbe92ed61a2aab475e732c2e5b435ea8/src/components/swipe-card.tsx#L202-L225) · 滑卡组件，观察开启减少动态效果时的回弹处理
+
+### 官方示例
+
+- [RNTester](https://github.com/react/react-native/tree/main/packages/rn-tester) · React Native 自带的组件示例集
+- [Expo Examples](https://github.com/expo/examples) · 按功能挑选独立的示例项目
+- [Expo Native Component List](https://github.com/expo/expo/tree/main/apps/native-component-list) · 对照 Expo 各模块的调用示例
+
+### 经典客户端
+
+- **新闻与阅读**　[Hacker News](https://github.com/iSimar/HackerNews-React-Native) · [知乎日报](https://github.com/race604/ZhiHuDaily-React-Native) · [iReading](https://github.com/attentiveness/reading) · [Gank](https://github.com/poberwong/react-native-gank)
+- **开发社区**　[GitHub Feed](https://github.com/xiekw2010/react-native-gitfeed) · [Git@OSC](https://github.com/rplees/react-native-gitosc/blob/0caf0daf7f657a56721776026fb93877eb760642/components/PersonalProjectComponent.js) · [CNode（已归档）](https://github.com/osdio/noder-react-native)
+- **图文与购物**　[Dribbble](https://github.com/catalinmiron/react-native-dribbble-app) · [购物界面](https://github.com/bigsui/shopping-react-native) · [Leanote](https://github.com/ele828/leanote-ios-rn)
+- **行情与体育**　[FinanceReactNative](https://github.com/7kfpun/FinanceReactNative) · [NBA](https://github.com/wwayne/react-native-nba-app)
+- **跨端与会议**　[跨端计算器](https://github.com/benoitvallon/react-native-nw-react-calculator) · [Facebook F8 2016（已归档）](https://github.com/fbsamples/f8app)
+
+[↑ 返回目录](#资源目录)
+
+<a name="reactjs"></a><a name="react-native"></a><a name="文档手册"></a>
+
+## 资源网站
+
+- **React Native**　[官方文档](https://reactnative.dev/docs/getting-started) · [中文网](https://reactnative.cn/) · [版本支持](https://reactnative.dev/versions) · [架构](https://reactnative.dev/architecture/landing-page) · [应用展示](https://reactnative.dev/showcase)
+- **React**　[中文文档](https://zh-hans.react.dev/) · [快速入门](https://zh-hans.react.dev/learn) · [Hooks](https://zh-hans.react.dev/reference/react/hooks)
+- **Expo**　[入门教程](https://docs.expo.dev/tutorial/introduction/) · [SDK 手册](https://docs.expo.dev/versions/latest/) · [路由](https://docs.expo.dev/router/basics/core-concepts/)
+- **社区**　[React 社区](https://react.dev/community) · [React Native 社区](https://reactnative.dev/community/overview) · [React Native Directory](https://reactnative.directory/)
+
+<a name="reactjs-1"></a><a name="react-native-1"></a>
+
+## 教程
+
+### React 与 JavaScript
+
+- **React 入门**　[描述界面](https://zh-hans.react.dev/learn/describing-the-ui) · [添加交互](https://zh-hans.react.dev/learn/adding-interactivity) · [管理状态](https://zh-hans.react.dev/learn/managing-state) · [React 设计思路](https://zh-hans.react.dev/learn/thinking-in-react)
+- **组件与列表**　[传递 Props](https://zh-hans.react.dev/learn/passing-props-to-a-component) · [渲染列表](https://zh-hans.react.dev/learn/rendering-lists) · [选择合适的状态结构](https://zh-hans.react.dev/learn/choosing-the-state-structure) · [更新数组](https://zh-hans.react.dev/learn/updating-arrays-in-state)
+- **副作用与请求**　[同步与清理 Effect](https://zh-hans.react.dev/learn/synchronizing-with-effects) · [网络请求](https://reactnative.dev/docs/network) · [请求乱序练习](docs/field-guide.md#请求与状态)
+- **类型检查**　[React Native 与 TypeScript](https://reactnative.dev/docs/typescript) · [TSX 手册](https://www.typescriptlang.org/docs/handbook/react.html)
+- **早期 React 速学教程**　[上篇](https://www.geekailab.com/2016/08/09/React-Native%E4%B9%8BReact%E9%80%9F%E5%AD%A6%E6%95%99%E7%A8%8B-%28%E4%B8%8A%29/) · [中篇](https://www.geekailab.com/2016/08/10/React-Native%E4%B9%8BReact%E9%80%9F%E5%AD%A6%E6%95%99%E7%A8%8B-%28%E4%B8%AD%29/) · [下篇](https://www.geekailab.com/2016/08/11/React-Native%E4%B9%8BReact%E9%80%9F%E5%AD%A6%E6%95%99%E7%A8%8B-%28%E4%B8%8B%29/) · [类组件参考](https://react.dev/reference/react/Component)
+
+<a name="es6es7"></a>
+
+### ES6 与 ES7
+
+- **语言特性**　[ES6、ES7、ES8 对照](https://www.geekailab.com/2018/09/09/ES6-ES7-ES8-Feature/) · [ES6 学习笔记](https://segmentfault.com/a/1190000002904199) · [模块导入与导出](https://www.cnblogs.com/diligenceday/p/5503777.html)
+- **语法与异步**　[类的用法](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Using_classes) · [类语法参考](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes) · [Promise 指南](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Using_promises) · [深入浅出 ES6（PDF）](#资源下载)
+
+<a name="布局相关"></a>
+
+### 样式与布局
+
+- **页面布局**　[样式](https://reactnative.dev/docs/style) · [宽高](https://reactnative.dev/docs/height-and-width) · [Flexbox](https://reactnative.dev/docs/flexbox) · [Flex 布局语法](https://www.ruanyifeng.com/blog/2015/07/flex-grammar.html)
+- **屏幕适配**　[窗口尺寸](https://reactnative.dev/docs/usewindowdimensions) · [像素密度](https://reactnative.dev/docs/pixelratio) · [平台差异](https://reactnative.dev/docs/platform-specific-code)
+- **中文图解**　[布局详解](https://www.geekailab.com/2020/08/09/React-Native-Layout/) · [React Native 布局篇](https://segmentfault.com/a/1190000002658374) · [双平台适配心得](https://www.geekailab.com/2017/10/06/How-to-develop-a-React-Native-application-for-Android-and-iOS-dual-platforms/)
+
+<a name="项目实践教程"></a>
+
+### 项目实践与原生开发
+
+- **建项目**　[环境配置](https://reactnative.dev/docs/environment-setup) · [创建 Expo 应用](https://docs.expo.dev/get-started/create-a-project/) · [开发构建](https://docs.expo.dev/develop/development-builds/introduction/) · [使用第三方库](https://docs.expo.dev/workflow/using-libraries/)
+- **页面跳转**　[路由基础](https://docs.expo.dev/router/basics/core-concepts/) · [页面切换](https://docs.expo.dev/router/basics/navigation/) · [外部链接](https://reactnavigation.org/docs/deep-linking/)
+- **混合开发**　[集成到现有 App](https://reactnative.dev/docs/integration-with-existing-apps) · [Android 原生模块](https://reactnative.dev/docs/turbo-native-modules-android) · [iOS 原生模块](https://reactnative.dev/docs/turbo-native-modules-ios)
+- **扩展原生能力**　[Turbo Native Modules](https://reactnative.dev/docs/turbo-native-modules-introduction) · [Fabric Native Components](https://reactnative.dev/docs/fabric-native-components-introduction) · [Expo Modules](https://docs.expo.dev/modules/overview/)
+- **开发工具**　[DevTools](https://reactnative.dev/docs/react-native-devtools) · [调试基础](https://reactnative.dev/docs/debugging) · [发布版性能分析](https://reactnative.dev/docs/profiling) · [性能概览](https://reactnative.dev/docs/performance)
+
+<a name="系列教程"></a>
+
+### 系列教程与早期实录
+
+以下文章保留了写作时的 API 和工程结构。搭建新项目可先查[当前环境配置](https://reactnative.dev/docs/environment-setup)。
+
+- **专题与笔记**　[React Native 高手进阶](https://www.jianshu.com/c/b6da4107b30d) · [RN 学习笔记](https://github.com/crazycodeboy/RNStudyNotes) · [每日一学](https://github.com/crazycodeboy/RNStudyNotes/tree/master/React%20Native%20%E6%AF%8F%E6%97%A5%E4%B8%80%E5%AD%A6) · [React 基础](https://www.imooc.com/article/279228)
+- **开发环境**　[Mac](https://www.geekailab.com/2016/05/20/React-Native-development-environment-build-mac-platform/) · [Windows](https://www.geekailab.com/2016/05/20/React-Native-development-environment-build-Windows-platform/) · [快速创建应用](https://www.geekailab.com/2017/07/12/quickly-create-react-native-app/) · [构建官方 Examples](https://www.geekailab.com/2017/06/01/Construction-of-React-Native-Official/)
+- **版本与架构**　[0.50 开发指导](https://www.geekailab.com/2017/12/12/React-Native0.50-Development-Guide-Chinese-update-instructions/) · [2017–2018 年度报告](https://www.geekailab.com/2018/02/26/React-Native-Annual-Report-2017-2018/) · [携程 Moles 打包工具](https://github.com/ctripcorp/moles-packer/blob/3e6123f36e0dd29e5029ba2eeb1a62affffc373b/index.js)
+- **分享与统计**　[iOS 登录与分享](https://www.geekailab.com/2017/09/30/React-Native-integration-share-third-party-login-function-ios/) · [Android 登录与分享](https://www.geekailab.com/2017/09/10/React-Native-integration-share-third-party-login-function/) · [统计模块集成](https://www.geekailab.com/2017/09/03/React-Native-Integrated-analysis-function/)
+- **调试与发布**　[调试心得](https://www.geekailab.com/2016/08/03/React-Native%E8%B0%83%E8%AF%95%E6%8A%80%E5%B7%A7%E4%B8%8E%E5%BF%83%E5%BE%97/) · [端口占用](https://www.geekailab.com/2017/08/18/Modify-the-React-Native-listening-port/) · [APK 签名](https://www.geekailab.com/2019/11/08/react-native-Release-APP-Signature-Package-APK/) · [CodePush 集成旧文](https://www.geekailab.com/2016/07/23/React-Native%E5%BA%94%E7%94%A8%E9%83%A8%E7%BD%B2-%E7%83%AD%E6%9B%B4%E6%96%B0-CodePush%E6%9C%80%E6%96%B0%E9%9B%86%E6%88%90%E6%80%BB%E7%BB%93/)
+
+[↑ 返回目录](#资源目录)
+
+## 作者专栏
+
+[CrazyCodeBoy 的开发笔记](https://github.com/crazycodeboy/RNStudyNotes) · [每日一学](https://github.com/crazycodeboy/RNStudyNotes/tree/master/React%20Native%20%E6%AF%8F%E6%97%A5%E4%B8%80%E5%AD%A6) · [博客文章](https://www.geekailab.com/tags/#React%20Native) · [更多移动开发课程](https://www.imooc.com/t/4951150/courses)
+
+**CrazyCodeBoy 的项目笔记**　[旧版项目怎样保存收藏](docs/github-popular.md) · [启动屏何时隐藏](https://github.com/crazycodeboy/GitHubPopular/blob/6579440ee8748991be9baee3e5491ae5a4a6773b/js/page/WelcomePage.js#L18-L37) · [列表选择与排序示例](examples/first-list/App.js)
+
+下面的文章按主题列出。搭建新项目时，请对照[当前导航用法](#底部导航)和[开发环境](#新建应用)。
+
+- **第一屏**　[React 基础](https://www.geekailab.com/2019/03/03/react-basis-for-react-native/) → [布局详解](https://www.geekailab.com/2020/08/09/React-Native-Layout/) → [FlatList 实战](https://www.geekailab.com/2019/05/19/flatlist/)
+- **状态管理**　[Redux 原理](https://www.imooc.com/article/281446) → [RN 接入 Redux](https://www.imooc.com/article/283047) → [接入导航](https://www.imooc.com/article/283337)
+- **React Navigation 3.x**　[入门](https://www.imooc.com/article/267857) · [页面栈](https://www.imooc.com/article/268381) · [底部标签](https://www.imooc.com/article/269529) · [顶部分栏](https://www.imooc.com/article/271652) · [侧边抽屉](https://www.imooc.com/article/273065) · [登录切换](https://www.geekailab.com/2019/01/21/createSwitchNavigator/)
+- **原生混合开发**　[Android 集成](https://www.geekailab.com/2018/08/26/React-Native-Hybrid-Android/) · [iOS 集成](https://www.geekailab.com/2018/08/26/React-Native-Hybrid-iOS/) · [原生组件](https://github.com/crazycodeboy/RNStudyNotes/tree/master/React%20Native原生组件开发)
+- **从开发到发布**　[解决端口占用](https://www.geekailab.com/2017/08/18/Modify-the-React-Native-listening-port/) · [Android 签名打包](https://www.geekailab.com/2019/11/08/react-native-Release-APP-Signature-Package-APK/) · [iOS 打包](https://www.geekailab.com/2020/03/15/React-Native-releases-packaged-iOS-apps-for-apps/)
+
+[↑ 返回目录](#资源目录)
+
+## 视频
+
+- [Expo 官方频道](https://www.youtube.com/@ExpoDevelopers) · 项目演示、版本介绍与开发工具
+- [React Native 新架构演讲](https://reactnative.dev/blog/2024/10/23/the-new-architecture-is-here) · 从渲染器到事件循环
+- [React Conf 2024](https://react.dev/blog/2024/05/22/react-conf-2024-recap) · 按议题查找大会演讲和回放
+- [React.js Conf 2016](https://www.youtube.com/playlist?list=PLb0IAmt7-GS0M8Q95RIc2lOM6nc77q1IY) · 早期 React 技术大会播放列表
+
+<a name="新闻讨论"></a>
+
+## 新闻与讨论
+
+- **发布动态**　[React Native 博客](https://reactnative.dev/blog/) · [React 博客](https://react.dev/blog) · [Expo 博客](https://expo.dev/blog)
+- [Discussions and Proposals](https://github.com/react-native-community/discussions-and-proposals) · 查看社区对新特性、API 和工具的提案
+- [React Native New Architecture](https://github.com/reactwg/react-native-new-architecture) · 新架构工作组的迁移讨论与资料
+
+<a name="电子书与下载"></a>
+
+## 资源下载
+
+- [周末去哪儿？ · Expo 列表示例 ZIP](https://github.com/crazycodeboy/react-native-awesome/releases/download/v2026.12.1/rn-first-list-sdk58.zip) · [源码](examples/first-list/App.js) · [运行说明](examples/first-list/README.md)
+- [React Native 升级核对表](tools/README.md) · [下载离线 HTML](https://github.com/crazycodeboy/react-native-awesome/releases/download/v2026.12/rn-check.html)
+- [深入浅出 ES6](resource/download/%28%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BAES6%29ES6-in-depth.pdf) · PDF
+- [JavaScript Promise 迷你书（中文版）](resource/download/%28JavaScript%20Promise%E8%BF%B7%E4%BD%A0%E4%B9%A6%28%E4%B8%AD%E6%96%87%E7%89%88%29%29javascript-promise-book.pdf) · PDF
+- [React Native API 电子书 · UIExplorer](resource/download/UIExplorer.zip) · 旧版 Mac 资料，仅供历史研究
+
+[↑ 返回目录](#资源目录)
+
+## 实战练习
+
+在[练习集](docs/field-guide.md)里，每项练习都有验证步骤。也可以直接从下面挑一项。
+
+1. [第一屏](docs/field-guide.md#第一屏) · 做一张适配大字体的个人资料卡。
+2. [导航与深链](docs/field-guide.md#导航与深链) · 让外部链接直达详情页。
+3. [请求与状态](docs/field-guide.md#请求与状态) · 搜索词改变后，忽略迟到的结果。
+4. [照片日记](docs/field-guide.md#照片日记) · 拍照后离线重启，检查照片是否还在。
+5. [通知](docs/field-guide.md#通知) · 点击推送，打开对应消息。
+6. [交互与无障碍](docs/field-guide.md#交互与无障碍) · 用读屏软件操作收藏按钮。
+7. [原生能力](docs/field-guide.md#原生能力) · 写一个原生方法或视图。
+8. [发布前回归](docs/field-guide.md#发布前回归) · 测试空收藏和缺失的数据。
+9. [构建与分发](docs/field-guide.md#构建与分发) · 安装新版本，确认旧数据可用。
+10. [用 AI 读项目](docs/field-guide.md#用-ai-读项目) · 对照代码检查 AI 提出的改动。
 
 ## 新建应用
 
@@ -126,8 +407,6 @@ cd rn-first-list
 
 **运行记录**　Expo SDK 58、React Native 0.88.2、Android 15 模拟器。截图来自这次运行。iOS 只验证了 JS 打包。[读懂选中状态](#长列表) · [下一步，适配大字体](docs/field-guide.md#第一屏)
 
-<a name="reactjs"></a><a name="reactjs-1"></a><a name="文档手册"></a><a name="资源网站"></a><a name="布局相关"></a>
-
 ### 其他起点
 
 - **刚接触 React**　[React 中文快速入门](https://zh-hans.react.dev/learn) · [RN 核心组件](https://reactnative.dev/docs/intro-react-native-components) · [布局练习](docs/field-guide.md#第一屏)
@@ -136,44 +415,57 @@ cd rn-first-list
 - **自己维护原生工程**　按[无框架起步](https://reactnative.dev/docs/getting-started-without-a-framework)跑通空应用，再接入业务依赖。
 - **已有原生 App**　对照[集成指南](https://reactnative.dev/docs/integration-with-existing-apps)从原生页进入 RN 页，返回后再打开一次。
 
-[中文文档](https://reactnative.cn/) · [官方 RNTester](https://github.com/react/react-native/tree/main/packages/rn-tester) · [更多网站与文档](docs/collection.md#网站与文档)
+[↑ 返回目录](#资源目录)
 
-<a name="开源app"></a><a name="项目实践教程"></a>
+## 组件选型
 
-## 开源 App
+### 导航与标签
 
-**[GitHubPopular](https://github.com/crazycodeboy/GitHubPopular) · 热门仓库与离线收藏**　[查看应用截图](https://github.com/crazycodeboy/GitHubPopular/tree/6579440ee8748991be9baee3e5491ae5a4a6773b/resource/screenshot) · [追踪一次点击](docs/github-popular.md) · [试答一道源码题](#源码挑战)
+想在「首页」与「收藏」之间切换？先看应用里谁在管理页面。
 
-从一项操作开始读下面三个项目。链接固定到具体版本，方便对照实现与测试。
+- **项目用 Expo Router**　用文件组织页面时，从 [Tabs 布局](https://docs.expo.dev/router/advanced/tabs/)开始。它基于 React Navigation 的底部标签。需要平台原生样式，再看 [Native tabs](https://docs.expo.dev/router/advanced/native-tabs/) 的版本和平台要求。
+- **React Navigation**　先核对项目中的主版本，照对应版本的 [Bottom Tabs Navigator](https://reactnavigation.org/docs/bottom-tab-navigator/) 配置页面。要在顶部滑动切换分类，看 [Material Top Tabs](https://reactnavigation.org/docs/material-top-tab-navigator/)。
+- **试一试**　「收藏」滚到第 20 行，切去「首页」再回来，看看选中的标签和第一条可见内容是否符合预期。再从[外部链接打开详情页](docs/field-guide.md#导航与深链)，检查返回时落在哪一页。
 
-- **Bluesky**　外部链接怎样变成导航动作？[从 Navigation.tsx 读起](https://github.com/bluesky-social/social-app/blob/20343d8505c9f5883cff439bd02dc323e1ea8bb6/src/Navigation.tsx#L1231)
-- **Mattermost**　向左滑动下一行时，上一行会发生什么？[侧滑组件](https://github.com/mattermost/mattermost-mobile/blob/f6ff1dae95d4880809b20141346681cfeb39c416/app/screens/global_drafts/components/draft_and_scheduled_post_swipe_actions.tsx) · [删除确认测试](https://github.com/mattermost/mattermost-mobile/blob/f6ff1dae95d4880809b20141346681cfeb39c416/app/screens/global_drafts/components/draft_and_scheduled_post_swipe_actions.test.tsx#L102-L154)
-- **Waifu Deck**　开启减少动态效果后，怎样处理回弹？[看手势组件](https://github.com/fancydirty/waifu-deck/blob/1544c09cfbe92ed61a2aab475e732c2e5b435ea8/src/components/swipe-card.tsx#L202-L225)
+### 列表如何选
 
-<details>
-<summary>继续读经典客户端 · 新闻、社区、购物、行情与跨端</summary>
+**短表单**可以用 [ScrollView](https://reactnative.dev/docs/scrollview) 一次渲染全部内容。**长列表**从 [FlatList](https://reactnative.dev/docs/flatlist) 开始。要按日期分组、每组都有标题，用 [SectionList](https://reactnative.dev/docs/sectionlist)。
 
-- [Hacker News](https://github.com/iSimar/HackerNews-React-Native) · [知乎日报](https://github.com/race604/ZhiHuDaily-React-Native) · [iReading](https://github.com/attentiveness/reading) · [Gank](https://github.com/poberwong/react-native-gank)
-- [Dribbble](https://github.com/catalinmiron/react-native-dribbble-app) · [购物界面](https://github.com/bigsui/shopping-react-native) · [行情](https://github.com/7kfpun/FinanceReactNative) · [NBA](https://github.com/wwayne/react-native-nba-app)
-- [跨端计算器](https://github.com/benoitvallon/react-native-nw-react-calculator) · [Leanote](https://github.com/ele828/leanote-ios-rn) · [F8 大会应用](https://github.com/fbsamples/f8app) · [全部往期示例](docs/collection.md#开源-app)
+排序后高亮跑到了别的行？把选中的项目 ID 存在列表外，按 ID 设置 `keyExtractor`，用 `extraData` 传入影响行显示的额外状态。[运行地点列表示例](#新建应用) · [查看 App.js](examples/first-list/App.js)
 
-这些示例适合研究当时的实现，部分已归档，运行前请核对工程版本。
+滚远再回来，勾选消失了？检查 [VirtualizedList 的渲染窗口](https://reactnative.dev/docs/virtualizedlist)和[选中项存放的位置](https://zh-hans.react.dev/learn/choosing-the-state-structure)。想练习排序，可以先看[怎样更新数组](https://zh-hans.react.dev/learn/updating-arrays-in-state)，再[调换两条收藏](docs/field-guide.md#调换两条收藏)。
 
-</details>
+### 防止误删
 
-## 作者专栏
+左滑一行显示「删除」，点按钮后再确认。用 [Reanimated Swipeable](https://docs.swmansion.com/react-native-gesture-handler/docs/components/reanimated_swipeable/) 前，核对 Reanimated 的安装和 `GestureHandlerRootView` 的包裹范围。
 
-[CrazyCodeBoy 的开发笔记](https://github.com/crazycodeboy/RNStudyNotes) · [每日一学](https://github.com/crazycodeboy/RNStudyNotes/tree/master/React%20Native%20%E6%AF%8F%E6%97%A5%E4%B8%80%E5%AD%A6) · [博客文章](https://www.geekailab.com/tags/#React%20Native) · [更多移动开发课程](https://www.imooc.com/t/4951150/courses)
+- **看实现**　[读 Mattermost 的侧滑操作](https://github.com/mattermost/mattermost-mobile/blob/f6ff1dae95d4880809b20141346681cfeb39c416/app/screens/global_drafts/components/draft_and_scheduled_post_swipe_actions.tsx)，对照[按下删除时的确认测试](https://github.com/mattermost/mattermost-mobile/blob/f6ff1dae95d4880809b20141346681cfeb39c416/app/screens/global_drafts/components/draft_and_scheduled_post_swipe_actions.test.tsx#L102-L154)。
+- **上设备试**　上下滚动不应误删。左滑后点删除，再取消，确认内容、顺序和总数都没变。再提供一个无需滑动也能操作的入口。
 
-**CrazyCodeBoy 的项目笔记**　[旧版项目怎样保存收藏](docs/github-popular.md) · [启动屏何时隐藏](https://github.com/crazycodeboy/GitHubPopular/blob/6579440ee8748991be9baee3e5491ae5a4a6773b/js/page/WelcomePage.js#L18-L37) · [列表选择与排序示例](examples/first-list/App.js)
+### 选照片还是内嵌相机
 
-下面的系列文章保留了写作时的版本。新建项目可以先看[当前导航用法](#底部导航)和[开发环境](#新建应用)。
+换头像时，调起系统选图或拍照界面可以用 [ImagePicker](https://docs.expo.dev/versions/latest/sdk/imagepicker/)。想在自己的页面上显示取景框，读 [Camera](https://docs.expo.dev/versions/latest/sdk/camera/)。加载和缓存缩略图看 [Expo Image](https://docs.expo.dev/versions/latest/sdk/image/)。试试[拒绝权限、取消和重拍](docs/field-guide.md#照片日记)。
 
-- **第一屏**　[React 基础](https://www.geekailab.com/2019/03/03/react-basis-for-react-native/) → [布局详解](https://www.geekailab.com/2020/08/09/React-Native-Layout/) → [FlatList 实战](https://www.geekailab.com/2019/05/19/flatlist/)
-- **状态管理**　[Redux 原理](https://www.imooc.com/article/281446) → [RN 接入 Redux](https://www.imooc.com/article/283047) → [接入导航](https://www.imooc.com/article/283337)
-- **React Navigation 3.x**　[入门](https://www.imooc.com/article/267857) · [页面栈](https://www.imooc.com/article/268381) · [底部标签](https://www.imooc.com/article/269529) · [顶部分栏](https://www.imooc.com/article/271652) · [侧边抽屉](https://www.imooc.com/article/273065) · [登录切换](https://www.geekailab.com/2019/01/21/createSwitchNavigator/)
-- **原生混合开发**　[Android 集成](https://www.geekailab.com/2018/08/26/React-Native-Hybrid-Android/) · [iOS 集成](https://www.geekailab.com/2018/08/26/React-Native-Hybrid-iOS/) · [原生组件](https://github.com/crazycodeboy/RNStudyNotes/tree/master/React%20Native原生组件开发)
-- **从开发到发布**　[解决端口占用](https://www.geekailab.com/2017/08/18/Modify-the-React-Native-listening-port/) · [Android 签名打包](https://www.geekailab.com/2019/11/08/react-native-Release-APP-Signature-Package-APK/) · [iOS 打包](https://www.geekailab.com/2020/03/15/React-Native-releases-packaged-iOS-apps-for-apps/)
+### 怎样保存收藏与偏好
+
+记住排序偏好，用 [AsyncStorage](https://docs.expo.dev/versions/latest/sdk/async-storage/) 存普通键值，它不会加密数据。要按日期检索大量记录，考虑 [SQLite](https://docs.expo.dev/versions/latest/sdk/sqlite/)。存少量需要加密的值时，先了解 [SecureStore 的限制](https://docs.expo.dev/versions/latest/sdk/securestore/)。
+
+**CrazyCodeBoy 读源码**　[升级后收藏夹全空了，为什么只复制数据还不够？](docs/github-popular.md) 从写入一路追到离线重启。
+
+### 选择提示方式
+
+只要用户确认一个动作，先看 [Alert](https://reactnative.dev/docs/alert)。要放表单或自定义内容，看 [Modal](https://reactnative.dev/docs/modal)。短暂提示可读作者的 [react-native-easy-toast](https://github.com/crazycodeboy/react-native-easy-toast)。提示盖住按钮时，检查 [pointerEvents](https://reactnative.dev/docs/view#pointerevents)，测试显示和淡出时能否点到底层。
+
+### 更多常用功能
+
+- **横向翻页**　连续滑动的卡片用 [ScrollView 的分页属性](https://reactnative.dev/docs/scrollview#pagingenabled)，需要按页切换的原生容器可看 [PagerView](https://github.com/callstack/react-native-pager-view)。核对所选版本的架构要求。
+- **文字与布局**　用 [Text](https://reactnative.dev/docs/text) 嵌套不同样式的文字，跟着[个人资料页练习](docs/field-guide.md#第一屏)测试大字体。Material Design 组件可以从 [React Native Paper](https://oss.callstack.com/react-native-paper/) 开始。
+- **通知与动画**　[接收推送](docs/field-guide.md#通知)时检查前后台点击行为。[按钮反馈](docs/field-guide.md#交互与无障碍)要兼顾读屏和减少动态效果设置。
+- **启动屏**　对照 [Expo SplashScreen](https://docs.expo.dev/versions/latest/sdk/splash-screen/)、[react-native-splash-screen](https://github.com/crazycodeboy/react-native-splash-screen) 和[旧项目的隐藏时机](https://github.com/crazycodeboy/GitHubPopular/blob/6579440ee8748991be9baee3e5491ae5a4a6773b/js/page/WelcomePage.js#L18-L37)。用发布构建验证冷启动。
+- **头像和图标**　从 [Text Avatar 姓名测试](https://github.com/hicay/react-native-text-avatar/blob/08bdea871da75e7eba7f71794fe0c31fc7ad2c10/src/__tests__/initials.test.ts)读到[取字实现](https://github.com/hicay/react-native-text-avatar/blob/08bdea871da75e7eba7f71794fe0c31fc7ad2c10/src/initials.ts)，分别试试中文、emoji 和空字符串。图标可查 [Vector Icons](https://github.com/oblador/react-native-vector-icons)。
+- **音视频**　从 [Agora Expo 示例](https://github.com/AgoraIO-Extensions/react-native-agora/blob/515832945193aea1b0442ac7988b7c7facd566c3/examples/expo/app/examples/basic/JoinChannelVideo/JoinChannelVideo.tsx) 追踪预览、加入和离开频道。读代码无需开通服务，实际接入需核对服务条件。
+
+[↑ 返回目录](#资源目录)
 
 ## 升级旧项目
 
@@ -183,8 +475,6 @@ cd rn-first-list
 - `ListView.DataSource`、`cloneWithRows` → [列表迁移示例](#旧代码怎么改改完怎么测)
 - 已归档的 `react-native-swipeout` → [侧滑操作与取消删除](#侧滑删除)
 - 从 RN 核心导入的 `AsyncStorage` → [本地存储怎么选](#本地存储) · [保住旧数据](docs/github-popular.md#先保住一条收藏)
-
-<a name="工具"></a>
 
 ### 升级核对表
 
@@ -209,72 +499,51 @@ cd rn-first-list
 2. **选新组件**　普通列表可以用 [FlatList](https://reactnative.dev/docs/using-a-listview)，把数组传给 `data`，用 `renderItem` 显示每一行。要按日期分组，可以用 [SectionList](https://reactnative.dev/docs/sectionlist)。
 3. **试着换个顺序**　选中第一行的项目 A，再[调换两行的位置](docs/field-guide.md#调换两条收藏)。高亮应该跟着 A 移到第二行。如果高亮留在第一行，检查代码保存的是行号还是项目 ID。再试一次[下拉刷新](https://reactnative.dev/docs/refreshcontrol)。
 
-**其他常见问题（点击展开）**
-
-<details>
-<summary>从详情页返回，能回到原来的列表吗？</summary>
+#### 从详情页返回，能回到原来的列表吗？
 
 旧项目用 `Navigator` 或 `react-native-router-flux` 时，先记下用户从哪里进入详情页。可以用 [React Navigation](https://reactnavigation.org/docs/getting-started/) 配置页面，也可以在 Expo 项目里用 [Expo Router](https://docs.expo.dev/router/introduction/) 按文件组织页面。
 
 从列表点进详情，再按返回，应该回到刚才的列表。再从[外部链接打开同一页](docs/field-guide.md#导航与深链)，检查返回路径是否符合应用的设计。
 
-</details>
-
-<details>
-<summary>切换标签再回来，列表会跳回顶部吗？</summary>
+#### 切换标签再回来，列表会跳回顶部吗？
 
 - 旧版 `react-native-tab-navigator` 负责底部切换，参考[底部标签栏](https://reactnavigation.org/docs/bottom-tab-navigator/)。
 - 旧版 `react-native-scrollable-tab-view` 支持左右滑动切页，参考[顶部标签栏](https://reactnavigation.org/docs/material-top-tab-navigator/)。
 
 在第二个标签滚到第 20 行，切到其他标签再回来。对比新旧版本选中的标签和屏幕上第一条可见的内容。
 
-</details>
-
-<details>
-<summary>滚动列表时，怎样避免误触侧滑删除？</summary>
+#### 滚动列表时，怎样避免误触侧滑删除？
 
 [`react-native-swipeout`](https://github.com/dancormier/react-native-swipeout) 已归档。需要左滑显示操作按钮时，可以参考 [Reanimated Swipeable](https://docs.swmansion.com/react-native-gesture-handler/docs/components/reanimated_swipeable/)，先按文档配置手势和动画依赖。
 
 让左滑只显示按钮，等用户确认后再删除。先上下滚动，确认不会误删。再左滑一行，点删除后取消，确认记录还在。可以对照 [Mattermost 的删除确认测试](https://github.com/mattermost/mattermost-mobile/blob/f6ff1dae95d4880809b20141346681cfeb39c416/app/screens/global_drafts/components/draft_and_scheduled_post_swipe_actions.test.tsx#L102-L154)。
 
-</details>
-
-<details>
-<summary>网页里按返回键，怎样先回到上一页？</summary>
+#### 网页里按返回键，怎样先回到上一页？
 
 如果旧代码从 `react-native` 导入 `WebView`，迁移时可以参考 [WebView 指南](https://github.com/react-native-webview/react-native-webview/blob/master/docs/Guide.md)。先检查 `canGoBack`。网页还有上一页时调用 `goBack()`，否则交给应用处理返回。
 
 例如从应用列表打开网页 A，再点进网页 B。若设计要求先在网页内返回，第一次按返回应看到 A，第二次才回到列表。分别试试页面返回按钮和 Android 系统返回键。
 
-</details>
-
-<details>
-<summary>升级后，老用户的收藏怎么不见了？</summary>
+#### 升级后，老用户的收藏怎么不见了？
 
 如果旧代码从 `react-native` 导入 `AsyncStorage`，先查旧版用哪些键保存数据。以 [GitHubPopular 的存储方式](docs/github-popular.md#先保住一条收藏)为例，迁移时要同时保留收藏索引和每条记录。
 
 在测试设备上用旧版收藏两个项目，直接安装新版，保留原数据。断网重启，核对收藏数量、顺序和内容。
 
-</details>
-
-<details>
-<summary>从 CodePush 迁到 Expo，需要重新发版吗？</summary>
+#### 从 CodePush 迁到 Expo，需要重新发版吗？
 
 需要。[微软的 CodePush 客户端](https://github.com/microsoft/react-native-code-push) 已归档。如果选择[迁到 Expo Update](https://docs.expo.dev/eas-update/codepush/)，要重新构建并发布 App，用户安装这个版本后才能通过新渠道接收更新。
 
 先确认现有版本连接的更新服务。测试时保留一台旧版设备，另一台安装新版，按[运行时版本](https://docs.expo.dev/eas-update/runtime-versions/)检查哪些设备能收到更新，再演练回退。
 
-</details>
-
-<details>
-<summary>Teaset 或 Authing 报依赖冲突，先查什么？</summary>
+#### Teaset 或 Authing 报依赖冲突，先查什么？
 
 先从锁文件确认实际安装的版本。下面两条只对应链接中的版本。
 
 - [Teaset 0.7.5](https://github.com/rilyu/teaset/blob/da1a85fdb23d89d2eb17897e150d98756b5c8ce8/package.json) 依赖 `react-native-legacy-components`。如果报错提示缺少这个包，先检查依赖是否安装完整。
 - [`@authing/rn` 2.0.5](https://github.com/Authing/authing-rn-sdk/blob/2851fbd6bd84b6fc837b242ef2b51e5dee2b69d6/package.json) 声明的 React 版本范围是 `^16.8.1`。例如，React 18 超出了这个范围。
 
-</details>
+[↑ 返回目录](#资源目录)
 
 ## 源码挑战
 
@@ -287,16 +556,13 @@ cd rn-first-list
   <img src="docs/art/puzzle.svg" width="100%" alt="升级前有收藏索引 [42, 7] 和两条项目数据。升级后两条数据仍在，索引缺失。">
 </picture>
 
-<details>
-<summary><strong>揭晓答案，跟着源码验证</strong></summary>
+### 跟着源码看答案
 
 **0 条。** [FavoriteDao](https://github.com/crazycodeboy/GitHubPopular/blob/6579440ee8748991be9baee3e5491ae5a4a6773b/js/expand/dao/FavoriteDao.js#L71-L97) 先查 `favorite_popular`，再按索引中的 ID 批量取项目。找不到索引，就会返回空列表。
 
 用[三行模拟数据](docs/github-popular.md#先保住一条收藏)做个对照实验。在测试副本里移除索引，检查空列表。再把索引恢复为 `[42, 7]`，断网重启，确认两条收藏按原顺序出现。
 
 [追踪一次收藏操作](docs/github-popular.md) · [试试列表重新排序](docs/field-guide.md#调换两条收藏)
-
-</details>
 
 <a name="开发调试"></a><a name="发布部署"></a>
 
@@ -306,9 +572,7 @@ cd rn-first-list
 - **长列表卡顿**　先用[发布构建测性能](https://reactnative.dev/docs/performance)，再按 [FlatList 配置指南](https://reactnative.dev/docs/optimizing-flatlist-configuration)一次改一个参数，记录空白区域、触摸响应和内存变化。
 - **发版前**　参考[测试概览](https://reactnative.dev/docs/testing-overview)，至少回归一次旧版覆盖安装和一次全新安装。分别查看 [Android](https://reactnative.dev/docs/signed-apk-android) 与 [iOS](https://reactnative.dev/docs/publishing-to-app-store) 发布步骤。
 
-<a name="一次学习随处可写"></a>
-
-[单元测试与自动化回归](docs/field-guide.md#发布前回归) · [早期调试与部署文章](docs/collection.md#开发调试与发布) · [跨端开发](docs/collection.md#跨端开发)
+[单元测试与自动化回归](docs/field-guide.md#发布前回归) · [工具](#工具) · [跨端开发](#跨端开发)
 
 ## AI 辅助开发
 
@@ -322,20 +586,10 @@ cd rn-first-list
 
 [另一道题：追踪收藏读写](docs/github-popular.md#给代码助手的审查任务) · [对照官方文档检查 AI 输出](docs/field-guide.md#用-ai-读项目)
 
-<a name="资源下载"></a><a name="es6es7"></a>
-
-## 电子书与下载
-
-- [深入浅出 ES6](resource/download/%28%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BAES6%29ES6-in-depth.pdf) · PDF
-- [JavaScript Promise 迷你书（中文版）](resource/download/%28JavaScript%20Promise%E8%BF%B7%E4%BD%A0%E4%B9%A6%28%E4%B8%AD%E6%96%87%E7%89%88%29%29javascript-promise-book.pdf) · PDF
-- [React Native API 电子书 · UIExplorer](resource/download/UIExplorer.zip) · 旧版 Mac 资料，仅供历史研究
-
-<a name="系列教程"></a><a name="视频"></a><a name="新闻讨论"></a>
-
-[历年资料索引（含归档与替读）](docs/collection.md) · [ES6 与 ES7 文章](docs/collection.md#es6-与-es7) · [系列教程](docs/collection.md#系列教程) · [视频与讨论](docs/collection.md#视频与讨论)
+[文档索引](https://docs.expo.dev/llms/) · [Expo MCP](https://docs.expo.dev/mcp/)
 
 ## 参与维护
 
-[推荐资源或纠错](CONTRIBUTING.md) · [工具版本](https://github.com/crazycodeboy/react-native-awesome/releases) · [回到目录](#资源目录)
+[推荐资源或纠错](CONTRIBUTING.md) · [历年资料索引](docs/collection.md) · [下载与更新](https://github.com/crazycodeboy/react-native-awesome/releases) · [↑ 返回目录](#资源目录)
 
-感谢社区投稿 #10、#12、#13、#19、#20。给这份指南加个 **Star**，下次选组件时可以回来查。想跟读真实 App 的源码，欢迎[关注 CrazyCodeBoy](https://github.com/crazycodeboy)。
+感谢社区投稿 #10、#12、#13、#19、#20。欢迎 **Star** 收藏这份资源清单，或[关注 CrazyCodeBoy](https://github.com/crazycodeboy)，一起分享 React Native 开发经验。

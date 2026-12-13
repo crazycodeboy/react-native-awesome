@@ -52,12 +52,39 @@ test('all published sections and downloads remain reachable from the homepage', 
   const tasks = text('docs/field-guide.md').match(/^## .+$/gm) || [];
   assert.ok(tasks.length > 0);
   const firstScreen = homepage.split(/^## /m)[0];
-  assert.ok(firstScreen.includes('href="docs/collection.md">历年资料 '+indexed.length+' 条'));
-  assert.ok(firstScreen.includes('href="docs/field-guide.md">'+tasks.length+' 个练习'));
+  assert.ok(firstScreen.includes('[历年资料 '+indexed.length+' 条](docs/collection.md)'));
+  assert.ok(firstScreen.includes('['+tasks.length+' 个练习](docs/field-guide.md)'));
   const english = text('README.en.md');
   assert.ok(english.includes(indexed.length+' resources in Chinese](docs/collection.md)'));
   assert.ok(english.includes(tasks.length+' exercises in Chinese](docs/field-guide.md)'));
   assert.ok(collection.includes(sections.length+' 个主题整理了 '+indexed.length+' 条资料'));
+});
+
+test('resource lists and exercises are visible without opening disclosure panels', () => {
+  for (const name of ['README.md', 'README.en.md']) {
+    assert.doesNotMatch(stripComments(text(name)), /<(?:details|summary)\b/i, name);
+  }
+  const links = new Set(references(homepage));
+  for (const ref of references(collection)) {
+    if (ref.startsWith('https://')) assert.ok(links.has(ref), ref);
+    if (ref.startsWith('../resource/')) assert.ok(links.has(ref.slice(3)), ref);
+  }
+  for (const [, heading] of text('docs/field-guide.md').matchAll(/^## (.+)$/gm)) {
+    const slug = anchors('## '+heading)[0];
+    assert.ok(links.has('docs/field-guide.md#'+slug), heading);
+  }
+});
+
+test('the contents lead to distinct, populated resource categories', () => {
+  const body = stripComments(homepage);
+  const [top,...sections] = body.split(/^## /m);
+  const navigation = references(top);
+  for (const name of ['组件','框架','库','工具','开源 App','资源网站','教程','视频','新闻与讨论','跨端开发','资源下载']) {
+    const section = sections.find(s => s.split(/\r?\n/)[0] === name);
+    assert.ok(section, name);
+    assert.ok(navigation.includes('#'+anchors('## '+name)[0]), name);
+    assert.match(section, /^- .+\]\(/m, name);
+  }
 });
 
 test('common tasks lead straight to visible instructions and the runnable example', () => {
