@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/topic-stars.md#english"><img src="docs/art/badges/topic-stars.en.svg" width="320" alt="Top 0.5% by stars in the GitHub React Native topic · 2026-12-13" title="288th of 70,130 repositories · How we counted"></a><br>
+  <a href="docs/topic-stars.md#english"><img src="docs/art/badges/topic-stars.en.svg" width="320" alt="Top 0.5% by stars in the GitHub React Native topic · 2026.12" title="288th of 70,130 repositories · How we counted"></a><br>
   <a href="#start-here"><img src="docs/art/badges/awesome.svg" alt="awesome" height="19"></a>
   <a href="README.md"><img src="docs/art/badges/chinese.svg" alt="中文" height="19"></a>
   <a href="README.en.md"><img src="docs/art/badges/english.svg" alt="English" height="19"></a>
@@ -359,7 +359,7 @@ Explore [React Native notes](https://github.com/crazycodeboy/RNStudyNotes), [pro
 
 **Top 0.5% by stars in the GitHub `react-native` topic**
 
-On December 13, 2026, this collection ranked **288th** among 70,130 public, non-fork repositories in the topic. [How we counted](docs/topic-stars.md#english)
+In December 2026, this collection ranked **288th** among 70,130 public, non-fork repositories in the topic. [How we counted](docs/topic-stars.md#english)
 
 - **Community guides** · [Programmer Book](https://github.com/abc-club/programmer-book/blob/e8e5727b60313e8384c36fb6f0df2d205a81e3c0/HYBRID.md?plain=1#L40) and [React Native Rolling Examples](https://github.com/joggerplus/ReactNativeRollingExamples/blob/c512900427b89dfea9d15137d9a84515c6d171a5/react-native_Study_List.md?plain=1#L25) both list this collection as a React Native resource.
 - **Research** · A 2023 [study of GitHub workflows and security policies](https://arxiv.org/abs/2305.16120) included this repository in its [React Native sample](https://github.com/jayala-29/svm2023-artifacts/blob/12c6e4e44ee677bcb3fdac43ba2cf6b1162f1fba/top-overall-and-trending-topics/1000-repos/React-Native-repos.txt#L212).
