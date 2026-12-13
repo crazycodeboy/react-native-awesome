@@ -13,6 +13,12 @@
 
 <p align="center"><strong>React Native Awesome</strong><br>A curated collection of components, tutorials, tools, open-source apps and news.</p>
 
+<p align="center">
+  <a href="#components"><strong>15</strong> categories</a> ·
+  <a href="docs/field-guide.md" title="Hands-on exercises in Chinese"><strong>10</strong> exercises</a> ·
+  <a href="#community-milestones"><img src="https://img.shields.io/github/stars/crazycodeboy/react-native-awesome?style=flat&amp;label=%E2%98%85&amp;labelColor=172849&amp;color=09716A" alt="GitHub Stars · Community milestones" height="20" title="Community milestones" align="absmiddle"></a>
+</p>
+
 ## Start here
 
 **[Components](#components)** · [UI](#ui-kits) · [Icons](#icons-and-styling) · [Navigation](#tabs-and-navigation) · [Carousels](#pagers-and-carousels) · [Lists](#lists-and-scrolling) · [Swipe actions](#swipe-actions) · [Forms](#inputs-and-forms) · [Text](#text-and-rich-content) · [Dialogs](#dialogs-and-feedback) · [Animation](#animation-and-gestures) · [Photos](#images-and-cameras) · [Video](#audio-and-video) · [Maps](#maps-and-location) · [Charts](#charts-and-drawing) · [Splash screens](#splash-screens)
@@ -21,7 +27,7 @@
 
 **Learning** · [Tutorials](#tutorials) · [Videos](#videos) · [News](#news-and-discussions) · [Downloads](#downloads) · [Example app](#run-the-example) · [Upgrades](#upgrade-an-app) · [CrazyCodeBoy](#more-from-crazycodeboy)
 
-[中文首页](README.md) · [Archive of 120 resources in Chinese](docs/collection.md) · [10 exercises in Chinese](docs/field-guide.md)
+[中文首页](README.md) · [Archive of 120 resources in Chinese](docs/collection.md) · [Practice guide in Chinese](docs/field-guide.md)
 
 ## Components
 
@@ -340,6 +346,21 @@ An empty list. [FavoriteDao](https://github.com/crazycodeboy/GitHubPopular/blob/
 
 Explore [React Native notes](https://github.com/crazycodeboy/RNStudyNotes), [project tutorials](https://www.geekailab.com/tags/#React%20Native) and [mobile development courses](https://www.imooc.com/t/4951150/courses) in Chinese.
 
-[Follow CrazyCodeBoy](https://github.com/crazycodeboy) · [Suggest a resource (Chinese)](CONTRIBUTING.md)
+[Follow CrazyCodeBoy](https://github.com/crazycodeboy) for React Native source walkthroughs and hands-on examples.
 
-[↑ Back to contents](#start-here)
+## Community milestones
+
+<p align="center">
+  <a href="https://github.com/crazycodeboy/react-native-awesome/commit/942a0ef7f10e8d771acf87472aa978f20e1d2505"><img src="docs/art/since.svg" width="32%" alt="Since 2016 · First commit"></a>
+  <a href="docs/topic-stars.md#english"><img src="docs/art/stars.svg" width="32%" alt="1,813 Stars · How we counted"></a>
+  <a href="https://github.com/crazycodeboy/react-native-awesome/forks"><img src="docs/art/forks.svg" width="32%" alt="404 Forks · Repository forks"></a>
+</p>
+
+**Top 0.5% by stars in the GitHub `react-native` topic**
+
+On December 13, 2026, this collection ranked **288th** among 70,130 public, non-fork repositories in the topic. [How we counted](docs/topic-stars.md#english)
+
+- **Community guides** · [Programmer Book](https://github.com/abc-club/programmer-book/blob/e8e5727b60313e8384c36fb6f0df2d205a81e3c0/HYBRID.md?plain=1#L40) and [React Native Rolling Examples](https://github.com/joggerplus/ReactNativeRollingExamples/blob/c512900427b89dfea9d15137d9a84515c6d171a5/react-native_Study_List.md?plain=1#L25) both list this collection as a React Native resource.
+- **Research** · A 2023 [study of GitHub workflows and security policies](https://arxiv.org/abs/2305.16120) included this repository in its [React Native sample](https://github.com/jayala-29/svm2023-artifacts/blob/12c6e4e44ee677bcb3fdac43ba2cf6b1162f1fba/top-overall-and-trending-topics/1000-repos/React-Native-repos.txt#L212).
+
+[Suggest a resource (Chinese)](CONTRIBUTING.md) · [↑ Back to contents](#start-here)

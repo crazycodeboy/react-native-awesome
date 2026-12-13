@@ -13,6 +13,12 @@
 
 <p align="center"><strong>React Native 学习资源精选仓库</strong><br>汇聚知识，分享精华</p>
 
+<p align="center">
+  <a href="#组件"><strong>15</strong> 类组件</a> ·
+  <a href="#实战练习"><strong>10</strong> 个实战练习</a> ·
+  <a href="#社区足迹"><img src="https://img.shields.io/github/stars/crazycodeboy/react-native-awesome?style=flat&amp;label=%E2%98%85&amp;labelColor=172849&amp;color=09716A" alt="GitHub Stars · 查看社区足迹" height="20" title="查看社区足迹" align="absmiddle"></a>
+</p>
+
 <a name="目录"></a><a name="资源目录"></a>
 
 **[组件](#组件)**　[导航](#底部导航) · [列表](#长列表) · [轮播](#翻页与轮播) · [侧滑](#侧滑删除) · [UI](#ui) · [表单](#输入与表单) · [弹框](#弹框与提示) · [富文本](#文字与富文本) · [音视频](#音视频) · [图片](#照片与相机) · [图标](#图标与样式) · [启动屏](#启动屏) · [动画](#动画与手势) · [地图](#地图与定位) · [图表](#图表与绘图)
@@ -21,7 +27,7 @@
 
 **学习**　[网站](#资源网站) · [教程](#教程) · [视频](#视频) · [新闻](#新闻与讨论) · [作者专栏](#作者专栏) · [下载](#资源下载) · [历年资料 120 条](docs/collection.md)
 
-**[实践](#实战练习)**　[10 个练习](docs/field-guide.md) · [示例](#新建应用) · [源码挑战](#源码挑战) · [AI 辅助](#ai-辅助开发) · [选型](#组件选型) · [升级](#升级旧项目) · [调试发布](#调试与发布)
+**[实践](#实战练习)**　[练习集](docs/field-guide.md) · [示例](#新建应用) · [源码挑战](#源码挑战) · [AI 辅助](#ai-辅助开发) · [选型](#组件选型) · [升级](#升级旧项目) · [调试发布](#调试与发布)
 
 ## 组件
 
@@ -334,6 +340,8 @@
 - **原生混合开发**　[Android 集成](https://www.geekailab.com/2018/08/26/React-Native-Hybrid-Android/) · [iOS 集成](https://www.geekailab.com/2018/08/26/React-Native-Hybrid-iOS/) · [原生组件](https://github.com/crazycodeboy/RNStudyNotes/tree/master/React%20Native原生组件开发)
 - **从开发到发布**　[解决端口占用](https://www.geekailab.com/2017/08/18/Modify-the-React-Native-listening-port/) · [Android 签名打包](https://www.geekailab.com/2019/11/08/react-native-Release-APP-Signature-Package-APK/) · [iOS 打包](https://www.geekailab.com/2020/03/15/React-Native-releases-packaged-iOS-apps-for-apps/)
 
+想继续看 React Native 源码解析和实战笔记，欢迎[关注 CrazyCodeBoy](https://github.com/crazycodeboy)。
+
 [↑ 返回目录](#资源目录)
 
 ## 视频
@@ -588,8 +596,23 @@ cd rn-first-list
 
 [文档索引](https://docs.expo.dev/llms/) · [Expo MCP](https://docs.expo.dev/mcp/)
 
+## 社区足迹
+
+<p align="center">
+  <a href="https://github.com/crazycodeboy/react-native-awesome/commit/942a0ef7f10e8d771acf87472aa978f20e1d2505"><img src="docs/art/since.svg" width="32%" alt="始于 2016 年 · 查看首次提交"></a>
+  <a href="docs/topic-stars.md"><img src="docs/art/stars.svg" width="32%" alt="1,813 Stars · 查看统计方法"></a>
+  <a href="https://github.com/crazycodeboy/react-native-awesome/forks"><img src="docs/art/forks.svg" width="32%" alt="404 Forks · 查看派生仓库"></a>
+</p>
+
+**GitHub `react-native` 话题 · Star 数前 0.5%**
+
+2026 年 12 月 13 日，按 Star 数统计，这份清单在该话题的 70,130 个公开非 Fork 仓库中排名 **第 288**。[统计方法](docs/topic-stars.md)
+
+- **社区收录**　[《混合应用技术汇总》](https://github.com/abc-club/programmer-book/blob/e8e5727b60313e8384c36fb6f0df2d205a81e3c0/HYBRID.md?plain=1#L40) 和 [《React Native 学习列表》](https://github.com/joggerplus/ReactNativeRollingExamples/blob/c512900427b89dfea9d15137d9a84515c6d171a5/react-native_Study_List.md?plain=1#L25) 都收录了这份清单。
+- **研究样本**　2023 年，一项关于 [GitHub 工作流与安全策略的研究](https://arxiv.org/abs/2305.16120) 将本项目纳入了 [React Native 样本](https://github.com/jayala-29/svm2023-artifacts/blob/12c6e4e44ee677bcb3fdac43ba2cf6b1162f1fba/top-overall-and-trending-topics/1000-repos/React-Native-repos.txt#L212)。
+
 ## 参与维护
 
 [推荐资源或纠错](CONTRIBUTING.md) · [历年资料索引](docs/collection.md) · [下载与更新](https://github.com/crazycodeboy/react-native-awesome/releases) · [↑ 返回目录](#资源目录)
 
-感谢社区投稿 #10、#12、#13、#19、#20。欢迎 **Star** 收藏这份资源清单，或[关注 CrazyCodeBoy](https://github.com/crazycodeboy)，一起分享 React Native 开发经验。
+感谢社区投稿 #10、#12、#13、#19、#20。点一下 **Star** 收藏这份清单，下次选组件或查资料时就能快速找到它。

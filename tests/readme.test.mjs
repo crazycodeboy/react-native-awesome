@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const text = name => fs.readFileSync(path.join(root,name), 'utf8');
 const pages = ['README.md', 'README.en.md', 'CONTRIBUTING.md', 'tools/README.md',
   'docs/github-popular.md', 'docs/collection.md', 'docs/field-guide.md', 'examples/first-list/README.md',
-  '.github/pull_request_template.md'];
+  'docs/topic-stars.md', '.github/pull_request_template.md'];
 const homepage = text('README.md');
 const collection = text('docs/collection.md');
 const stripComments = s => s.replace(/<!--[\s\S]*?-->/g, '').replace(/```[\s\S]*?```/g, '');
@@ -49,15 +49,30 @@ test('all published sections and downloads remain reachable from the homepage', 
   const sections = collection.split(/^## .+$/gm).slice(1);
   assert.ok(sections.length > 0);
   for (const body of sections) assert.match(body, /^- .+$/m);
-  const tasks = text('docs/field-guide.md').match(/^## .+$/gm) || [];
-  assert.ok(tasks.length > 0);
   const firstScreen = homepage.split(/^## /m)[0];
   assert.ok(firstScreen.includes('[历年资料 '+indexed.length+' 条](docs/collection.md)'));
-  assert.ok(firstScreen.includes('['+tasks.length+' 个练习](docs/field-guide.md)'));
+  assert.ok(references(firstScreen).includes('docs/field-guide.md'));
   const english = text('README.en.md');
   assert.ok(english.includes(indexed.length+' resources in Chinese](docs/collection.md)'));
-  assert.ok(english.includes(tasks.length+' exercises in Chinese](docs/field-guide.md)'));
   assert.ok(collection.includes(sections.length+' 个主题整理了 '+indexed.length+' 条资料'));
+});
+
+test('both introductions link to the advertised number of categories and exercises', () => {
+  const tasks = text('docs/field-guide.md').match(/^## .+$/gm) || [];
+  assert.ok(tasks.length > 0);
+  for (const [file, heading, exercises] of [
+    ['README.md', '组件', '#实战练习'],
+    ['README.en.md', 'Components', 'docs/field-guide.md'],
+  ]) {
+    const [intro, ...sections] = stripComments(text(file)).split(/^## /m);
+    const components = sections.find(s => s.split(/\r?\n/)[0] === heading);
+    const categories = components?.match(/^### .+$/gm) || [];
+    assert.ok(categories.length > 0, file);
+    const links = new Map([...intro.matchAll(/<a href="([^"]+)"[^>]*>(.*?)<\/a>/g)]
+      .map(([,href,label]) => [href, label.replace(/<[^>]+>/g, '').trim()]));
+    assert.equal(parseInt(links.get('#'+heading.toLowerCase()), 10), categories.length, file);
+    assert.equal(parseInt(links.get(exercises), 10), tasks.length, file);
+  }
 });
 
 test('resource lists and exercises are visible without opening disclosure panels', () => {

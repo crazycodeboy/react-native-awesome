@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 80" width="320" height="160" role="img" aria-labelledby="title">
+  <title id="title">Since 2016</title>
+  <defs>
+    <clipPath id="frame"><rect width="160" height="80" rx="8"/></clipPath>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#0b163b"/><stop offset=".58" stop-color="#121d4b"/><stop offset="1" stop-color="#2361a4"/>
+    </linearGradient>
+    <linearGradient id="tail">
+      <stop stop-color="#77e7ff"/><stop offset="1" stop-color="#77e7ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="160" height="80" fill="url(#sky)"/>
+    <path stroke="white" opacity=".74" stroke-width=".7" stroke-linecap="round" d="M15 17h3m-1.5-1.5v3M135 35h2m-1-1v2M36 42h2m-1-1v2M118 11h1.5M26 29h1M101 6h1"/>
+    <path d="m113 25 30-16" stroke="url(#tail)" stroke-width=".9"/><circle cx="113" cy="25" r="1" fill="#d1fbff"/>
+    <path fill="#2361a4" d="M0 45 8 49 14 46 39 61 51 60 67 67 90 64 111 65 137 52 145 55 160 47V80H0Z"/>
+    <path fill="#163767" d="M0 52 8 57 17 54 28 61 38 63 49 68 74 73 118 68 131 63 137 65 160 56V80H0Z"/>
+    <path fill="none" stroke="#77e7ff" stroke-width="3" opacity=".18" d="M-3 71Q25 63 74 71T162 68"/>
+    <path fill="none" stroke="#77e7ff" stroke-width=".9" d="M-3 71Q25 63 74 71T162 68"/>
+    <g transform="translate(48 13)"><g fill="none" stroke="#77e7ff" stroke-width="1.7" stroke-linecap="round"><rect x="1" y="3" width="14" height="12" rx="2.5"/><path d="M1 7h14M5 1v4m6-4v4"/></g><path d="M4 10h3v2.4H4z" fill="#77e7ff"/></g>
+    <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+      <text x="70" y="27" fill="#77e7ff" font-size="16" font-weight="600">Since</text>
+      <text x="80" y="58" text-anchor="middle" fill="white" font-size="30" font-weight="700">2016</text>
+    </g>
+  </g>
+</svg>

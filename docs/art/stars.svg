@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 80" width="320" height="160" role="img" aria-labelledby="title">
+  <title id="title">1,813 Stars</title>
+  <defs>
+    <clipPath id="frame"><rect width="160" height="80" rx="8"/></clipPath>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#0b163b"/><stop offset=".58" stop-color="#3b2459"/><stop offset="1" stop-color="#974c78"/>
+    </linearGradient>
+    <linearGradient id="tail">
+      <stop stop-color="#ffdc84"/><stop offset="1" stop-color="#ffdc84" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="160" height="80" fill="url(#sky)"/>
+    <path stroke="white" opacity=".74" stroke-width=".7" stroke-linecap="round" d="M120 14h3m-1.5-1.5v3M37 29h2m-1-1v2M22 12h1.5M101 8h1M144 23h1.5M129 39h2m-1-1v2"/>
+    <circle cx="139" cy="60" r="14" fill="#ff9d65"/><path d="m12 32 29-16" stroke="url(#tail)" stroke-width=".9"/><circle cx="12" cy="32" r="1" fill="#fff1cd"/>
+    <path fill="#974c78" d="M0 47 19 54 39 63 46 62 68 69 97 67 112 63 119 64 135 57 146 60 160 51V80H0Z"/>
+    <path fill="#472f66" d="M0 56 16 60 25 65 36 64 54 70 99 72 122 69 130 65 135 66 160 59V80H0Z"/>
+    <path fill="none" stroke="#ffdc84" stroke-width="3" opacity=".18" d="M-2 68Q20 62 67 70T162 72"/>
+    <path fill="none" stroke="#ffdc84" stroke-width=".9" d="M-2 68Q20 62 67 70T162 72"/>
+    <g transform="translate(48 13)"><path d="m8 0 2.5 5.2 5.7.8-4.1 4 .9 5.7-5-2.7-5 2.7.9-5.7L-.2 6l5.7-.8Z" fill="#ffdc84"/></g>
+    <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+      <text x="70" y="27" fill="#ffdc84" font-size="16" font-weight="600">Stars</text>
+      <text x="80" y="58" text-anchor="middle" fill="white" font-size="30" font-weight="700">1,813</text>
+    </g>
+  </g>
+</svg>

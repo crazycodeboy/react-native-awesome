@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 80" width="320" height="160" role="img" aria-labelledby="title">
+  <title id="title">404 Forks</title>
+  <defs>
+    <clipPath id="frame"><rect width="160" height="80" rx="8"/></clipPath>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#0b163b"/><stop offset=".58" stop-color="#0b3d52"/><stop offset="1" stop-color="#116279"/>
+    </linearGradient>
+    <linearGradient id="tail">
+      <stop stop-color="#61f6d6"/><stop offset="1" stop-color="#61f6d6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="160" height="80" fill="url(#sky)"/>
+    <path stroke="white" opacity=".74" stroke-width=".7" stroke-linecap="round" d="M20 14h2m-1-1v2M132 11h3m-1.5-1.5v3M40 36h2m-1-1v2M121 34h1.5M144 21h1M68 8h1"/>
+    <path d="m119 31 31-17" stroke="url(#tail)" stroke-width=".9"/><circle cx="119" cy="31" r="1" fill="#cbfff5"/>
+    <path fill="#116279" d="M0 51 11 55 18 53 38 63 46 61 72 67 100 66 118 63 141 48 149 52 160 44V80H0Z"/>
+    <path fill="#0f3e62" d="M0 59 26 65 32 63 63 70 78 72 112 67 125 60 131 62 152 51 160 54V80H0Z"/>
+    <path fill="none" stroke="#61f6d6" stroke-width="3" opacity=".18" d="M-2 72Q37 76 85 69T163 69"/>
+    <path fill="none" stroke="#61f6d6" stroke-width=".9" d="M-2 72Q37 76 85 69T163 69"/>
+    <g transform="translate(48 13)"><g fill="none" stroke="#61f6d6" stroke-width="1.7"><circle cx="3" cy="3" r="2.1"/><circle cx="13" cy="3" r="2.1"/><circle cx="8" cy="13.5" r="2.1"/><path d="M3 5v1q0 2 2 2h6q2 0 2-2V5M8 8v3.5"/></g></g>
+    <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+      <text x="70" y="27" fill="#61f6d6" font-size="16" font-weight="600">Forks</text>
+      <text x="80" y="58" text-anchor="middle" fill="white" font-size="30" font-weight="700">404</text>
+    </g>
+  </g>
+</svg>
