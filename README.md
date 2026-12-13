@@ -11,7 +11,7 @@
   <a href="README.en.md"><img src="docs/art/badges/english.svg" alt="English" height="20"></a>
 </p>
 
-<p align="center"><strong>跟着开源项目，从第一屏做到正式上线。</strong></p>
+<p align="center"><strong>跟着开源项目，从第一屏到上线</strong></p>
 
 <p align="center">
   <a href="#作者专栏"><picture><source media="(max-width: 600px)" srcset="docs/art/start-small.svg"><img src="docs/art/start.svg" width="30%" alt="读免费教程"></picture></a>
@@ -21,7 +21,7 @@
 
 <p align="center">
   <a href="docs/collection.md"><strong>117 条资源</strong></a> ·
-  <a href="docs/field-guide.md"><strong>10 个实战任务</strong></a> ·
+  <a href="docs/field-guide.md"><strong>10 个练习</strong></a> ·
   <a href="#源码挑战"><strong>源码挑战</strong></a>
 </p>
 

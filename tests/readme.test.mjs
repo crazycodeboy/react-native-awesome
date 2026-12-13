@@ -62,7 +62,7 @@ test('all published sections and downloads remain reachable from the homepage', 
   assert.ok(tasks.length >= 10);
   const firstScreen = homepage.split('## 作者课程')[0];
   assert.ok(firstScreen.includes('href="docs/collection.md"><strong>'+indexed.length+' 条资源'));
-  assert.ok(firstScreen.includes('href="docs/field-guide.md"><strong>'+tasks.length+' 个实战任务'));
+  assert.ok(firstScreen.includes('href="docs/field-guide.md"><strong>'+tasks.length+' 个练习'));
   assert.ok(firstScreen.includes('href="#源码挑战"'));
 });
 
