@@ -6,36 +6,36 @@
 </p>
 
 <p align="center">
-  <a href="#资源目录"><img src="docs/art/badges/awesome.svg" alt="awesome" height="20"></a>
-  <a href="README.md"><img src="docs/art/badges/chinese.svg" alt="中文" height="20"></a>
-  <a href="README.en.md"><img src="docs/art/badges/english.svg" alt="English" height="20"></a>
+  <a href="#资源目录"><img src="docs/art/badges/awesome.svg" alt="awesome" height="19"></a>
+  <a href="README.md"><img src="docs/art/badges/chinese.svg" alt="中文" height="19"></a>
+  <a href="README.en.md"><img src="docs/art/badges/english.svg" alt="English" height="19"></a>
 </p>
 
-<p align="center"><strong>按功能找组件，读真实 App 的源码，查旧库的替代方案。</strong></p>
+<p align="center"><strong>按功能找组件，读真实项目源码</strong></p>
 
 <a name="目录"></a><a name="资源目录"></a>
 
-<h3 align="center">
-  <a href="#组件选型">🧩 选组件</a>　<a href="#新建应用">🚀 跑示例</a>　<a href="#升级旧项目">🛠 换旧库</a>
-</h3>
-
 <p align="center">
-  <a href="#底部导航">底部导航</a> · <a href="#长列表">长列表</a> · <a href="#侧滑删除">侧滑删除</a> · <a href="#照片与相机">选照片</a><br>
-  <a href="#本地存储">本地存储</a> · <a href="#弹框与提示">弹框提示</a> · <a href="#开源-app">开源 App</a> · <a href="#调试与发布">调试发布</a>
+  <a href="#组件选型"><strong>🧩 选组件</strong></a> <a href="#新建应用"><strong>🚀 跑示例</strong></a> <a href="#升级旧项目"><strong>🛠 换旧库</strong></a>
 </p>
 
 <p align="center">
-  <a href="#作者专栏"><strong>作者专栏</strong></a> · <a href="docs/field-guide.md">10 个练习</a> · <a href="docs/collection.md">历年资料 120 条</a><br>
-  <a href="#源码挑战">源码挑战</a> · <a href="tools/README.md">升级报告示例</a> · <a href="#电子书与下载">电子书</a> · <a href="#ai-辅助开发">AI 辅助</a>
+  <a href="#底部导航">底部导航</a> · <a href="#长列表">长列表</a> · <a href="#侧滑删除">侧滑删除</a><br>
+  <a href="#照片与相机">选照片</a> · <a href="#本地存储">本地存储</a> · <a href="#弹框与提示">弹框提示</a>
 </p>
 
-> **2026 年 12 月更新**　[周末去哪儿？](#新建应用) 用一个文件跑通列表排序。想给应用加底栏？先看 [Expo Router 和 React Navigation 各自的接法](#底部导航)。
+<p align="center">
+  <a href="#开源-app">开源 App</a> · <a href="#作者专栏"><strong>作者专栏</strong></a> · <a href="#源码挑战">源码挑战</a><br>
+  <a href="docs/field-guide.md">10 个练习</a> · <a href="docs/collection.md">历年资料 120 条</a>
+</p>
+
+> **2026 年 12 月**　[周末去哪儿？](#新建应用) 选中一个地点，把列表倒过来。高亮还在原来的地点吗？
 
 <a name="组件"></a><a name="ui"></a><a name="框架"></a><a name="库"></a>
 
 ## 组件选型
 
-先在 [React Native Directory](https://reactnative.directory/) 查平台支持，再按[原生集成方式](https://reactnative.dev/docs/libraries)验证。下文区分文档、源码和实测结果。
+用 [React Native Directory](https://reactnative.directory/) 查平台支持，接入后按[集成指南](https://reactnative.dev/docs/libraries)在目标设备上验证。
 
 <a name="navigation"></a><a name="tablayout"></a>
 
@@ -85,13 +85,15 @@
 <a name="viewpager"></a><a name="text-rich-content"></a><a name="material-design"></a>
 
 - **横向翻页**　连续滑动的卡片用 [ScrollView 的分页属性](https://reactnative.dev/docs/scrollview#pagingenabled)，需要按页切换的原生容器可看 [PagerView](https://github.com/callstack/react-native-pager-view)。核对所选版本的架构要求。
-- **文字与布局**　用 [Text](https://reactnative.dev/docs/text) 嵌套不同样式的文字，跟着[个人资料页练习](docs/field-guide.md#第一屏)测试大字体。Material Design 组件可以从 [React Native Paper](https://callstack.github.io/react-native-paper/) 开始。
+- **文字与布局**　用 [Text](https://reactnative.dev/docs/text) 嵌套不同样式的文字，跟着[个人资料页练习](docs/field-guide.md#第一屏)测试大字体。Material Design 组件可以从 [React Native Paper](https://oss.callstack.com/react-native-paper/) 开始。
 - **通知与动画**　[接收推送](docs/field-guide.md#通知)时检查前后台点击行为。[按钮反馈](docs/field-guide.md#交互与无障碍)要兼顾读屏和减少动态效果设置。
 - **启动屏**　对照 [Expo SplashScreen](https://docs.expo.dev/versions/latest/sdk/splash-screen/)、[react-native-splash-screen](https://github.com/crazycodeboy/react-native-splash-screen) 和[旧项目的隐藏时机](https://github.com/crazycodeboy/GitHubPopular/blob/6579440ee8748991be9baee3e5491ae5a4a6773b/js/page/WelcomePage.js#L18-L37)。用发布构建验证冷启动。
 - **头像和图标**　从 [Text Avatar 姓名测试](https://github.com/hicay/react-native-text-avatar/blob/08bdea871da75e7eba7f71794fe0c31fc7ad2c10/src/__tests__/initials.test.ts)读到[取字实现](https://github.com/hicay/react-native-text-avatar/blob/08bdea871da75e7eba7f71794fe0c31fc7ad2c10/src/initials.ts)，分别试试中文、emoji 和空字符串。图标可查 [Vector Icons](https://github.com/oblador/react-native-vector-icons)。
 - **音视频**　从 [Agora Expo 示例](https://github.com/AgoraIO-Extensions/react-native-agora/blob/515832945193aea1b0442ac7988b7c7facd566c3/examples/expo/app/examples/basic/JoinChannelVideo/JoinChannelVideo.tsx) 追踪预览、加入和离开频道。读代码无需开通服务，实际接入需核对服务条件。
 
-[往期组件与替代资料](docs/collection.md#组件) · [早期框架与库](docs/collection.md#框架与库) · [回到目录](#资源目录)
+[调试发布](#调试与发布) · [AI 辅助](#ai-辅助开发) · [升级报告示例](tools/README.md) · [电子书](#电子书与下载)
+
+[往期组件](docs/collection.md#组件) · [早期框架与库](docs/collection.md#框架与库) · [回到目录](#资源目录)
 
 <a name="教程"></a><a name="react-native"></a><a name="react-native-1"></a>
 
@@ -107,7 +109,9 @@
   <img src="examples/first-list/after.png" width="30%" alt="倒序后，落日码头移到第 4 站，仍显示已选">
 </p>
 
-**已经下载仓库？** 直接按[示例目录的说明](examples/first-list/README.md)运行。想从头写，准备 [Node.js LTS](https://nodejs.org/) 和[与 SDK 58 匹配的 Expo Go](https://expo.dev/go)，在空目录中创建一个[空白项目](https://docs.expo.dev/more/create-expo/#--template)。
+**直接试用**　[查看示例和运行说明](examples/first-list/README.md) · [下载项目包](https://github.com/crazycodeboy/react-native-awesome/releases/tag/v2026.12.1)
+
+**从头创建**　准备 [Node.js LTS](https://nodejs.org/) 和[与 SDK 58 匹配的 Expo Go](https://expo.dev/go)，在空目录中创建一个[空白项目](https://docs.expo.dev/more/create-expo/#--template)。
 
 ```sh
 npx create-expo-app@5.0.0 rn-first-list --template expo-template-blank@58.0.39
@@ -332,4 +336,4 @@ cd rn-first-list
 
 [推荐资源或纠错](CONTRIBUTING.md) · [工具版本](https://github.com/crazycodeboy/react-native-awesome/releases) · [回到目录](#资源目录)
 
-感谢社区投稿 #10、#12、#13、#19、#20。下次选组件时，给这份指南加个 **Star** 就能回来查。想跟读真实 App 的源码，欢迎[关注 CrazyCodeBoy](https://github.com/crazycodeboy)。
+感谢社区投稿 #10、#12、#13、#19、#20。给这份指南加个 **Star**，下次选组件时可以回来查。想跟读真实 App 的源码，欢迎[关注 CrazyCodeBoy](https://github.com/crazycodeboy)。

@@ -6,9 +6,9 @@
 </p>
 
 <p align="center">
-  <a href="#start-here"><img src="docs/art/badges/awesome.svg" alt="awesome" height="20"></a>
-  <a href="README.md"><img src="docs/art/badges/chinese.svg" alt="中文" height="20"></a>
-  <a href="README.en.md"><img src="docs/art/badges/english.svg" alt="English" height="20"></a>
+  <a href="#start-here"><img src="docs/art/badges/awesome.svg" alt="awesome" height="19"></a>
+  <a href="README.md"><img src="docs/art/badges/chinese.svg" alt="中文" height="19"></a>
+  <a href="README.en.md"><img src="docs/art/badges/english.svg" alt="English" height="19"></a>
 </p>
 
 <p align="center"><strong>Choose a component, try a working example, or replace a legacy library.</strong></p>
@@ -42,7 +42,7 @@ Try a four-stop city walk. This example uses the Expo SDK 58 blank template and 
   <img src="examples/first-list/after.png" width="30%" alt="Sunset Pier still selected in the last row after sorting">
 </p>
 
-Already have a checkout? [Run the included project](examples/first-list/README.md#quick-start). To start from scratch, use [Node.js LTS](https://nodejs.org/) and [Expo Go for SDK 58](https://expo.dev/go).
+[Get the project archive](https://github.com/crazycodeboy/react-native-awesome/releases/tag/v2026.12.1) or [run the included project](examples/first-list/README.md#quick-start). To start from scratch, use [Node.js LTS](https://nodejs.org/) and [Expo Go for SDK 58](https://expo.dev/go).
 
 ```sh
 npx create-expo-app@5.0.0 rn-first-list --template expo-template-blank@58.0.39
