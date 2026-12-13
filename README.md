@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/topic-stars.md"><img src="docs/art/badges/topic-stars.svg" width="320" alt="GitHub React Native 话题 · Star 数前 0.5% · 2026-12-13" title="在 70,130 个仓库中排名第 288 · 查看统计方法"></a><br>
+  <a href="docs/topic-stars.md"><img src="docs/art/badges/topic-stars.svg" width="320" alt="GitHub React Native 话题 · Star 数前 0.5% · 2026.12" title="在 70,130 个仓库中排名第 288 · 查看统计方法"></a><br>
   <a href="#资源目录"><img src="docs/art/badges/awesome.svg" alt="awesome" height="19"></a>
   <a href="README.md"><img src="docs/art/badges/chinese.svg" alt="中文" height="19"></a>
   <a href="README.en.md"><img src="docs/art/badges/english.svg" alt="English" height="19"></a>
@@ -607,7 +607,7 @@ cd rn-first-list
 
 **GitHub `react-native` 话题 · Star 数前 0.5%**
 
-2026 年 12 月 13 日，按 Star 数统计，这份清单在该话题的 70,130 个公开非 Fork 仓库中排名 **第 288**。[统计方法](docs/topic-stars.md)
+2026 年 12 月，按 Star 数统计，这份清单在该话题的 70,130 个公开非 Fork 仓库中排名 **第 288**。[统计方法](docs/topic-stars.md)
 
 - **社区收录**　[《混合应用技术汇总》](https://github.com/abc-club/programmer-book/blob/e8e5727b60313e8384c36fb6f0df2d205a81e3c0/HYBRID.md?plain=1#L40) 和 [《React Native 学习列表》](https://github.com/joggerplus/ReactNativeRollingExamples/blob/c512900427b89dfea9d15137d9a84515c6d171a5/react-native_Study_List.md?plain=1#L25) 都收录了这份清单。
 - **研究样本**　2023 年，一项关于 [GitHub 工作流与安全策略的研究](https://arxiv.org/abs/2305.16120) 将本项目纳入了 [React Native 样本](https://github.com/jayala-29/svm2023-artifacts/blob/12c6e4e44ee677bcb3fdac43ba2cf6b1162f1fba/top-overall-and-trending-topics/1000-repos/React-Native-repos.txt#L212)。
