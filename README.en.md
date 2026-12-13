@@ -11,15 +11,274 @@
   <a href="README.en.md"><img src="docs/art/badges/english.svg" alt="English" height="19"></a>
 </p>
 
-<p align="center"><strong>Choose a component, try a working example, or replace a legacy library.</strong></p>
+<p align="center"><strong>React Native Awesome</strong><br>A curated collection of components, tutorials, tools, open-source apps and news.</p>
 
-<p align="center">
-  <a href="#start-here">Choose a component</a> · <a href="#run-the-example">Run the example</a> · <a href="#upgrade-an-app">Upgrade an app</a>
-</p>
+## Start here
+
+**[Components](#components)** · [UI](#ui-kits) · [Icons](#icons-and-styling) · [Navigation](#tabs-and-navigation) · [Carousels](#pagers-and-carousels) · [Lists](#lists-and-scrolling) · [Swipe actions](#swipe-actions) · [Forms](#inputs-and-forms) · [Text](#text-and-rich-content) · [Dialogs](#dialogs-and-feedback) · [Animation](#animation-and-gestures) · [Photos](#images-and-cameras) · [Video](#audio-and-video) · [Maps](#maps-and-location) · [Charts](#charts-and-drawing) · [Splash screens](#splash-screens)
+
+**Development** · [Frameworks](#frameworks) · [Libraries](#libraries) · [Tools](#tools) · [Desktop and TV](#beyond-android-and-ios) · [Open-source apps](#read-real-apps) · [Docs](#websites-and-documentation)
+
+**Learning** · [Tutorials](#tutorials) · [Videos](#videos) · [News](#news-and-discussions) · [Downloads](#downloads) · [Example app](#run-the-example) · [Upgrades](#upgrade-an-app) · [CrazyCodeBoy](#more-from-crazycodeboy)
 
 [中文首页](README.md) · [Archive of 120 resources in Chinese](docs/collection.md) · [10 exercises in Chinese](docs/field-guide.md)
 
-## Start here
+## Components
+
+Check platform support in [React Native Directory](https://reactnative.directory/) or browse the [core components and APIs](https://reactnative.dev/docs/components-and-apis). Earlier and archived entries are included for reference when reading older apps.
+
+### UI kits
+
+- [React Native Paper](https://oss.callstack.com/react-native-paper/) · Material Design buttons, cards and dialogs
+- [React Native Elements](https://github.com/react-native-elements/react-native-elements) · Avatars, search bars and badges
+- [Wix UI Lib](https://github.com/wix/react-native-ui-lib) · Components, colors and typography
+- [Tamagui](https://github.com/tamagui/tamagui) · Shared native and web components and themes
+- **Earlier Material kits** · [mrn](https://github.com/binggg/mrn) · [react-native-material-design (archived)](https://github.com/invertase/react-native-material-design)
+
+### Icons and styling
+
+- [react-native-vector-icons](https://github.com/oblador/react-native-vector-icons) · Icon families for navigation and tab bars
+- **Initials as avatars** · [react-native-text-avatar](https://github.com/hicay/react-native-text-avatar/blob/08bdea871da75e7eba7f71794fe0c31fc7ad2c10/src/initials.ts) · [Tests for names and emoji](https://github.com/hicay/react-native-text-avatar/blob/08bdea871da75e7eba7f71794fe0c31fc7ad2c10/src/__tests__/initials.test.ts)
+- **Styles and themes** · [NativeWind](https://github.com/nativewind/nativewind) · [Restyle](https://github.com/Shopify/restyle) · [useColorScheme](https://reactnative.dev/docs/usecolorscheme)
+- **Fonts and gradients** · [Expo Font](https://docs.expo.dev/versions/latest/sdk/font/) · [LinearGradient](https://docs.expo.dev/versions/latest/sdk/linear-gradient/)
+- **Insets and status bars** · [Safe Area Context](https://github.com/AppAndFlow/react-native-safe-area-context) · [StatusBar](https://reactnative.dev/docs/statusbar)
+
+### Tabs and navigation
+
+- **File-based routing** · [Expo Router](https://docs.expo.dev/router/introduction/) · [Stack](https://docs.expo.dev/router/advanced/stack/) · [Tabs](https://docs.expo.dev/router/advanced/tabs/) · [Native tabs](https://docs.expo.dev/router/advanced/native-tabs/)
+- **React Navigation** · [Setup](https://reactnavigation.org/docs/getting-started/) · [Native Stack](https://reactnavigation.org/docs/native-stack-navigator/) · [Bottom Tabs](https://reactnavigation.org/docs/bottom-tab-navigator/) · [Material Top Tabs](https://reactnavigation.org/docs/material-top-tab-navigator/) · [Drawer](https://reactnavigation.org/docs/drawer-navigator/)
+- **Deep links and parameters** · [Linking](https://reactnative.dev/docs/linking) · [Link configuration](https://reactnavigation.org/docs/configuring-links/) · [URL parameters](https://docs.expo.dev/router/reference/url-parameters/)
+- [react-native-screens](https://github.com/software-mansion/react-native-screens) · Native screen containers for navigators
+- **Earlier routing and headers** · [react-native-router-flux](https://github.com/aksonov/react-native-router-flux) · [react-native-navbar](https://github.com/Kureev/react-native-navbar)
+- **Earlier tabs** · [react-native-tab-navigator](https://github.com/ptomasroos/react-native-tab-navigator) · [react-native-scrollable-tab-view](https://github.com/ptomasroos/react-native-scrollable-tab-view)
+- **Earlier drawers** · [react-native-drawer-layout](https://github.com/iodine/react-native-drawer-layout) · [react-native-drawer](https://github.com/root-two/react-native-drawer)
+
+### Pagers and carousels
+
+- [react-native-pager-view](https://github.com/callstack/react-native-pager-view) · Native paged views for horizontal swiping
+- [react-native-reanimated-carousel](https://github.com/dohooo/react-native-reanimated-carousel) · Carousels with custom transitions
+- [ScrollView · pagingEnabled](https://reactnative.dev/docs/scrollview#pagingenabled) · Snap a short set of cards to page boundaries
+- **Earlier carousels** · [react-native-swiper](https://github.com/leecade/react-native-swiper) · [react-native-looped-carousel](https://github.com/phil-r/react-native-looped-carousel)
+
+### Lists and scrolling
+
+- [FlatList](https://reactnative.dev/docs/flatlist) · Render long feeds of similar rows
+- [SectionList](https://reactnative.dev/docs/sectionlist) · Group rows under section headers
+- [FlashList](https://shopify.github.io/flash-list/) · Recycled rows for long feeds
+- **Scroll and refresh** · [ScrollView](https://reactnative.dev/docs/scrollview) · [RefreshControl](https://reactnative.dev/docs/refreshcontrol) · [VirtualizedList](https://reactnative.dev/docs/virtualizedlist)
+- **Drag to reorder** · [DraggableFlatList](https://github.com/computerjazz/react-native-draggable-flatlist)
+- **Reverse a list** · [Selection by ID](examples/first-list/App.js) · [Run the example](#run-the-example)
+- **Earlier pull to refresh** · [react-native-refreshable-listview](https://github.com/jsdf/react-native-refreshable-listview)
+- **Earlier sortable lists** · [react-native-sortable-listview](https://github.com/deanmcpherson/react-native-sortable-listview) · [react-native-draggablelist](https://github.com/hzzcc/react-native-draggablelist) · [react-native-SortableList](https://github.com/hayeah/react-native-SortableList)
+
+### Swipe actions
+
+- [Reanimated Swipeable](https://docs.swmansion.com/react-native-gesture-handler/docs/components/reanimated_swipeable/) · Reveal row actions with gestures and animation
+- [react-native-swipe-list-view](https://github.com/jemise111/react-native-swipe-list-view) · Front and back views for swipeable rows
+- **Mattermost source** · [Swipe menu](https://github.com/mattermost/mattermost-mobile/blob/f6ff1dae95d4880809b20141346681cfeb39c416/app/screens/global_drafts/components/draft_and_scheduled_post_swipe_actions.tsx) · [Delete confirmation test](https://github.com/mattermost/mattermost-mobile/blob/f6ff1dae95d4880809b20141346681cfeb39c416/app/screens/global_drafts/components/draft_and_scheduled_post_swipe_actions.test.tsx#L102-L154)
+- [react-native-swipeout](https://github.com/dancormier/react-native-swipeout) · Archived implementation for earlier apps
+
+### Inputs and forms
+
+- **Core controls** · [TextInput](https://reactnative.dev/docs/textinput) · [Switch](https://reactnative.dev/docs/switch) · [Button](https://reactnative.dev/docs/button) · [Pressable](https://reactnative.dev/docs/pressable)
+- **Keyboard insets** · [KeyboardAvoidingView](https://reactnative.dev/docs/keyboardavoidingview) · [Keyboard Controller](https://github.com/kirillzyusko/react-native-keyboard-controller)
+- [React Hook Form](https://github.com/react-hook-form/react-hook-form) · Field state, validation and submission
+- **Options and values** · [Picker](https://github.com/react-native-picker/picker) · [Slider](https://github.com/callstack/react-native-slider)
+- **Dates and calendars** · [DateTimePicker](https://github.com/react-native-datetimepicker/datetimepicker) · [react-native-calendars](https://github.com/wix/react-native-calendars)
+- [tcomb-form-native](https://github.com/gcanti/tcomb-form-native) · An earlier model-driven form library
+
+### Text and rich content
+
+- [Text](https://reactnative.dev/docs/text) · Nested styles, line limits and truncation
+- [react-native-live-markdown](https://github.com/Expensify/react-native-live-markdown) · Format Markdown as you type
+- [React Native WebView](https://github.com/react-native-webview/react-native-webview/blob/master/docs/Guide.md) · Embed pages and handle navigation and messages
+- **Earlier HTML rendering** · [react-native-htmlview](https://github.com/jsdf/react-native-htmlview) · [Render HTML (archived)](https://github.com/meliorence/react-native-render-html)
+
+### Dialogs and feedback
+
+- [Alert](https://reactnative.dev/docs/alert) · System confirmation dialogs
+- [Modal](https://reactnative.dev/docs/modal) · Present custom content over the current view
+- [react-native-easy-toast](https://github.com/crazycodeboy/react-native-easy-toast) · Brief messages with configurable placement and duration
+- [Bottom Sheet](https://github.com/gorhom/react-native-bottom-sheet) · Draggable bottom panels
+- **Overlays and progress** · [react-native-modal](https://github.com/react-native-modal/react-native-modal) · [Portal](https://github.com/gorhom/react-native-portal) · [ActivityIndicator](https://reactnative.dev/docs/activityindicator)
+- [react-native-popover](https://github.com/jeanregisser/react-native-popover) · An earlier anchored popover
+
+### Animation and gestures
+
+- **Built-in motion** · [Animated](https://reactnative.dev/docs/animated) · [LayoutAnimation](https://reactnative.dev/docs/layoutanimation) · [Animation guide](https://reactnative.dev/docs/animations)
+- [Reanimated](https://docs.swmansion.com/react-native-reanimated/) · Drive animations from scrolling and gestures
+- **Pan and multi-touch** · [Gesture Handler](https://docs.swmansion.com/react-native-gesture-handler/) · [PanResponder](https://reactnative.dev/docs/panresponder)
+- [Lottie](https://github.com/lottie-react-native/lottie-react-native) · Play exported motion graphics
+- **Haptics and accessibility** · [Haptics](https://docs.expo.dev/versions/latest/sdk/haptics/) · [AccessibilityInfo](https://reactnative.dev/docs/accessibilityinfo) · [Screen reader labels](https://reactnative.dev/docs/accessibility)
+
+### Images and cameras
+
+- **Display and cache** · [Image](https://reactnative.dev/docs/image) · [Expo Image](https://docs.expo.dev/versions/latest/sdk/image/)
+- **System image pickers** · [Expo ImagePicker](https://docs.expo.dev/versions/latest/sdk/imagepicker/) · [react-native-image-picker](https://github.com/react-native-image-picker/react-native-image-picker)
+- **In-app camera previews** · [Expo Camera](https://docs.expo.dev/versions/latest/sdk/camera/) · [VisionCamera](https://github.com/margelo/react-native-vision-camera)
+- [MediaLibrary](https://docs.expo.dev/versions/latest/sdk/media-library/) · Browse albums and media assets
+
+### Audio and video
+
+- [Expo Audio](https://docs.expo.dev/versions/latest/sdk/audio/) · Record and play audio
+- **Video playback** · [Expo Video](https://docs.expo.dev/versions/latest/sdk/video/) · [react-native-video](https://github.com/TheWidlarzGroup/react-native-video)
+- [React Native Agora](https://github.com/AgoraIO-Extensions/react-native-agora/blob/515832945193aea1b0442ac7988b7c7facd566c3/examples/expo/app/examples/basic/JoinChannelVideo/JoinChannelVideo.tsx) · Video calling example that requires service configuration to run
+
+### Maps and location
+
+- [react-native-maps](https://github.com/react-native-maps/react-native-maps) · Markers, polylines and overlays. Configure the provider for each platform
+- [Expo Location](https://docs.expo.dev/versions/latest/sdk/location/) · Read coordinates and subscribe to location changes
+- [Expo Maps](https://docs.expo.dev/versions/latest/sdk/maps/) · Native map views and platform build requirements
+
+### Charts and drawing
+
+- [react-native-svg](https://github.com/software-mansion/react-native-svg) · Vector paths, shapes and gradients
+- [React Native Skia](https://github.com/wcandillon/react-native-skia) · Draw 2D graphics on a canvas
+- [Victory Native](https://github.com/FormidableLabs/victory-native-xl) · Interactive line and bar charts
+
+### Splash screens
+
+- **Splash screen visibility** · [Expo SplashScreen](https://docs.expo.dev/versions/latest/sdk/splash-screen/) · [react-native-splash-screen](https://github.com/crazycodeboy/react-native-splash-screen) · [When to hide it](https://github.com/crazycodeboy/GitHubPopular/blob/6579440ee8748991be9baee3e5491ae5a4a6773b/js/page/WelcomePage.js#L18-L37)
+- [react-native-launch-image](https://github.com/reactnativecn/react-native-launch-image) · An earlier iOS launch image implementation
+
+[↑ Back to contents](#start-here)
+
+## Frameworks
+
+- [React Native](https://reactnative.dev/docs/getting-started) · Native apps built with React
+- [Expo](https://docs.expo.dev/versions/latest/) · SDK reference and examples
+- [Ignite](https://github.com/infinitered/ignite) · Starter project and generators
+- [NativeBase](https://github.com/GeekyAnts/NativeBase) · An earlier cross-platform UI framework
+
+## Libraries
+
+### Local storage
+
+- [AsyncStorage](https://docs.expo.dev/versions/latest/sdk/async-storage/) · Unencrypted key-value storage for preferences
+- [react-native-mmkv](https://github.com/margelo/react-native-mmkv) · Synchronous local key-value access
+- [SQLite](https://docs.expo.dev/versions/latest/sdk/sqlite/) · Query structured records offline
+- **Credentials and small secrets** · [SecureStore](https://docs.expo.dev/versions/latest/sdk/securestore/) · [react-native-keychain](https://github.com/oblador/react-native-keychain)
+- **Files and documents** · [FileSystem](https://docs.expo.dev/versions/latest/sdk/filesystem/) · [DocumentPicker](https://docs.expo.dev/versions/latest/sdk/document-picker/) · [React Native Documents](https://github.com/react-native-documents/document-picker)
+
+### Networking and state
+
+- **Requests and connectivity** · [Fetch](https://reactnative.dev/docs/network) · [NetInfo](https://github.com/react-native-netinfo/react-native-netinfo) · [Expo Network](https://docs.expo.dev/versions/latest/sdk/network/)
+- [TanStack Query](https://tanstack.com/query/latest/docs/framework/react/react-native) · Server data, caching and refetching
+- **Redux ecosystem** · [Redux](https://github.com/reduxjs/redux) · [Redux Toolkit](https://redux.js.org/toolkit/tutorials/quick-start) · [React Redux Hooks](https://redux.js.org/react-redux/api/hooks) · [RTK Query](https://redux.js.org/toolkit/rtk-query/overview)
+- **Shared state** · [Zustand](https://github.com/pmndrs/zustand) · [Jotai](https://github.com/pmndrs/jotai)
+- **Localization** · [react-i18next](https://github.com/i18next/react-i18next) · [Expo Localization](https://docs.expo.dev/versions/latest/sdk/localization/) · [Earlier redux-react-native-i18n](https://github.com/derzunov/redux-react-native-i18n)
+
+### Notifications and sharing
+
+- **Notifications** · [Expo Notifications](https://docs.expo.dev/versions/latest/sdk/notifications/) · [Push setup](https://docs.expo.dev/push-notifications/push-notifications-setup/) · [Handling notifications](https://docs.expo.dev/push-notifications/receiving-notifications/)
+- **Share sheets** · [Share](https://reactnative.dev/docs/share) · [Expo Sharing](https://docs.expo.dev/versions/latest/sdk/sharing/) · [react-native-share](https://github.com/react-native-share/react-native-share)
+- **Clipboard and printing** · [Clipboard](https://docs.expo.dev/versions/latest/sdk/clipboard/) · [Print](https://docs.expo.dev/versions/latest/sdk/print/)
+- [RNShareSDK](https://github.com/Code4Bull/RNShareSDK) · Earlier sharing and sign-in integration
+
+### Device APIs and permissions
+
+- [react-native-permissions](https://github.com/zoontek/react-native-permissions) · Check and request platform permissions
+- **Hardware** · [Device](https://docs.expo.dev/versions/latest/sdk/device/) · [Sensors](https://docs.expo.dev/versions/latest/sdk/sensors/) · [ScreenOrientation](https://docs.expo.dev/versions/latest/sdk/screen-orientation/)
+- **Contacts and local authentication** · [Contacts](https://docs.expo.dev/versions/latest/sdk/contacts/) · [LocalAuthentication](https://docs.expo.dev/versions/latest/sdk/local-authentication/)
+- [@authing/rn](https://github.com/Authing/authing-rn-sdk/blob/2851fbd6bd84b6fc837b242ef2b51e5dee2b69d6/package.json) · Dependency manifest of an earlier sign-in component. Integration requires a backend
+
+[↑ Back to contents](#start-here)
+
+## Tools
+
+### Development and debugging
+
+- **Editors and native projects** · [VS Code](https://code.visualstudio.com/) · [WebStorm](https://www.jetbrains.com/webstorm/) · [Android Studio](https://developer.android.com/studio) · [Xcode](https://developer.apple.com/xcode/)
+- **Tooling and runtime** · [Community CLI](https://github.com/react-native-community/cli) · [Hermes](https://reactnative.dev/docs/hermes) · [Expo Go](https://expo.dev/go)
+- [React Native DevTools](https://reactnative.dev/docs/react-native-devtools) · Inspect components, set breakpoints and profile code
+- [Reactotron](https://github.com/infinitered/reactotron) · Inspect app state and requests on the desktop
+- [Storybook](https://github.com/storybookjs/react-native) · Preview components in isolation
+- [Nuclide](https://github.com/facebookarchive/nuclide) · Archived developer tools for Atom
+
+### Testing and delivery
+
+- **Unit and component tests** · [Jest](https://docs.expo.dev/develop/unit-testing/) · [React Native Testing Library](https://github.com/callstack/react-native-testing-library)
+- **End-to-end tests** · [Detox](https://github.com/wix/Detox) · [Maestro workflows](https://docs.expo.dev/eas/workflows/examples/e2e-tests/)
+- **Builds and distribution** · [EAS Build](https://docs.expo.dev/build/introduction/) · [Internal builds](https://docs.expo.dev/build/internal-distribution/) · [Store submission](https://docs.expo.dev/deploy/submit-to-app-stores/)
+- **Template diffs** · [Upgrade Helper](https://github.com/react-native-community/upgrade-helper) · [rn-diff-purge](https://github.com/react-native-community/rn-diff-purge)
+- **App updates** · [EAS Update](https://docs.expo.dev/eas-update/introduction/) · [CodePush (archived)](https://github.com/microsoft/react-native-code-push)
+
+## Beyond Android and iOS
+
+- [React Native Web](https://github.com/react/react-native-web) · Render React Native components in the browser
+- **Desktop** · [React Native Windows](https://github.com/microsoft/react-native-windows) · [React Native macOS](https://github.com/microsoft/react-native-macos) · [Earlier macOS port](https://github.com/ptmt/react-native-macos)
+- [React Native TV](https://github.com/react-native-tvos/react-native-tvos) · React Native for Apple TV and Android TV
+- [Other platforms](https://reactnative.dev/docs/out-of-tree-platforms) · Find other platform implementations
+
+[↑ Back to contents](#start-here)
+
+## Read real apps
+
+Some of the earlier apps use older toolchains. Check their dependencies before running them.
+
+### Projects to explore
+
+- **GitHubPopular** · [Repository browser](https://github.com/crazycodeboy/GitHubPopular) · [Screenshots](https://github.com/crazycodeboy/GitHubPopular/tree/6579440ee8748991be9baee3e5491ae5a4a6773b/resource/screenshot) · [How favorites work (Chinese)](docs/github-popular.md)
+- **Bluesky** · [Social client](https://github.com/bluesky-social/social-app) · [From a URL to a screen](https://github.com/bluesky-social/social-app/blob/20343d8505c9f5883cff439bd02dc323e1ea8bb6/src/Navigation.tsx#L1231)
+- **Mattermost** · [Team chat](https://github.com/mattermost/mattermost-mobile) · [Draft actions](https://github.com/mattermost/mattermost-mobile/blob/f6ff1dae95d4880809b20141346681cfeb39c416/app/screens/global_drafts/components/draft_and_scheduled_post_swipe_actions.tsx)
+- [Joplin](https://github.com/laurent22/joplin/tree/dev/packages/app-mobile) · The mobile app for a note-taking project
+- [Expensify](https://github.com/Expensify/App) · Shared interfaces for expense tracking
+- [Rocket.Chat](https://github.com/RocketChat/Rocket.Chat.ReactNative) · Open-source chat client
+- [Waifu Deck](https://github.com/fancydirty/waifu-deck/blob/1544c09cfbe92ed61a2aab475e732c2e5b435ea8/src/components/swipe-card.tsx#L202-L225) · Card gestures and reduced motion
+
+### Example projects
+
+- [RNTester](https://github.com/react/react-native/tree/main/packages/rn-tester) · React Native component demonstrations
+- [Expo Examples](https://github.com/expo/examples) · Standalone examples by feature
+- [Expo Native Component List](https://github.com/expo/expo/tree/main/apps/native-component-list) · See how Expo modules are used in an app
+
+### Earlier apps
+
+- **News and reading** · [Hacker News](https://github.com/iSimar/HackerNews-React-Native) · [Zhihu Daily](https://github.com/race604/ZhiHuDaily-React-Native) · [iReading](https://github.com/attentiveness/reading) · [Gank](https://github.com/poberwong/react-native-gank)
+- **Developer communities** · [GitHub Feed](https://github.com/xiekw2010/react-native-gitfeed) · [Git@OSC](https://github.com/rplees/react-native-gitosc/blob/0caf0daf7f657a56721776026fb93877eb760642/components/PersonalProjectComponent.js) · [CNode (archived)](https://github.com/osdio/noder-react-native)
+- **Design and shopping** · [Dribbble](https://github.com/catalinmiron/react-native-dribbble-app) · [Shopping](https://github.com/bigsui/shopping-react-native) · [Leanote](https://github.com/ele828/leanote-ios-rn)
+- **Stocks and sports** · [FinanceReactNative](https://github.com/7kfpun/FinanceReactNative) · [NBA](https://github.com/wwayne/react-native-nba-app)
+- **Desktop and events** · [Cross-platform calculator](https://github.com/benoitvallon/react-native-nw-react-calculator) · [Facebook F8 2016 (archived)](https://github.com/fbsamples/f8app)
+
+[↑ Back to contents](#start-here)
+
+## Websites and documentation
+
+- **React Native** · [Docs](https://reactnative.dev/docs/getting-started) · [Chinese docs](https://reactnative.cn/) · [Versions](https://reactnative.dev/versions) · [Architecture](https://reactnative.dev/architecture/landing-page) · [Showcase](https://reactnative.dev/showcase)
+- **React** · [Chinese docs](https://zh-hans.react.dev/) · [Quick start in Chinese](https://zh-hans.react.dev/learn) · [Hooks](https://zh-hans.react.dev/reference/react/hooks)
+- **Expo** · [Tutorial](https://docs.expo.dev/tutorial/introduction/) · [SDK reference](https://docs.expo.dev/versions/latest/) · [Routing](https://docs.expo.dev/router/basics/core-concepts/)
+- **Community** · [React community](https://react.dev/community) · [RN community](https://reactnative.dev/community/overview) · [React Native Directory](https://reactnative.directory/)
+
+## Tutorials
+
+- **Getting started** · [Core components](https://reactnative.dev/docs/intro-react-native-components) · [Layout](https://reactnative.dev/docs/flexbox) · [TypeScript](https://reactnative.dev/docs/typescript) · [Networking](https://reactnative.dev/docs/network)
+- **Native integration** · [Existing apps](https://reactnative.dev/docs/integration-with-existing-apps) · [Turbo Native Modules](https://reactnative.dev/docs/turbo-native-modules-introduction) · [Fabric components](https://reactnative.dev/docs/fabric-native-components-introduction) · [Expo Modules](https://docs.expo.dev/modules/overview/)
+- **Practice in Chinese** · [React and JavaScript](README.md#教程) · [Layouts](README.md#样式与布局) · [Native projects](README.md#项目实践与原生开发) · [Series](README.md#系列教程与早期实录)
+
+## Videos
+
+- [Expo on YouTube](https://www.youtube.com/@ExpoDevelopers) · Project demos, releases and developer tools
+- [React Native architecture talk](https://reactnative.dev/blog/2024/10/23/the-new-architecture-is-here) · Renderer, native modules and the event loop
+- [React Conf 2024](https://react.dev/blog/2024/05/22/react-conf-2024-recap) · Talks and recordings by topic
+- [React.js Conf 2016](https://www.youtube.com/playlist?list=PLb0IAmt7-GS0M8Q95RIc2lOM6nc77q1IY) · Early React conference playlist
+
+## News and discussions
+
+- **News** · [React Native blog](https://reactnative.dev/blog/) · [React blog](https://react.dev/blog) · [Expo blog](https://expo.dev/blog)
+- [Discussions and Proposals](https://github.com/react-native-community/discussions-and-proposals) · Community proposals for APIs and tooling
+- [React Native New Architecture](https://github.com/reactwg/react-native-new-architecture) · Working group discussions and migration material
+
+## Downloads
+
+- [Expo list example (ZIP)](https://github.com/crazycodeboy/react-native-awesome/releases/download/v2026.12.1/rn-first-list-sdk58.zip) · [Quick start](examples/first-list/README.md#quick-start)
+- [Preview the upgrade checklist (Chinese)](tools/README.md) · [Download the HTML file](https://github.com/crazycodeboy/react-native-awesome/releases/download/v2026.12/rn-check.html)
+- [ES6 in Depth (PDF, Chinese)](resource/download/%28%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BAES6%29ES6-in-depth.pdf)
+- [JavaScript Promise mini book (PDF, Chinese)](resource/download/%28JavaScript%20Promise%E8%BF%B7%E4%BD%A0%E4%B9%A6%28%E4%B8%AD%E6%96%87%E7%89%88%29%29javascript-promise-book.pdf)
+- [UIExplorer for Mac (historical ZIP)](resource/download/UIExplorer.zip)
+
+[↑ Back to contents](#start-here)
+
+## Choosing a component
 
 **Bottom tabs** · If your project uses Expo Router, start with [JavaScript tabs](https://docs.expo.dev/router/advanced/tabs/) or check the requirements for [native tabs](https://docs.expo.dev/router/advanced/native-tabs/). If you configure React Navigation directly, choose the [bottom tabs guide](https://reactnavigation.org/docs/bottom-tab-navigator/) that matches the installed version. Scroll to row 20 on one tab, switch tabs and come back. Check the active tab and the first visible row.
 
@@ -60,7 +319,7 @@ Checked with React Native 0.88.2 on an Android 15 emulator. On iOS only the Java
 
 ## Upgrade an app
 
-Replacing `react-native-tab-navigator`, `ListView` or the archived `react-native-swipeout`? [Compare the options above](#start-here) and record the old behavior before changing dependencies.
+Replacing `react-native-tab-navigator`, `ListView` or the archived `react-native-swipeout`? [Compare the options above](#choosing-a-component) and record the old behavior before changing dependencies.
 
 - **Upgrades** · Check [supported versions](https://reactnative.dev/versions), [Expo SDK upgrades](https://docs.expo.dev/workflow/upgrading-expo-sdk-walkthrough/) and [native project changes](https://reactnative.dev/docs/upgrading).
 - **Releases** · Measure [performance](https://reactnative.dev/docs/performance) in a release build, then test an upgrade over an existing installation on [Android](https://reactnative.dev/docs/signed-apk-android) and [iOS](https://reactnative.dev/docs/publishing-to-app-store).
@@ -73,21 +332,14 @@ The checklist has a Chinese interface. Open the HTML file locally, select your a
 
 An old GitHubPopular build stores two repositories under keys `42` and `7`. An upgrade copies both entries but skips `favorite_popular`. What will the favorites screen show?
 
-<details>
-<summary>Reveal the answer</summary>
+### What the code returns
 
 An empty list. [FavoriteDao](https://github.com/crazycodeboy/GitHubPopular/blob/6579440ee8748991be9baee3e5491ae5a4a6773b/js/expand/dao/FavoriteDao.js#L71-L97) looks up the index before fetching the entries. No index means no lookup. Test with a copy of the old data, offline, and check the order again after restarting.
-
-</details>
-
-## Read real apps
-
-- [Bluesky](https://github.com/bluesky-social/social-app/blob/20343d8505c9f5883cff439bd02dc323e1ea8bb6/src/Navigation.tsx#L1231) · Trace a URL to its navigation action.
-- [Mattermost](https://github.com/mattermost/mattermost-mobile/blob/f6ff1dae95d4880809b20141346681cfeb39c416/app/screens/global_drafts/components/draft_and_scheduled_post_swipe_actions.test.tsx#L102-L154) · Check how a swipe action leads to a confirmation.
-- [GitHubPopular](https://github.com/crazycodeboy/GitHubPopular) · Read the original React Native client and its storage code.
 
 ## More from CrazyCodeBoy
 
 Explore [React Native notes](https://github.com/crazycodeboy/RNStudyNotes), [project tutorials](https://www.geekailab.com/tags/#React%20Native) and [mobile development courses](https://www.imooc.com/t/4951150/courses) in Chinese.
 
 [Follow CrazyCodeBoy](https://github.com/crazycodeboy) · [Suggest a resource (Chinese)](CONTRIBUTING.md)
+
+[↑ Back to contents](#start-here)
