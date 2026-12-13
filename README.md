@@ -117,22 +117,89 @@
 
 ## 升级旧项目
 
-先看锁文件和构建配置，记录能复现的起点。[版本支持表](https://reactnative.dev/versions) 用来选目标版本。不要把依赖声明当成实际装好的版本。
+如果你正跟着教程新建 App，可以直接看[新建应用](#新建应用)。接手已有项目时，先从锁文件和构建配置确认实际版本，跑通旧版，再对照[版本支持表](https://reactnative.dev/versions)选择升级目标。
 
 - **Expo SDK 管理版本**　按 [SDK 升级指南](https://docs.expo.dev/workflow/upgrading-expo-sdk-walkthrough/) 逐个大版本推进。每步核对依赖并重建需要原生改动的客户端。
 - **手动维护原生工程**　按 [RN 升级指南](https://reactnative.dev/docs/upgrading) 比较起点和终点的模板差异，分开记录模板改动与业务定制。
 - **准备跨过 RN 0.82**　[从 0.82 起仅支持新架构](https://reactnative.dev/blog/2025/10/08/react-native-0.82)。先对照[新架构说明与大会演讲](https://reactnative.dev/blog/2024/10/23/the-new-architecture-is-here)梳理原生模块，再验证兼容性。
 - **AI 辅助改造**　让代码助手先提交[带文件和行号的审查清单](docs/github-popular.md#给代码助手的审查任务)，选一条业务路径验证。保留原始测试数据，便于对比。
 
-### 旧教程里的关键词
+<a name="旧教程里的关键词"></a>
 
-- `Navigator`、`react-native-router-flux` → [React Navigation](https://reactnavigation.org/docs/getting-started/) 或 [Expo Router](https://docs.expo.dev/router/introduction/)。先还原路由层级、深链和返回栈。
-- `react-native-tab-navigator`、`react-native-scrollable-tab-view` → [底部标签](https://reactnavigation.org/docs/bottom-tab-navigator/) · [顶部分栏](https://reactnavigation.org/docs/material-top-tab-navigator/)。切走再回来，选中项和滚动位置是否保留？
-- `ListView.DataSource`、`cloneWithRows` → [FlatList 与 SectionList](https://reactnative.dev/docs/using-a-listview) · [下拉刷新](https://reactnative.dev/docs/refreshcontrol)。稳定 ID、不可变更新、拖拽顺序要分别处理。
-- `react-native-swipeout` → [旧库已归档](https://github.com/dancormier/react-native-swipeout) · [Reanimated Swipeable](https://docs.swmansion.com/react-native-gesture-handler/docs/components/reanimated_swipeable/)。评估手势和动画依赖，验证侧滑与滚动、取消删除。
-- 从 RN 导入 `WebView` 或 `AsyncStorage` → [WebView 指南](https://github.com/react-native-webview/react-native-webview/blob/master/docs/Guide.md) · [存储迁移案例](docs/github-popular.md#先保住一条收藏)。一个要保留浏览记录，一个要保留历史数据。
-- `CodePush` → [微软客户端已归档](https://github.com/microsoft/react-native-code-push) · [Expo 更新的运行时版本](https://docs.expo.dev/eas-update/runtime-versions/)。先核实服务端和用户已安装的客户端。评估新方案时要验证回退。
-- `teaset`、`@authing/rn` → [Teaset 0.7.5 依赖](https://github.com/rilyu/teaset/blob/da1a85fdb23d89d2eb17897e150d98756b5c8ce8/package.json) · [Authing 2.0.5 约束](https://github.com/Authing/authing-rn-sdk/blob/2851fbd6bd84b6fc837b242ef2b51e5dee2b69d6/package.json)。前者依赖旧组件包，后者声明 React `^16.8.1`。对照你锁定的版本检查。
+### 旧代码怎么改，改完怎么测？
+
+**例子 · 给收藏列表换个组件**
+
+1. **看旧代码**　旧版 GitHubPopular 用 `ListView.DataSource` 管理列表，调用 [`cloneWithRows`](https://github.com/crazycodeboy/GitHubPopular/blob/6579440ee8748991be9baee3e5491ae5a4a6773b/js/page/PopularPage.js#L280-L282) 更新内容。
+2. **选新组件**　普通列表可以用 [FlatList](https://reactnative.dev/docs/using-a-listview)，把数组传给 `data`，用 `renderItem` 显示每一行。要按日期分组，可以用 [SectionList](https://reactnative.dev/docs/sectionlist)。
+3. **试着换个顺序**　选中第一行的项目 A，再[调换两行的位置](docs/field-guide.md#调换两条收藏)。高亮应该跟着 A 移到第二行。如果高亮留在第一行，检查代码保存的是行号还是项目 ID。再试一次[下拉刷新](https://reactnative.dev/docs/refreshcontrol)。
+
+**其他常见问题（点击展开）**
+
+<details>
+<summary>从详情页返回，能回到原来的列表吗？</summary>
+
+旧项目用 `Navigator` 或 `react-native-router-flux` 时，先记下用户从哪里进入详情页。可以用 [React Navigation](https://reactnavigation.org/docs/getting-started/) 配置页面，也可以在 Expo 项目里用 [Expo Router](https://docs.expo.dev/router/introduction/) 按文件组织页面。
+
+从列表点进详情，再按返回，应该回到刚才的列表。再从[外部链接打开同一页](docs/field-guide.md#导航与深链)，检查返回路径是否符合应用的设计。
+
+</details>
+
+<details>
+<summary>切换标签再回来，列表会跳回顶部吗？</summary>
+
+- 旧版 `react-native-tab-navigator` 负责底部切换，参考[底部标签栏](https://reactnavigation.org/docs/bottom-tab-navigator/)。
+- 旧版 `react-native-scrollable-tab-view` 支持左右滑动切页，参考[顶部标签栏](https://reactnavigation.org/docs/material-top-tab-navigator/)。
+
+在第二个标签滚到第 20 行，切到其他标签再回来。对比新旧版本选中的标签和屏幕上第一条可见的内容。
+
+</details>
+
+<details>
+<summary>滚动列表时，怎样避免误触侧滑删除？</summary>
+
+[`react-native-swipeout`](https://github.com/dancormier/react-native-swipeout) 已归档。需要左滑显示操作按钮时，可以参考 [Reanimated Swipeable](https://docs.swmansion.com/react-native-gesture-handler/docs/components/reanimated_swipeable/)，先按文档配置手势和动画依赖。
+
+让左滑只显示按钮，等用户确认后再删除。先上下滚动，确认不会误删。再左滑一行，点删除后取消，确认记录还在。可以对照 [Mattermost 的删除确认测试](https://github.com/mattermost/mattermost-mobile/blob/f6ff1dae95d4880809b20141346681cfeb39c416/app/screens/global_drafts/components/draft_and_scheduled_post_swipe_actions.test.tsx#L102-L154)。
+
+</details>
+
+<details>
+<summary>网页里按返回键，怎样先回到上一页？</summary>
+
+如果旧代码从 `react-native` 导入 `WebView`，迁移时可以参考 [WebView 指南](https://github.com/react-native-webview/react-native-webview/blob/master/docs/Guide.md)。先检查 `canGoBack`。网页还有上一页时调用 `goBack()`，否则交给应用处理返回。
+
+例如从应用列表打开网页 A，再点进网页 B。若设计要求先在网页内返回，第一次按返回应看到 A，第二次才回到列表。分别试试页面返回按钮和 Android 系统返回键。
+
+</details>
+
+<details>
+<summary>升级后，老用户的收藏怎么不见了？</summary>
+
+如果旧代码从 `react-native` 导入 `AsyncStorage`，先查旧版用哪些键保存数据。以 [GitHubPopular 的存储方式](docs/github-popular.md#先保住一条收藏)为例，迁移时要同时保留收藏索引和每条记录。
+
+在测试设备上用旧版收藏两个项目，直接安装新版，保留原数据。断网重启，核对收藏数量、顺序和内容。
+
+</details>
+
+<details>
+<summary>从 CodePush 迁到 Expo，需要重新发版吗？</summary>
+
+需要。[微软的 CodePush 客户端](https://github.com/microsoft/react-native-code-push) 已归档。如果选择[迁到 Expo Update](https://docs.expo.dev/eas-update/codepush/)，要重新构建并发布 App，用户安装这个版本后才能通过新渠道接收更新。
+
+先确认现有版本连接的更新服务。测试时保留一台旧版设备，另一台安装新版，按[运行时版本](https://docs.expo.dev/eas-update/runtime-versions/)检查哪些设备能收到更新，再演练回退。
+
+</details>
+
+<details>
+<summary>Teaset 或 Authing 报依赖冲突，先查什么？</summary>
+
+先从锁文件确认实际安装的版本。下面两条只对应链接中的版本。
+
+- [Teaset 0.7.5](https://github.com/rilyu/teaset/blob/da1a85fdb23d89d2eb17897e150d98756b5c8ce8/package.json) 依赖 `react-native-legacy-components`。如果报错提示缺少这个包，先检查依赖是否安装完整。
+- [`@authing/rn` 2.0.5](https://github.com/Authing/authing-rn-sdk/blob/2851fbd6bd84b6fc837b242ef2b51e5dee2b69d6/package.json) 声明的 React 版本范围是 `^16.8.1`。例如，React 18 超出了这个范围。
+
+</details>
 
 ## 调试与发布
 
