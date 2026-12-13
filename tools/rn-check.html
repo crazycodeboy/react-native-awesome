@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React Native 升级核对表 · React Native Awesome</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142e38;--muted:#506770;--rule:#d4e0df;--green:#006958;--mono:Consolas,"SFMono-Regular",monospace}
+body{margin:0;background:#f3f6f4;color:var(--ink);font:15px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+h1,h2,p{margin:0}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px}
+button,input,textarea{font:inherit}
+button,a{touch-action:manipulation}
+button{background:white;color:var(--ink);font-size:14px;line-height:1.4;font-weight:600;cursor:pointer;border:1px solid #bdcdca;padding:10px 14px;border-radius:8px}
+button:hover:not(:disabled){border-color:var(--green);color:var(--green);background:#f2fcf9}
+:focus-visible{outline:3px solid #098278;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+.wrap{width:min(1140px,92%);margin:0 auto}
+header{background:#102e36;color:white}
+header .wrap,.line,.actions,footer,.identity,.samples{display:flex;align-items:center;gap:12px}
+header .wrap,.line,footer{justify-content:space-between}
+header .wrap{min-height:68px}
+.identity{font-weight:650;letter-spacing:-.3px;font-size:17px}
+header a{color:#fff;text-decoration:none;font-size:14px}
+header a:hover{text-decoration:underline}
+.identity svg{color:#7eecd2;width:31px;height:31px}
+.intro{padding:35px 0 28px}
+h1{font-size:clamp(26px,4vw,42px);letter-spacing:-1.4px;line-height:1.3}
+.intro p{color:var(--muted);margin-top:8px;font-size:16px}
+.grid{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:24px;align-items:start}
+section{background:white;border:1px solid var(--rule);border-radius:16px;padding:24px;min-width:0;box-shadow:0 3px 6px #132c3604}
+h2{font-size:19px;line-height:1.5;letter-spacing:-.4px}
+small,.hint{color:var(--muted);font-size:13px}
+#origin{color:var(--green);font-size:13px;font-weight:600}
+.samples{flex-wrap:wrap;gap:8px;margin:14px 0}
+.samples button{padding:7px 11px;font-size:13px}
+.samples [aria-pressed=true]{background:#dff5eb;border-color:#b2e2d1;color:#045848}
+textarea{display:block;width:100%;min-height:275px;background:#132f39;color:#d7f6ec;caret-color:#fff;font:13px/1.65 var(--mono);border:0;border-radius:10px;padding:15px;resize:vertical;tab-size:2;white-space:pre;overflow:auto}
+textarea::placeholder{color:#b8d0d0}
+.actions{margin:16px 0 12px;gap:8px;flex-wrap:wrap}
+.primary{background:var(--green);border-color:var(--green);color:white;flex-grow:1}
+button.primary:hover:not(:disabled){background:#045345;color:white}
+#clear{color:var(--muted);border-color:transparent;padding-inline:6px}
+#error{color:#992309;font-size:14px;margin:10px 0}
+#notice{min-height:0;font-size:13px;color:var(--green)}
+#notice:not(:empty){margin-top:8px}
+#report{padding-bottom:9px}
+#versions{font:13px/1.6 var(--mono);color:var(--muted);overflow-wrap:anywhere;margin:10px 0}
+#progress{font:600 14px var(--mono);color:var(--green)}
+progress{display:block;width:100%;height:5px;appearance:none;border:none;background:#dfebe6;border-radius:10px;overflow:hidden;accent-color:var(--green)}
+progress::-webkit-progress-bar{background:#dfebe6}
+progress::-webkit-progress-value{background:#078168}
+progress::-moz-progress-bar{background:#078168}
+ol{padding:0;list-style:none;margin:5px 0 0}
+li{border-bottom:1px solid #e2eae7;padding:18px 0;display:grid;grid-template-columns:22px minmax(0,1fr);gap:11px}
+li:last-child{border:0}
+li label{display:block;cursor:pointer;font-weight:650;font-size:16px}
+li p{color:#405761;font-size:14px;margin-top:5px}
+li div div{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:13px}
+li code{font:12px/1.6 var(--mono);background:#ecf3f0;padding:2px 7px;color:#225c50;border-radius:4px;overflow-wrap:anywhere}
+li input{width:19px;height:19px;accent-color:var(--green);margin:4px 0;cursor:pointer}
+li input:checked+div label{text-decoration:line-through;color:var(--muted)}
+#empty{padding:22px 0;text-align:center;color:var(--muted)}
+#exports{display:flex;gap:8px}
+#exports button{padding:8px 12px;font-size:13px}
+footer{color:var(--muted);padding:24px 0 35px;font-size:13px;flex-wrap:wrap}
+@media(min-width:901px) and (min-height:760px){.entry{position:sticky;top:18px}}
+@media(max-width:900px){.grid{grid-template-columns:1fr;gap:16px}textarea{min-height:180px;height:190px}.intro{padding:25px 0 20px}.wrap{max-width:680px}}
+@media(max-width:540px){.identity{font-size:14px;gap:8px}.identity svg{width:25px}.intro p{font-size:14px}section{padding:16px}header .wrap{min-height:56px}.line{flex-wrap:wrap;gap:8px}#exports{width:100%}#exports button{flex:1}#report h2{width:100%}h2{font-size:17px}button{padding:10px 11px}.samples button{padding:7px 9px}.wrap{width:93%}textarea{font-size:12px}li{gap:8px}header a{font-size:13px}li label{font-size:15px}}
+@media(max-width:540px){textarea{white-space:pre-wrap;overflow-wrap:anywhere}}
+@media(max-width:360px){header .wrap{gap:4px}.identity{font-size:13px;gap:5px}header a{font-size:12px;white-space:nowrap}header a span{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="identity"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8"/><path d="m8 16 5 5 11-11"/></svg>React Native Awesome</div>
+<a href="https://github.com/crazycodeboy/react-native-awesome" target="_blank" rel="noreferrer">☆ Star<span> on GitHub</span> ↗</a>
+</div></header>
+<main class="wrap">
+<div class="intro"><h1>React Native 升级核对表</h1><p>打开应用的 package.json，看看哪些依赖值得先查。逐项验证后，把清单带到 PR 里。</p></div>
+<noscript>请开启 JavaScript，以便在浏览器本地分析依赖。</noscript>
+<div class="grid">
+<section class="entry" aria-labelledby="entry-title">
+<div class="line"><h2 id="entry-title"><label for="input">package.json</label></h2><span id="origin"></span></div>
+<div class="samples"><small>试用示例</small><button id="popular">GitHubPopular</button><button id="expo">Expo</button></div>
+<textarea id="input" wrap="soft" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="粘贴 package.json，或选择本地文件" aria-describedby="error privacy"></textarea>
+<div class="actions"><button class="primary" id="run">生成核对表</button><button id="open">选择文件</button><button id="clear">清空</button></div>
+<input id="file" hidden type="file" accept=".json,application/json">
+<p id="error" role="alert"></p>
+<p class="hint" id="privacy">文件只在本页解析，不上传、不保存。只读直接依赖声明，不执行脚本。勾选进度在关闭或重新生成后清空。</p>
+</section>
+<section id="report" aria-labelledby="report-title">
+<div class="line"><h2 id="report-title" tabindex="-1">待核对事项</h2><div id="exports"><button id="copy">复制 Markdown</button><button id="save">下载 .md</button></div></div>
+<div id="notice" role="status"></div>
+<div id="versions"></div>
+<div class="line"><small id="state"></small><span id="progress" aria-live="polite"></span></div>
+<progress aria-label="已核对进度" id="meter" max="1" value="0"></progress>
+<p id="empty" hidden>导入依赖后，这里会显示检查建议。</p>
+<ol id="list"></ol>
+</section>
+</div>
+<footer><span>2026.12 · <a href="https://github.com/crazycodeboy/react-native-awesome/blob/master/docs/github-popular.md" target="_blank" rel="noreferrer">案例　依赖表里找不到的收藏数据 ↗</a></span>
+<a href="https://github.com/crazycodeboy" target="_blank" rel="noreferrer">关注 @crazycodeboy ↗</a></footer>
+</main>
+<script id="rules">
+'use strict';
+const home = 'https://github.com/crazycodeboy/react-native-awesome';
+const rnDocs = 'https://reactnative.dev/docs/';
+const examples = {
+  popular: { dependencies: {
+    react: '15.3.0', 'react-native': '0.32.0', 'react-native-scrollable-tab-view': '^0.5.3',
+    'react-native-sortable-listview': '^0.1.1', 'react-native-splash-screen': '^1.0.9',
+    'react-native-tab-navigator': '^0.3.3'
+  }},
+  expo: { dependencies: {
+    expo: '~55.0.0', 'react-native': '0.83.2', 'expo-router': '~55.0.0',
+    'expo-updates': '~55.0.0', 'react-native-swipeout': '^2.3.6'
+  }}
+};
+
+// Each rule suggests a manual check. Presence alone cannot prove incompatibility.
+const picks = [
+  ['react-native-code-push', '核对热更新服务', '微软已归档此客户端。确认构建包实际连接的服务、发布渠道及回退入口，再做离线冷启动测试。', 'https://github.com/microsoft/react-native-code-push'],
+  ['expo-updates', '检查更新与原生包的匹配', '原生依赖变更后，检查 runtimeVersion 策略。用旧安装包和新安装包分别验证可接收的更新。', 'https://docs.expo.dev/eas-update/runtime-versions/'],
+  ['react-native-router-flux', '画出导航栈', '列出 Actions 调用、页面参数和返回顺序。先让一条深链走通，再迁移嵌套栈。', 'https://reactnavigation.org/docs/getting-started/'],
+  ['react-navigation', '区分导航包的代际', '核对锁文件中的主版本，标出路由创建、跳转和深链配置。旧包与 @react-navigation/native 的接口有差异。', 'https://reactnavigation.org/docs/getting-started/'],
+  ['react-native-tab-navigator', '保留底部标签状态', '从任一标签进入详情，再切换标签并返回。对照原来的页面栈、角标和滚动位置。', 'https://reactnavigation.org/docs/bottom-tab-navigator/'],
+  ['react-native-scrollable-tab-view', '检查横滑与分栏', '核对顶部标签的选中项和延迟加载，滑动列表时测试横向手势是否误触。', 'https://reactnavigation.org/docs/material-top-tab-navigator/'],
+  ['react-native-sortable-listview', '单独处理拖拽排序', 'FlatList 负责展示，拖拽和顺序持久化需要另行实现。移到首位，保存并重启，核对条目 ID 顺序。', rnDocs + 'flatlist'],
+  ['react-native-refreshable-listview', '验证下拉刷新', '核对 refreshing 和 onRefresh 的状态流转。模拟断网，确认加载标记能停止并可重试。', rnDocs + 'refreshcontrol'],
+  ['react-native-swipeout', '复查侧滑操作', '原仓库已归档。可评估 Reanimated Swipeable，核对手势依赖，验证只展开一行和取消删除。', 'https://docs.swmansion.com/react-native-gesture-handler/docs/components/reanimated_swipeable/'],
+  ['react-native-splash-screen', '记录启动屏的交接时机', '搜 SplashScreen.hide() 及两端原生入口。用发布构建冷启动，验证首帧与离线启动，避免空白或重复显示。', home + '/blob/master/docs/github-popular.md'],
+  ['react-native-webview', '重放网页返回路径', '从页面 A 跳转到 B，先返回 A，再退出详情页。分别测试屏幕按钮和 Android 系统返回键。', 'https://github.com/react-native-webview/react-native-webview/blob/master/docs/Guide.md'],
+  ['@react-native-async-storage/async-storage', '核对历史数据', '在测试副本中保留旧键和顺序，覆盖升级后离线读取，再重启一次确认没有重复写入。', 'https://github.com/react-native-async-storage/async-storage'],
+  ['teaset', '核对旧 UI 组件', '检查锁定版本是否依赖 react-native-legacy-components。列出实际用到的控件，先验证弹层和输入框。', 'https://github.com/rilyu/teaset/blob/da1a85fdb23d89d2eb17897e150d98756b5c8ce8/package.json'],
+  ['@authing/rn', '检查 React 版本约束', '上游 2.0.5 声明 React ^16.8.1。检查实际安装版本的 peerDependencies，并回归登录回调和取消流程。', 'https://github.com/Authing/authing-rn-sdk/blob/2851fbd6bd84b6fc837b242ef2b51e5dee2b69d6/package.json']
+];
+
+function inspectManifest(input) {
+  if (input.length > 524288) throw Error('内容超过 512 KiB，请仅保留应用的依赖声明。');
+  let pkg;
+  try { pkg = JSON.parse(input.replace(/^\uFEFF/, '')); }
+  catch { throw Error('请检查 JSON 格式，去掉注释和末尾多余的逗号。'); }
+  const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+  if (!record(pkg)) throw Error('需要一个 package.json 对象。');
+  const deps = new Map();
+  for (const field of ['peerDependencies', 'devDependencies', 'optionalDependencies', 'dependencies']) {
+    if (!Object.hasOwn(pkg, field)) continue;
+    if (!record(pkg[field])) throw Error(field + ' 应为依赖名称和版本组成的对象。');
+    for (const [name, spec] of Object.entries(pkg[field])) {
+      if (typeof spec !== 'string' || !spec.trim()) throw Error(field + ' 中的版本需要填写非空字符串。');
+      deps.set(name, spec.trim());
+    }
+  }
+  if (!deps.has('react-native') && !deps.has('expo')) throw Error('缺少 react-native 或 expo 声明。多包仓库请选择应用目录下的 package.json。');
+  // Never repeat arbitrary dependency values, file paths or registry URLs in a report.
+  const label = key => /^[~^]?\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(deps.get(key)) ? deps.get(key) : '版本待确认';
+  const versions = [['react-native','RN'],['expo','Expo'],['react','React']]
+    .filter(([key]) => deps.has(key)).map(([key,title]) => title + ' ' + label(key));
+  const rows = [];
+  const add = (source,title,detail,url) => rows.push({source,title,detail,url});
+  if (deps.has('expo')) {
+    add('expo','先确认由谁管理原生工程','若由 Expo SDK 管理版本，逐个 SDK 升级并检查依赖。仅用 Expo 模块且手动维护原生工程时，也要对照 RN 模板差异。','https://docs.expo.dev/workflow/upgrading-expo-sdk-walkthrough/');
+  } else {
+    add('react-native','对照两个版本的原生工程','从锁文件确认起点，选定目标版本。用 Upgrade Helper 对照 Android、iOS 与 JS 模板，单列自己的原生修改。',rnDocs + 'upgrading');
+  }
+  const exact = /^0\.(\d{1,3})\.\d{1,4}$/.exec(deps.get('react-native'));
+  if (exact && Number(exact[1]) < 60) {
+    add('RN < 0.60','查找包清单之外的旧 API','搜索从 react-native 导入的 Navigator、ListView、WebView 和 AsyncStorage。逐一核实调用点和旧数据读取路径。',home+'/blob/master/docs/github-popular.md');
+  }
+  if (exact && Number(exact[1]) < 82) {
+    add('RN < 0.82','确认架构切换计划','若要跨到 RN 0.82 或以上，先确认原生模块能否在新架构中工作。对照官方步骤单独验证架构切换。','https://reactnative.dev/blog/2025/10/08/react-native-0.82');
+  } else if (!exact) {
+    add('react-native','核实实际使用的 RN 版本','这里只读声明。打开锁文件，确认安装版本和目标版本，再判断是否跨过 RN 0.82 的新架构分界。', 'https://reactnative.dev/blog/2025/10/08/react-native-0.82');
+  }
+  for (const rule of picks) if (deps.has(rule[0])) add(...rule);
+  add('回归测试','留一条可重复的用户路径','记录升级前的冷启动、进入详情、返回和离线重开结果。升级后在目标平台用发布构建复测相同路径。',rnDocs+'testing-overview');
+  return {versions,rows};
+}
+
+function markdown({versions,rows}, done) {
+  return ['# React Native 升级核对表', '', '声明版本 · '+versions.join(' / '), '',
+    ...rows.map((item,i) => '- [' + (done.has(i) ? 'x' : ' ') + '] [' + item.title + '](' + item.url + ') · ' + item.source + ' — ' + item.detail),
+    '', '仅根据直接依赖给出检查建议，未验证构建、锁文件或源码。', '[React Native Awesome](' + home + ')'].join('\n');
+}
+</script>
+<script>
+const el = id => document.getElementById(id);
+const done = new Set();
+let current;
+let revision = 0;
+function reset() {
+  revision++;
+  current = null;
+  done.clear();
+  el('error').textContent = el('notice').textContent = el('state').textContent = '';
+  el('progress').textContent = el('versions').textContent = el('origin').textContent = '';
+  el('list').replaceChildren();
+  el('meter').value = 0;
+  el('empty').hidden = false;
+  el('copy').disabled = el('save').disabled = true;
+  for (const id of Object.keys(examples)) el(id).setAttribute('aria-pressed','false');
+}
+function update() {
+  el('progress').textContent = done.size + ' / ' + current.rows.length;
+  el('state').textContent = done.size === current.rows.length ? '已逐项勾选，请保存核对记录' : '验证后勾选，导出时保留进度';
+  el('meter').max = current.rows.length;
+  el('meter').value = done.size;
+}
+function node(tag,text) {
+  const item = document.createElement(tag);
+  item.textContent = text;
+  return item;
+}
+function run(example) {
+  reset();
+  try { current = inspectManifest(el('input').value); }
+  catch (error) { el('error').textContent = error.message; return; }
+  if (example) el(example).setAttribute('aria-pressed','true');
+  el('origin').textContent = example === 'popular' ? '示例 · 依赖节选' : example === 'expo' ? '示例 · 模拟数据' : '当前输入';
+  el('empty').hidden = true;
+  el('versions').textContent = current.versions.join('  /  ');
+  current.rows.forEach(({source,title,detail,url}, index) => {
+    const row = node('li','');
+    const check = node('input','');
+    check.type = 'checkbox';
+    check.id = 'check-' + index;
+    check.addEventListener('change', () => {
+      if (check.checked) done.add(index);
+      else done.delete(index);
+      el('notice').textContent = '';
+      update();
+    });
+    const content = node('div','');
+    const label = node('label',title);
+    label.htmlFor = check.id;
+    const meta = node('div','');
+    const link = node('a','查看依据 ↗');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noreferrer';
+    link.setAttribute('aria-label',title+'的参考资料');
+    meta.append(node('code',source),link);
+    content.append(label,node('p',detail),meta);
+    row.append(check,content);
+    el('list').append(row);
+  });
+  el('copy').disabled = el('save').disabled = false;
+  update();
+  if (!example && matchMedia('(max-width:900px)').matches) el('report-title').focus();
+}
+function showExample(id) {
+  el('input').value = JSON.stringify(examples[id],null,2);
+  run(id);
+}
+for (const id of Object.keys(examples)) el(id).onclick = () => showExample(id);
+el('run').onclick = () => run();
+el('input').oninput = reset;
+el('clear').onclick = () => {
+  reset();
+  el('input').value = '';
+  el('input').focus();
+};
+el('open').onclick = () => el('file').click();
+el('file').onchange = async () => {
+  const file = el('file').files[0];
+  if (!file) return;
+  el('file').value = '';
+  reset();
+  el('input').value = '';
+  if (file.size > 524288) {
+    el('error').textContent = '文件超过 512 KiB，请改为粘贴应用的依赖声明。';
+    return;
+  }
+  const before = revision;
+  try {
+    const data = await file.text();
+    if (before !== revision) return;
+    el('input').value = data;
+    run();
+  } catch {
+    if (before === revision) el('error').textContent = '读取失败，请直接粘贴 JSON。';
+  }
+};
+el('copy').onclick = async () => {
+  const before = revision;
+  try {
+    await navigator.clipboard.writeText(markdown(current,done));
+    if (before === revision) el('notice').textContent = '已复制核对表。';
+  } catch {
+    if (before === revision) el('notice').textContent = '无法访问剪贴板，请用「下载 .md」保存。';
+  }
+};
+el('save').onclick = () => {
+  const link = node('a','');
+  link.href = URL.createObjectURL(new Blob([markdown(current,done)],{type:'text/markdown;charset=utf-8'}));
+  link.download = 'react-native-checklist.md';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+};
+showExample('popular');
+</script>
+</body>
+</html>
