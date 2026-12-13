@@ -2,13 +2,13 @@
 
 [返回中文首页](../README.md) · [作者专栏](../README.md#作者专栏) · [源码挑战](../README.md#源码挑战) · [往期资源全集](collection.md)
 
-挑一个今天想做的功能，照着文档动手，再试试每节里的验证步骤。第一次来，可以从[调换两条收藏](#调换两条收藏)开始。
+挑一个今天想做的功能，照着文档动手，再试试每节里的验证步骤。还没有工程？先[跑通地点列表示例](../README.md#新建应用)，再给它加一张个人资料卡。
 
 [第一屏](#第一屏) · [导航与深链](#导航与深链) · [请求与状态](#请求与状态) · [照片日记](#照片日记) · [通知](#通知) · [交互](#交互与无障碍) · [原生能力](#原生能力) · [测试](#发布前回归) · [分发](#构建与分发) · [AI](#用-ai-读项目)
 
 ## 第一屏
 
-**做一个大字体下不截断的个人资料页。**
+**做一个大字体下不截断的个人资料页。** 如果使用上面的示例，可以先把 `ListHeaderComponent` 里的标题和提示改成头像与姓名。
 
 1. 从 [Flexbox](https://reactnative.dev/docs/flexbox) 和 [尺寸](https://reactnative.dev/docs/height-and-width) 读起，让头像保持大小，把剩下的宽度给姓名。
 2. 给姓名换上真实的长文本。比较 [Text](https://reactnative.dev/docs/text) 的换行设置和 [useWindowDimensions](https://reactnative.dev/docs/usewindowdimensions) 返回的窗口信息。
@@ -33,6 +33,8 @@ console.log(activeRow + 1, reversed[activeRow].name); // 2 'demo/first'
 **再试一步**　只存选中的行号，重复刚才的操作，看看高亮落到了哪个项目上。对照[状态结构](https://zh-hans.react.dev/learn/choosing-the-state-structure)和[数组更新](https://zh-hans.react.dev/learn/updating-arrays-in-state)检查原因。想知道重启后如何找回收藏，可以继续读[存储实现](github-popular.md#先保住一条收藏)。
 
 ## 导航与深链
+
+如果只是想切换两个页面，先看[底部导航](../README.md#底部导航)。
 
 **让同一个链接在未启动和已启动时都能打开详情。**
 

@@ -1,105 +1,149 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="docs/art/cover-small.webp">
-    <img src="docs/art/cover.webp" width="100%" alt="React Native Awesome · CrazyCodeBoy 的中文开发指南">
+    <img src="docs/art/cover.webp" width="76%" alt="React Native Awesome · CrazyCodeBoy 的中文开发指南">
   </picture>
 </p>
 
 <p align="center">
-  <a href="#资源目录"><img src="docs/art/badges/awesome.svg" alt="awesome" height="20"></a>
-  <a href="README.md"><img src="docs/art/badges/chinese.svg" alt="中文" height="20"></a>
-  <a href="README.en.md"><img src="docs/art/badges/english.svg" alt="English" height="20"></a>
+  <a href="#资源目录"><img src="docs/art/badges/awesome.svg" alt="awesome" height="19"></a>
+  <a href="README.md"><img src="docs/art/badges/chinese.svg" alt="中文" height="19"></a>
+  <a href="README.en.md"><img src="docs/art/badges/english.svg" alt="English" height="19"></a>
 </p>
 
-<p align="center"><strong>选组件、读源码、升级旧项目</strong></p>
+<p align="center"><strong>按功能找组件，读真实项目源码</strong></p>
+
+<a name="目录"></a><a name="资源目录"></a>
 
 <p align="center">
-  <a href="#作者专栏"><picture><source media="(max-width: 600px)" srcset="docs/art/notes-small.svg"><img src="docs/art/notes.svg" width="30%" alt="读作者专栏"></picture></a>
-  <a href="#源码挑战"><picture><source media="(max-width: 600px)" srcset="docs/art/challenge-small.svg"><img src="docs/art/challenge.svg" width="30%" alt="做源码挑战"></picture></a>
-  <a href="https://github.com/crazycodeboy/react-native-awesome/releases/download/v2026.12/rn-check.html"><picture><source media="(max-width: 600px)" srcset="docs/art/check-small.svg"><img src="docs/art/check.svg" width="30%" alt="下载离线升级核对表"></picture></a>
+  <a href="#组件选型"><strong>🧩 选组件</strong></a> <a href="#新建应用"><strong>🚀 跑示例</strong></a> <a href="#升级旧项目"><strong>🛠 换旧库</strong></a>
 </p>
 
 <p align="center">
-  <a href="docs/collection.md"><strong>120 条资源</strong></a> ·
-  <a href="docs/field-guide.md"><strong>10 个练习</strong></a> ·
-  <a href="#资源目录"><strong>分类导航</strong></a>
+  <a href="#底部导航">底部导航</a> · <a href="#长列表">长列表</a> · <a href="#侧滑删除">侧滑删除</a><br>
+  <a href="#照片与相机">选照片</a> · <a href="#本地存储">本地存储</a> · <a href="#弹框与提示">弹框提示</a>
 </p>
 
-## 源码挑战
+<p align="center">
+  <a href="#开源-app">开源 App</a> · <a href="#作者专栏"><strong>作者专栏</strong></a> · <a href="#源码挑战">源码挑战</a><br>
+  <a href="docs/field-guide.md">10 个练习</a> · <a href="docs/collection.md">历年资料 120 条</a>
+</p>
 
-**两条收藏都复制了，重启后能看到几条？**
+> **2026 年 12 月**　[周末去哪儿？](#新建应用) 选中一个地点，把列表倒过来。高亮还在原来的地点吗？
 
-在 [GitHubPopular](https://github.com/crazycodeboy/GitHubPopular) 里，收藏夹用一份索引记录项目顺序。假设升级时只复制了 `42` 和 `7` 这两条项目数据，漏掉了索引。先猜一下结果。
+<a name="组件"></a><a name="ui"></a><a name="框架"></a><a name="库"></a>
 
-<picture>
-  <source media="(max-width: 600px)" srcset="docs/art/puzzle-small.svg">
-  <img src="docs/art/puzzle.svg" width="100%" alt="升级前有收藏索引 [42, 7] 和两条项目数据。升级后两条数据仍在，索引缺失。">
-</picture>
+## 组件选型
 
-<details>
-<summary><strong>揭晓答案，跟着源码验证</strong></summary>
+用 [React Native Directory](https://reactnative.directory/) 查平台支持，接入后按[集成指南](https://reactnative.dev/docs/libraries)在目标设备上验证。
 
-**0 条。** [FavoriteDao](https://github.com/crazycodeboy/GitHubPopular/blob/6579440ee8748991be9baee3e5491ae5a4a6773b/js/expand/dao/FavoriteDao.js#L71-L97) 先查 `favorite_popular`，再按索引中的 ID 批量取项目。找不到索引，就会返回空列表。
+<a name="navigation"></a><a name="tablayout"></a>
 
-用[三行模拟数据](docs/github-popular.md#先保住一条收藏)做个对照实验。在测试副本里移除索引，检查空列表。再把索引恢复为 `[42, 7]`，断网重启，确认两条收藏按原顺序出现。
+### 底部导航
 
-[追踪一次收藏操作](docs/github-popular.md) · [试试列表重新排序](docs/field-guide.md#调换两条收藏)
+想在「首页」与「收藏」之间切换？先看应用里谁在管理页面。
 
-</details>
+- **项目用 Expo Router**　用文件组织页面时，从 [Tabs 布局](https://docs.expo.dev/router/advanced/tabs/)开始。它基于 React Navigation 的底部标签。需要平台原生样式，再看 [Native tabs](https://docs.expo.dev/router/advanced/native-tabs/) 的版本和平台要求。
+- **直接使用 React Navigation**　核对项目中的主版本，照对应版本的 [Bottom Tabs Navigator](https://reactnavigation.org/docs/bottom-tab-navigator/) 配置页面。要在顶部滑动切换分类，看 [Material Top Tabs](https://reactnavigation.org/docs/material-top-tab-navigator/)。
+- **试一试**　「收藏」滚到第 20 行，切去「首页」再回来，看看选中的标签和第一条可见内容是否符合预期。再从[外部链接打开详情页](docs/field-guide.md#导航与深链)，检查返回时落在哪一页。
 
-**给自己的项目做一次检查**　用浏览器打开[离线升级核对表](https://github.com/crazycodeboy/react-native-awesome/releases/download/v2026.12/rn-check.html)，选取 `package.json`，导出 Markdown 清单。文件在本机解析。[查看示例](tools/README.md)
+<a name="listviewscrollview"></a>
 
-## 资源目录
+### 长列表
 
-[新建应用](#新建应用) · [组件选型](#组件选型) · [开源 App](#开源-app) · [升级旧项目](#升级旧项目) · [调试与发布](#调试与发布) · [AI 辅助开发](#ai-辅助开发)
+**短表单**可以用 [ScrollView](https://reactnative.dev/docs/scrollview) 一次渲染全部内容。**长列表**从 [FlatList](https://reactnative.dev/docs/flatlist) 开始。要按日期分组、每组都有标题，用 [SectionList](https://reactnative.dev/docs/sectionlist)。
 
-[作者专栏](#作者专栏) · [实战任务库](docs/field-guide.md) · [往期资源全集](docs/collection.md) · [电子书与下载](#电子书与下载) · [投稿](CONTRIBUTING.md)
+排序后高亮跑到了别的行？把选中的项目 ID 存在列表外，按 ID 设置 `keyExtractor`，用 `extraData` 传入影响行显示的额外状态。[运行地点列表示例](#新建应用) · [查看 App.js](examples/first-list/App.js)
 
-## 作者专栏
+滚远再回来，勾选消失了？检查 [VirtualizedList 的渲染窗口](https://reactnative.dev/docs/virtualizedlist)和[选中项存放的位置](https://zh-hans.react.dev/learn/choosing-the-state-structure)。想练习排序，可以先看[怎样更新数组](https://zh-hans.react.dev/learn/updating-arrays-in-state)，再[调换两条收藏](docs/field-guide.md#调换两条收藏)。
 
-[CrazyCodeBoy 的开发笔记](https://github.com/crazycodeboy/RNStudyNotes) · [每日一学](https://github.com/crazycodeboy/RNStudyNotes/tree/master/React%20Native%20%E6%AF%8F%E6%97%A5%E4%B8%80%E5%AD%A6) · [博客文章](https://www.geekailab.com/tags/#React%20Native) · [更多移动开发课程](https://www.imooc.com/t/4951150/courses)
+### 侧滑删除
 
-- **第一屏**　[React 基础](https://www.geekailab.com/2019/03/03/react-basis-for-react-native/) → [布局详解](https://www.geekailab.com/2020/08/09/React-Native-Layout/) → [FlatList 实战](https://www.geekailab.com/2019/05/19/flatlist/)
-- **状态管理**　[Redux 原理](https://www.imooc.com/article/281446) → [RN 接入 Redux](https://www.imooc.com/article/283047) → [接入导航](https://www.imooc.com/article/283337)
-- **React Navigation 3.x**　[入门](https://www.imooc.com/article/267857) · [页面栈](https://www.imooc.com/article/268381) · [底部标签](https://www.imooc.com/article/269529) · [顶部分栏](https://www.imooc.com/article/271652) · [侧边抽屉](https://www.imooc.com/article/273065) · [登录切换](https://www.geekailab.com/2019/01/21/createSwitchNavigator/)
-- **原生混合开发**　[Android 集成](https://www.geekailab.com/2018/08/26/React-Native-Hybrid-Android/) · [iOS 集成](https://www.geekailab.com/2018/08/26/React-Native-Hybrid-iOS/) · [原生组件](https://github.com/crazycodeboy/RNStudyNotes/tree/master/React%20Native原生组件开发)
-- **从开发到发布**　[解决端口占用](https://www.geekailab.com/2017/08/18/Modify-the-React-Native-listening-port/) · [Android 签名打包](https://www.geekailab.com/2019/11/08/react-native-Release-APP-Signature-Package-APK/) · [iOS 打包](https://www.geekailab.com/2020/03/15/React-Native-releases-packaged-iOS-apps-for-apps/)
+左滑一行显示「删除」，点按钮后再确认。用 [Reanimated Swipeable](https://docs.swmansion.com/react-native-gesture-handler/docs/components/reanimated_swipeable/) 前，核对 Reanimated 的安装和 `GestureHandlerRootView` 的包裹范围。
 
-这些是作者当时的实践记录。用新版本开发时，请对照下方的官方文档。
+- **看实现**　[读 Mattermost 的侧滑操作](https://github.com/mattermost/mattermost-mobile/blob/f6ff1dae95d4880809b20141346681cfeb39c416/app/screens/global_drafts/components/draft_and_scheduled_post_swipe_actions.tsx)，对照[按下删除时的确认测试](https://github.com/mattermost/mattermost-mobile/blob/f6ff1dae95d4880809b20141346681cfeb39c416/app/screens/global_drafts/components/draft_and_scheduled_post_swipe_actions.test.tsx#L102-L154)。
+- **上设备试**　上下滚动不应误删。左滑后点删除，再取消，确认内容、顺序和总数都没变。再提供一个无需滑动也能操作的入口。
+
+### 照片与相机
+
+换头像时，调起系统选图或拍照界面可以用 [ImagePicker](https://docs.expo.dev/versions/latest/sdk/imagepicker/)。想在自己的页面上显示取景框，读 [Camera](https://docs.expo.dev/versions/latest/sdk/camera/)。加载和缓存缩略图看 [Expo Image](https://docs.expo.dev/versions/latest/sdk/image/)。试试[拒绝权限、取消和重拍](docs/field-guide.md#照片日记)。
+
+### 本地存储
+
+记住排序偏好，用 [AsyncStorage](https://docs.expo.dev/versions/latest/sdk/async-storage/) 存普通键值，它不会加密数据。要按日期检索大量记录，考虑 [SQLite](https://docs.expo.dev/versions/latest/sdk/sqlite/)。存少量需要加密的值时，先了解 [SecureStore 的限制](https://docs.expo.dev/versions/latest/sdk/securestore/)。
+
+**CrazyCodeBoy 读源码**　[升级后收藏夹全空了，为什么只复制数据还不够？](docs/github-popular.md) 从写入一路追到离线重启。
+
+<a name="弹框"></a>
+
+### 弹框与提示
+
+只要用户确认一个动作，先看 [Alert](https://reactnative.dev/docs/alert)。要放表单或自定义内容，看 [Modal](https://reactnative.dev/docs/modal)。短暂提示可读作者的 [react-native-easy-toast](https://github.com/crazycodeboy/react-native-easy-toast)。提示盖住按钮时，检查 [pointerEvents](https://reactnative.dev/docs/view#pointerevents)，测试显示和淡出时能否点到底层。
+
+### 更多常用功能
+
+<a name="viewpager"></a><a name="text-rich-content"></a><a name="material-design"></a>
+
+- **横向翻页**　连续滑动的卡片用 [ScrollView 的分页属性](https://reactnative.dev/docs/scrollview#pagingenabled)，需要按页切换的原生容器可看 [PagerView](https://github.com/callstack/react-native-pager-view)。核对所选版本的架构要求。
+- **文字与布局**　用 [Text](https://reactnative.dev/docs/text) 嵌套不同样式的文字，跟着[个人资料页练习](docs/field-guide.md#第一屏)测试大字体。Material Design 组件可以从 [React Native Paper](https://oss.callstack.com/react-native-paper/) 开始。
+- **通知与动画**　[接收推送](docs/field-guide.md#通知)时检查前后台点击行为。[按钮反馈](docs/field-guide.md#交互与无障碍)要兼顾读屏和减少动态效果设置。
+- **启动屏**　对照 [Expo SplashScreen](https://docs.expo.dev/versions/latest/sdk/splash-screen/)、[react-native-splash-screen](https://github.com/crazycodeboy/react-native-splash-screen) 和[旧项目的隐藏时机](https://github.com/crazycodeboy/GitHubPopular/blob/6579440ee8748991be9baee3e5491ae5a4a6773b/js/page/WelcomePage.js#L18-L37)。用发布构建验证冷启动。
+- **头像和图标**　从 [Text Avatar 姓名测试](https://github.com/hicay/react-native-text-avatar/blob/08bdea871da75e7eba7f71794fe0c31fc7ad2c10/src/__tests__/initials.test.ts)读到[取字实现](https://github.com/hicay/react-native-text-avatar/blob/08bdea871da75e7eba7f71794fe0c31fc7ad2c10/src/initials.ts)，分别试试中文、emoji 和空字符串。图标可查 [Vector Icons](https://github.com/oblador/react-native-vector-icons)。
+- **音视频**　从 [Agora Expo 示例](https://github.com/AgoraIO-Extensions/react-native-agora/blob/515832945193aea1b0442ac7988b7c7facd566c3/examples/expo/app/examples/basic/JoinChannelVideo/JoinChannelVideo.tsx) 追踪预览、加入和离开频道。读代码无需开通服务，实际接入需核对服务条件。
+
+[调试发布](#调试与发布) · [AI 辅助](#ai-辅助开发) · [升级报告示例](tools/README.md) · [电子书](#电子书与下载)
+
+[往期组件](docs/collection.md#组件) · [早期框架与库](docs/collection.md#框架与库) · [回到目录](#资源目录)
+
+<a name="教程"></a><a name="react-native"></a><a name="react-native-1"></a>
 
 ## 新建应用
 
-**新手先跑通一条路径**　[React 中文快速入门](https://zh-hans.react.dev/learn) → [RN 核心组件](https://reactnative.dev/docs/intro-react-native-components) → [官方起步路线](https://reactnative.dev/docs/environment-setup) → [创建 Expo 应用](https://docs.expo.dev/get-started/create-a-project/)
+### 跑出第一个 App · 周末去哪儿？
 
+选中「落日码头」，按「倒序排列」。它会从第 1 站移动到第 4 站，深绿色的选中条也要跟过去。
+
+<p align="center">
+  <img src="examples/first-list/before.png" width="30%" alt="倒序前，落日码头排在第 1 站并显示已选">
+  &nbsp;
+  <img src="examples/first-list/after.png" width="30%" alt="倒序后，落日码头移到第 4 站，仍显示已选">
+</p>
+
+**直接试用**　[查看示例和运行说明](examples/first-list/README.md) · [下载项目包](https://github.com/crazycodeboy/react-native-awesome/releases/tag/v2026.12.1)
+
+**从头创建**　准备 [Node.js LTS](https://nodejs.org/) 和[与 SDK 58 匹配的 Expo Go](https://expo.dev/go)，在空目录中创建一个[空白项目](https://docs.expo.dev/more/create-expo/#--template)。
+
+```sh
+npx create-expo-app@5.0.0 rn-first-list --template expo-template-blank@58.0.39
+cd rn-first-list
+```
+
+1. 打开[示例 App.js](examples/first-list/App.js)，复制整份代码，替换新项目根目录的 `App.js`，保存。
+2. 在 `rn-first-list` 里运行 `npx expo start`。在已启动 Android 模拟器的电脑上按 `a`，也可以用兼容的手机端扫码。[连不上设备时看这里](https://docs.expo.dev/get-started/start-developing/)。
+3. 看到「周末去哪儿？」后，点「倒序排列」，再选「转角书店」并恢复顺序。书店应从第 3 站回到第 2 站。想改第一屏？把标题换成自己所在的城市，再加一个地点，给它一个新的 `id`。
+
+**运行记录**　Expo SDK 58、React Native 0.88.2、Android 15 模拟器。截图来自这次运行。iOS 只验证了 JS 打包。[读懂选中状态](#长列表) · [下一步，适配大字体](docs/field-guide.md#第一屏)
+
+<a name="reactjs"></a><a name="reactjs-1"></a><a name="文档手册"></a><a name="资源网站"></a><a name="布局相关"></a>
+
+### 其他起点
+
+- **刚接触 React**　[React 中文快速入门](https://zh-hans.react.dev/learn) · [RN 核心组件](https://reactnative.dev/docs/intro-react-native-components) · [布局练习](docs/field-guide.md#第一屏)
+- **创建正式项目**　[官方起步路线](https://reactnative.dev/docs/environment-setup) · [创建 Expo 应用](https://docs.expo.dev/get-started/create-a-project/)。默认模板的入口可能与上面的空白模板不同。
 - **要用 Expo Go 未内置的库**　看[开发构建](https://docs.expo.dev/develop/development-builds/introduction/)和[第三方库接入](https://docs.expo.dev/workflow/using-libraries/)，在自己的客户端中实际调用一次原生能力。
 - **自己维护原生工程**　按[无框架起步](https://reactnative.dev/docs/getting-started-without-a-framework)跑通空应用，再接入业务依赖。
 - **已有原生 App**　对照[集成指南](https://reactnative.dev/docs/integration-with-existing-apps)从原生页进入 RN 页，返回后再打开一次。
 
 [中文文档](https://reactnative.cn/) · [官方 RNTester](https://github.com/react/react-native/tree/main/packages/rn-tester) · [更多网站与文档](docs/collection.md#网站与文档)
 
-## 组件选型
-
-先在 [React Native Directory](https://reactnative.directory/) 查平台支持，再按[原生集成方式](https://reactnative.dev/docs/libraries)验证。这里给出具体的阅读起点，未逐一做双端构建。
-
-**列表与滚动**　短表单用 [ScrollView](https://reactnative.dev/docs/scrollview)，长列表从 [FlatList](https://reactnative.dev/docs/flatlist) 开始，按日期分组时看 [SectionList](https://reactnative.dev/docs/sectionlist)。滚动回来后选中状态丢了？检查 [VirtualizedList 的渲染窗口](https://reactnative.dev/docs/virtualizedlist)和[选中项存放的位置](https://zh-hans.react.dev/learn/choosing-the-state-structure)。
-
-**排序与高亮**　先看[怎样更新数组](https://zh-hans.react.dev/learn/updating-arrays-in-state)，再[调换两条收藏](docs/field-guide.md#调换两条收藏)。如果顺序变了，高亮还停在第一行，检查你保存的是项目 ID 还是行号。
-
-**弹层与消息**　需要确认时看 [Modal](https://reactnative.dev/docs/modal)。短暂提示可读作者的 [react-native-easy-toast](https://github.com/crazycodeboy/react-native-easy-toast)。提示盖住按钮时，检查 [pointerEvents](https://reactnative.dev/docs/view#pointerevents)，测试显示和淡出时能否点到底层。
-
-**启动屏**　对照 [Expo SplashScreen](https://docs.expo.dev/versions/latest/sdk/splash-screen/)、[react-native-splash-screen](https://github.com/crazycodeboy/react-native-splash-screen) 和[旧项目的隐藏时机](https://github.com/crazycodeboy/GitHubPopular/blob/6579440ee8748991be9baee3e5491ae5a4a6773b/js/page/WelcomePage.js#L18-L37)。用发布构建验证冷启动。
-
-**头像和图标**　从 [Text Avatar 姓名测试](https://github.com/hicay/react-native-text-avatar/blob/08bdea871da75e7eba7f71794fe0c31fc7ad2c10/src/__tests__/initials.test.ts)读到[取字实现](https://github.com/hicay/react-native-text-avatar/blob/08bdea871da75e7eba7f71794fe0c31fc7ad2c10/src/initials.ts)，分别试试中文、emoji 和空字符串。图标可查 [Vector Icons](https://github.com/oblador/react-native-vector-icons)。
-
-**音视频**　从 [Agora Expo 示例](https://github.com/AgoraIO-Extensions/react-native-agora/blob/515832945193aea1b0442ac7988b7c7facd566c3/examples/expo/app/examples/basic/JoinChannelVideo/JoinChannelVideo.tsx) 追踪预览、加入和离开频道。读代码无需开通服务，实际接入需核对服务条件。
-
-[导航、轮播、列表与弹框](docs/collection.md#组件) · [框架与库](docs/collection.md#框架与库) · [图片、相机与存储](docs/field-guide.md#照片日记)
+<a name="开源app"></a><a name="项目实践教程"></a>
 
 ## 开源 App
 
-先带着问题打开对应的源码，再对照测试。下列源码片段固定到本次阅读的提交。
+**[GitHubPopular](https://github.com/crazycodeboy/GitHubPopular) · 热门仓库与离线收藏**　[查看应用截图](https://github.com/crazycodeboy/GitHubPopular/tree/6579440ee8748991be9baee3e5491ae5a4a6773b/resource/screenshot) · [追踪一次点击](docs/github-popular.md) · [试答一道源码题](#源码挑战)
 
-- **[GitHubPopular](https://github.com/crazycodeboy/GitHubPopular)**　为什么依赖表里没有存储库，应用仍能离线收藏？[追踪一次点击](docs/github-popular.md)
+从一项操作开始读下面三个项目。链接固定到具体版本，方便对照实现与测试。
+
 - **Bluesky**　外部链接怎样变成导航动作？[从 Navigation.tsx 读起](https://github.com/bluesky-social/social-app/blob/20343d8505c9f5883cff439bd02dc323e1ea8bb6/src/Navigation.tsx#L1231)
 - **Mattermost**　向左滑动下一行时，上一行会发生什么？[侧滑组件](https://github.com/mattermost/mattermost-mobile/blob/f6ff1dae95d4880809b20141346681cfeb39c416/app/screens/global_drafts/components/draft_and_scheduled_post_swipe_actions.tsx) · [删除确认测试](https://github.com/mattermost/mattermost-mobile/blob/f6ff1dae95d4880809b20141346681cfeb39c416/app/screens/global_drafts/components/draft_and_scheduled_post_swipe_actions.test.tsx#L102-L154)
 - **Waifu Deck**　开启减少动态效果后，怎样处理回弹？[看手势组件](https://github.com/fancydirty/waifu-deck/blob/1544c09cfbe92ed61a2aab475e732c2e5b435ea8/src/components/swipe-card.tsx#L202-L225)
@@ -115,9 +159,38 @@
 
 </details>
 
+## 作者专栏
+
+[CrazyCodeBoy 的开发笔记](https://github.com/crazycodeboy/RNStudyNotes) · [每日一学](https://github.com/crazycodeboy/RNStudyNotes/tree/master/React%20Native%20%E6%AF%8F%E6%97%A5%E4%B8%80%E5%AD%A6) · [博客文章](https://www.geekailab.com/tags/#React%20Native) · [更多移动开发课程](https://www.imooc.com/t/4951150/courses)
+
+**CrazyCodeBoy 的项目笔记**　[旧版项目怎样保存收藏](docs/github-popular.md) · [启动屏何时隐藏](https://github.com/crazycodeboy/GitHubPopular/blob/6579440ee8748991be9baee3e5491ae5a4a6773b/js/page/WelcomePage.js#L18-L37) · [列表选择与排序示例](examples/first-list/App.js)
+
+下面的系列文章保留了写作时的版本。新建项目可以先看[当前导航用法](#底部导航)和[开发环境](#新建应用)。
+
+- **第一屏**　[React 基础](https://www.geekailab.com/2019/03/03/react-basis-for-react-native/) → [布局详解](https://www.geekailab.com/2020/08/09/React-Native-Layout/) → [FlatList 实战](https://www.geekailab.com/2019/05/19/flatlist/)
+- **状态管理**　[Redux 原理](https://www.imooc.com/article/281446) → [RN 接入 Redux](https://www.imooc.com/article/283047) → [接入导航](https://www.imooc.com/article/283337)
+- **React Navigation 3.x**　[入门](https://www.imooc.com/article/267857) · [页面栈](https://www.imooc.com/article/268381) · [底部标签](https://www.imooc.com/article/269529) · [顶部分栏](https://www.imooc.com/article/271652) · [侧边抽屉](https://www.imooc.com/article/273065) · [登录切换](https://www.geekailab.com/2019/01/21/createSwitchNavigator/)
+- **原生混合开发**　[Android 集成](https://www.geekailab.com/2018/08/26/React-Native-Hybrid-Android/) · [iOS 集成](https://www.geekailab.com/2018/08/26/React-Native-Hybrid-iOS/) · [原生组件](https://github.com/crazycodeboy/RNStudyNotes/tree/master/React%20Native原生组件开发)
+- **从开发到发布**　[解决端口占用](https://www.geekailab.com/2017/08/18/Modify-the-React-Native-listening-port/) · [Android 签名打包](https://www.geekailab.com/2019/11/08/react-native-Release-APP-Signature-Package-APK/) · [iOS 打包](https://www.geekailab.com/2020/03/15/React-Native-releases-packaged-iOS-apps-for-apps/)
+
 ## 升级旧项目
 
-如果你正跟着教程新建 App，可以直接看[新建应用](#新建应用)。接手已有项目时，先从锁文件和构建配置确认实际版本，跑通旧版，再对照[版本支持表](https://reactnative.dev/versions)选择升级目标。
+**接手旧代码，先找要替换的功能。** 下面列出查阅起点，迁移时还需要对照原项目验证交互和数据。
+
+- 旧标签栏 `react-native-tab-navigator` → [底部导航与顶部分类](#底部导航)
+- `ListView.DataSource`、`cloneWithRows` → [列表迁移示例](#旧代码怎么改改完怎么测)
+- 已归档的 `react-native-swipeout` → [侧滑操作与取消删除](#侧滑删除)
+- 从 RN 核心导入的 `AsyncStorage` → [本地存储怎么选](#本地存储) · [保住旧数据](docs/github-popular.md#先保住一条收藏)
+
+<a name="工具"></a>
+
+### 升级核对表
+
+先[看一份报告示例](tools/README.md)，或[下载离线工具（HTML）](https://github.com/crazycodeboy/react-native-awesome/releases/download/v2026.12/rn-check.html)。用浏览器打开，试用内置示例，再选择应用的 `package.json`，导出 Markdown 清单。文件在本机解析。
+
+例如，清单可以提示你检查旧标签栏的状态，但只读依赖声明看不到代码里如何保存收藏。还要检查源码、锁文件和设备上的实际行为。
+
+先从锁文件和构建配置确认实际版本，跑通旧版，再对照[版本支持表](https://reactnative.dev/versions)选择升级目标。
 
 - **Expo SDK 管理版本**　按 [SDK 升级指南](https://docs.expo.dev/workflow/upgrading-expo-sdk-walkthrough/) 逐个大版本推进。每步核对依赖并重建需要原生改动的客户端。
 - **手动维护原生工程**　按 [RN 升级指南](https://reactnative.dev/docs/upgrading) 比较起点和终点的模板差异，分开记录模板改动与业务定制。
@@ -201,11 +274,37 @@
 
 </details>
 
+## 源码挑战
+
+**两条收藏都复制了，重启后能看到几条？**
+
+在 [GitHubPopular](https://github.com/crazycodeboy/GitHubPopular) 里，收藏夹用一份索引记录项目顺序。假设升级时只复制了 `42` 和 `7` 这两条项目数据，漏掉了索引。先猜一下结果。
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/art/puzzle-small.svg">
+  <img src="docs/art/puzzle.svg" width="100%" alt="升级前有收藏索引 [42, 7] 和两条项目数据。升级后两条数据仍在，索引缺失。">
+</picture>
+
+<details>
+<summary><strong>揭晓答案，跟着源码验证</strong></summary>
+
+**0 条。** [FavoriteDao](https://github.com/crazycodeboy/GitHubPopular/blob/6579440ee8748991be9baee3e5491ae5a4a6773b/js/expand/dao/FavoriteDao.js#L71-L97) 先查 `favorite_popular`，再按索引中的 ID 批量取项目。找不到索引，就会返回空列表。
+
+用[三行模拟数据](docs/github-popular.md#先保住一条收藏)做个对照实验。在测试副本里移除索引，检查空列表。再把索引恢复为 `[42, 7]`，断网重启，确认两条收藏按原顺序出现。
+
+[追踪一次收藏操作](docs/github-popular.md) · [试试列表重新排序](docs/field-guide.md#调换两条收藏)
+
+</details>
+
+<a name="开发调试"></a><a name="发布部署"></a>
+
 ## 调试与发布
 
 - **调试交互**　用 [React Native DevTools](https://reactnative.dev/docs/react-native-devtools) 检查组件与 JS 调用。定位原生崩溃时，保留对应平台的原生日志。
 - **长列表卡顿**　先用[发布构建测性能](https://reactnative.dev/docs/performance)，再按 [FlatList 配置指南](https://reactnative.dev/docs/optimizing-flatlist-configuration)一次改一个参数，记录空白区域、触摸响应和内存变化。
 - **发版前**　参考[测试概览](https://reactnative.dev/docs/testing-overview)，至少回归一次旧版覆盖安装和一次全新安装。分别查看 [Android](https://reactnative.dev/docs/signed-apk-android) 与 [iOS](https://reactnative.dev/docs/publishing-to-app-store) 发布步骤。
+
+<a name="一次学习随处可写"></a>
 
 [单元测试与自动化回归](docs/field-guide.md#发布前回归) · [早期调试与部署文章](docs/collection.md#开发调试与发布) · [跨端开发](docs/collection.md#跨端开发)
 
@@ -214,12 +313,14 @@
 给助手一份可验证的任务。用 [Expo 官方 AI 文档](https://docs.expo.dev/agents/) 和 [Expo Skills](https://docs.expo.dev/skills/) 对齐项目背景，再粘贴这段提示词。
 
 ```text
-从用户点下收藏按钮开始，找出写入、索引更新、读取和页面刷新对应的文件及行号。
-列出断网重启、重复收藏、取消收藏三个用例的预期结果。
-区分已经从源码确认的结论和仍需真机验证的部分。先不要改代码。
+这个项目要加底部导航。先从依赖、路由配置和现有页面中判断当前用了哪种方案，列出文件和行号。
+给出适用于已安装版本的官方文档。说明如何验证外部链接、返回路径和切换标签时的列表位置。
+区分源码可确认的行为和仍需在设备上验证的行为。先不要改代码。
 ```
 
-[查看完整审查提示词](docs/github-popular.md#给代码助手的审查任务) · [对照官方文档检查 AI 输出](docs/field-guide.md#用-ai-读项目)
+[另一道题：追踪收藏读写](docs/github-popular.md#给代码助手的审查任务) · [对照官方文档检查 AI 输出](docs/field-guide.md#用-ai-读项目)
+
+<a name="资源下载"></a><a name="es6es7"></a>
 
 ## 电子书与下载
 
@@ -227,12 +328,12 @@
 - [JavaScript Promise 迷你书（中文版）](resource/download/%28JavaScript%20Promise%E8%BF%B7%E4%BD%A0%E4%B9%A6%28%E4%B8%AD%E6%96%87%E7%89%88%29%29javascript-promise-book.pdf) · PDF
 - [React Native API 电子书 · UIExplorer](resource/download/UIExplorer.zip) · 旧版 Mac 资料，仅供历史研究
 
-[ES6 与 ES7 文章](docs/collection.md#es6-与-es7) · [系列教程](docs/collection.md#系列教程) · [视频与讨论](docs/collection.md#视频与讨论)
+<a name="系列教程"></a><a name="视频"></a><a name="新闻讨论"></a>
+
+[历年资料索引（含归档与替读）](docs/collection.md) · [ES6 与 ES7 文章](docs/collection.md#es6-与-es7) · [系列教程](docs/collection.md#系列教程) · [视频与讨论](docs/collection.md#视频与讨论)
 
 ## 参与维护
 
-下次要选组件或升级旧应用时，**Star** 这份清单就能回来查。想跟进源码走读，欢迎[关注 CrazyCodeBoy](https://github.com/crazycodeboy)。
+[推荐资源或纠错](CONTRIBUTING.md) · [工具版本](https://github.com/crazycodeboy/react-native-awesome/releases) · [回到目录](#资源目录)
 
-[推荐资源或纠错](CONTRIBUTING.md) · [查看更新](https://github.com/crazycodeboy/react-native-awesome/releases) · [回到目录](#资源目录)
-
-感谢社区投稿 #10、#12、#13、#19、#20。旧教程和开源项目可直接查阅[往期资源全集](docs/collection.md)。
+感谢社区投稿 #10、#12、#13、#19、#20。给这份指南加个 **Star**，下次选组件时可以回来查。想跟读真实 App 的源码，欢迎[关注 CrazyCodeBoy](https://github.com/crazycodeboy)。

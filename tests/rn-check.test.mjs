@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
+import { anchors } from './doc-anchors.mjs';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const html = read('../tools/rn-check.html');
@@ -92,8 +93,7 @@ test('relative documentation links, anchors and the sample data are usable', () 
       assert.equal(target.protocol,'file:',href);
       assert.ok(existsSync(target),href);
       if (target.hash) {
-        const ids = Array.from(readFileSync(target,'utf8').matchAll(/^#{1,6} (.+)$/gm), m =>
-          m[1].toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/ /g,'-'));
+        const ids = anchors(readFileSync(target,'utf8'));
         assert.ok(ids.includes(decodeURIComponent(target.hash.slice(1))),href);
       }
     }

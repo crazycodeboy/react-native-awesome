@@ -3,17 +3,17 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { anchors } from './doc-anchors.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const text = name => fs.readFileSync(path.join(root,name), 'utf8');
 const pages = ['README.md', 'README.en.md', 'CONTRIBUTING.md', 'tools/README.md',
-  'docs/github-popular.md', 'docs/collection.md', 'docs/field-guide.md', '.github/pull_request_template.md'];
+  'docs/github-popular.md', 'docs/collection.md', 'docs/field-guide.md', 'examples/first-list/README.md',
+  '.github/pull_request_template.md'];
 const homepage = text('README.md');
 const collection = text('docs/collection.md');
 const stripComments = s => s.replace(/<!--[\s\S]*?-->/g, '').replace(/```[\s\S]*?```/g, '');
 const references = s => [...stripComments(s).matchAll(/(?:\]\(|(?:href|src|srcset)=")([^)"\s]+)/g)].map(m=>m[1]);
-const anchors = s => Array.from(s.matchAll(/^#{1,6} (.+)$/gm), m =>
-  m[1].toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/ /g,'-'));
 
 test('navigation images have a text alternative and a destination', () => {
   for (const page of ['README.md','README.en.md']) {
@@ -52,13 +52,44 @@ test('all published sections and downloads remain reachable from the homepage', 
   const tasks = text('docs/field-guide.md').match(/^## .+$/gm) || [];
   assert.ok(tasks.length > 0);
   const firstScreen = homepage.split(/^## /m)[0];
-  assert.ok(firstScreen.includes('href="docs/collection.md"><strong>'+indexed.length+' 条资源'));
-  assert.ok(firstScreen.includes('href="docs/field-guide.md"><strong>'+tasks.length+' 个练习'));
-  assert.ok(firstScreen.includes('href="#源码挑战"'));
+  assert.ok(firstScreen.includes('href="docs/collection.md">历年资料 '+indexed.length+' 条'));
+  assert.ok(firstScreen.includes('href="docs/field-guide.md">'+tasks.length+' 个练习'));
   const english = text('README.en.md');
-  assert.ok(english.includes(indexed.length+' resources](docs/collection.md)'));
-  assert.ok(english.includes(tasks.length+' exercises](docs/field-guide.md)'));
+  assert.ok(english.includes(indexed.length+' resources in Chinese](docs/collection.md)'));
+  assert.ok(english.includes(tasks.length+' exercises in Chinese](docs/field-guide.md)'));
   assert.ok(collection.includes(sections.length+' 个主题整理了 '+indexed.length+' 条资料'));
+});
+
+test('common tasks lead straight to visible instructions and the runnable example', () => {
+  const visible = homepage.replace(/<details[\s\S]*?<\/details>/gi, '');
+  const first = references(visible.split(/^## /m)[0]);
+  for (const section of ['组件选型','新建应用','升级旧项目','底部导航','长列表','侧滑删除','照片与相机','本地存储']) {
+    assert.ok(first.includes('#'+section), section);
+    assert.ok(anchors(visible).includes(section), section);
+  }
+  const navigation = visible.split('### 底部导航')[1].split('### 长列表')[0];
+  assert.match(navigation, /docs\.expo\.dev\/router\/advanced\/tabs\//);
+  assert.match(navigation, /reactnavigation\.org\/docs\/bottom-tab-navigator\//);
+  for (const guide of [visible, text('README.en.md')]) {
+    const refs = references(guide);
+    for (const file of ['App.js','before.png','after.png']) {
+      assert.ok(refs.includes('examples/first-list/'+file), file);
+    }
+    assert.ok(refs.some(ref => ref.split('#')[0] === 'examples/first-list/README.md'));
+    const preview = refs.indexOf('tools/README.md');
+    assert.ok(preview >= 0 && preview < refs.findIndex(url=>url.endsWith('/rn-check.html')));
+  }
+});
+
+test('bookmarked sections still have a unique destination', () => {
+  const current = anchors(homepage);
+  const legacy = [
+    '目录','资源网站','reactjs','react-native','教程','reactjs-1','react-native-1','文档手册',
+    '布局相关','开发调试','发布部署','es6es7','项目实践教程','系列教程','开源app','组件',
+    'ui','navigation','viewpager','listviewscrollview','text-rich-content','弹框','material-design',
+    'tablayout','框架','库','工具','视频','新闻讨论','一次学习随处可写','资源下载','旧教程里的关键词',
+  ];
+  for (const slug of legacy) assert.equal(current.filter(name=>name===slug).length, 1, slug);
 });
 
 test('internal links, headings and illustrations resolve on a case-sensitive checkout', () => {

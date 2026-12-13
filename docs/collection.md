@@ -1,10 +1,12 @@
 # React Native 往期资源全集
 
-[返回首页](../README.md) · [从实际任务找新文档](field-guide.md) · [作者教程](../README.md#作者专栏)
+[返回首页](../README.md) · [10 个实战练习](field-guide.md) · [作者专栏](../README.md#作者专栏)
 
-这里按 13 个主题整理了 120 条资料。想做一个收藏夹，可以先看[列表组件](#组件)，再读[开源 App](#开源-app) 里的实际用法。
+这里按 13 个主题整理了 120 条资料。包含早期教程、归档项目和替代读物。查老项目可以按包名搜索。
 
-部分文章和示例对应早期版本，运行前请核对依赖。标有“替读”的链接指向同一主题的其他资料。
+**新项目从这里开始**　[组件选型](../README.md#组件选型) · [运行第一个示例](../README.md#新建应用) · [真实 App 源码](../README.md#开源-app)
+
+标有“替读”的链接指向同一主题的其他资料。运行早期示例前，请核对依赖版本。
 
 [网站与文档](#网站与文档) · [项目实践与教程](#项目实践与教程) · [React 与布局](#react-与布局) · [开发调试与发布](#开发调试与发布) · [ES6 与 ES7](#es6-与-es7) · [系列教程](#系列教程) · [开源 App](#开源-app) · [组件](#组件) · [框架与库](#框架与库) · [工具](#工具) · [视频与讨论](#视频与讨论) · [跨端开发](#跨端开发) · [资源下载](#资源下载)
 
@@ -20,6 +22,8 @@
 - Use React Native 资讯站 · 改查 [官方发布日志](https://reactnative.dev/blog/)
 
 ## 项目实践与教程
+
+导航系列使用文中标注的 3.x 版本。使用 Expo Router 或直接配置 React Navigation 时，先看[底部导航](../README.md#底部导航)。
 
 - [选择合适的状态结构](https://zh-hans.react.dev/learn/choosing-the-state-structure) · 做项目选择器时，比较保存选中项和只保存 ID 的区别
 - [更新数组状态](https://zh-hans.react.dev/learn/updating-arrays-in-state) · 试着插入、删除和重排收藏，再观察列表是否同步更新
@@ -110,20 +114,22 @@
 
 ## 组件
 
+> 这里保留旧项目使用过的组件。新功能先看[底部导航](../README.md#底部导航)、[长列表](../README.md#长列表)、[侧滑删除](../README.md#侧滑删除)和[弹框与提示](../README.md#弹框与提示)。
+
 - [ScrollView](https://reactnative.dev/docs/scrollview) · 从短表单和长列表的差异入手，理解一次渲染全部子项的开销
 - [SectionList](https://reactnative.dev/docs/sectionlist) · 按日期给收藏分组，为每组定义标题和列表项
 - [VirtualizedList](https://reactnative.dev/docs/virtualizedlist) · 了解渲染窗口，排查列表项滚出屏幕后再回来时丢失的状态
 - [react-native-vector-icons](https://github.com/oblador/react-native-vector-icons) · 字体图标
 - [react-native-router-flux](https://github.com/aksonov/react-native-router-flux) · 旧路由框架
 - [react-native-navbar](https://github.com/Kureev/react-native-navbar) · 导航栏
-- [react-native-tab-navigator](https://github.com/ptomasroos/react-native-tab-navigator) · 底部标签
+- [react-native-tab-navigator](https://github.com/ptomasroos/react-native-tab-navigator) · 旧版底部标签，参看[当前导航用法](../README.md#底部导航)
 - [react-native-drawer-layout](https://github.com/iodine/react-native-drawer-layout) · 抽屉布局
 - [react-native-drawer](https://github.com/root-two/react-native-drawer) · 侧边抽屉
 - [react-native-swiper](https://github.com/leecade/react-native-swiper) · 滑动轮播
 - [react-native-looped-carousel](https://github.com/phil-r/react-native-looped-carousel) · 循环轮播
 - [react-native-refreshable-listview](https://github.com/jsdf/react-native-refreshable-listview) · 下拉刷新
 - [react-native-swipe-list-view](https://github.com/jemise111/react-native-swipe-list-view) · 滑动操作
-- [react-native-swipeout](https://github.com/dancormier/react-native-swipeout) · 已归档，参看[侧滑删除的替代方案与验证步骤](../README.md#旧代码怎么改改完怎么测)
+- [react-native-swipeout](https://github.com/dancormier/react-native-swipeout) · 已归档，参看[侧滑删除的替代方案与验证步骤](../README.md#侧滑删除)
 - [react-native-sortable-listview](https://github.com/deanmcpherson/react-native-sortable-listview) · 拖动排序
 - [react-native-draggablelist](https://github.com/hzzcc/react-native-draggablelist) · 拖动列表
 - [react-native-SortableList](https://github.com/hayeah/react-native-SortableList) · 可排序列表
@@ -133,7 +139,7 @@
 - [react-native-popover](https://github.com/jeanregisser/react-native-popover) · 气泡弹层
 - [mrn](https://github.com/binggg/mrn) · Material Design 组件
 - [react-native-material-design](https://github.com/invertase/react-native-material-design) · 已归档，Material Design 组件集
-- [react-native-scrollable-tab-view](https://github.com/ptomasroos/react-native-scrollable-tab-view) · 顶部滑动标签
+- [react-native-scrollable-tab-view](https://github.com/ptomasroos/react-native-scrollable-tab-view) · 旧版顶部滑动标签，参看[顶部分类与标签](../README.md#底部导航)
 
 ## 框架与库
 
