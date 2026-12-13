@@ -16,7 +16,7 @@
 <a name="目录"></a><a name="资源目录"></a>
 
 <p align="center">
-  <a href="#组件选型"><strong>🧩 选组件</strong></a> <a href="#新建应用"><strong>🚀 跑示例</strong></a> <a href="#升级旧项目"><strong>🛠 换旧库</strong></a>
+  <a href="#组件选型"><strong>🧩选组件</strong></a> <a href="#新建应用"><strong>🚀跑示例</strong></a> <a href="#升级旧项目"><strong>🛠换旧库</strong></a>
 </p>
 
 <p align="center">
@@ -29,7 +29,7 @@
   <a href="docs/field-guide.md">10 个练习</a> · <a href="docs/collection.md">历年资料 120 条</a>
 </p>
 
-> **2026 年 12 月**　[周末去哪儿？](#新建应用) 选中一个地点，把列表倒过来。高亮还在原来的地点吗？
+> **2026.12**　[周末去哪儿？](#新建应用) 选中一个地点，把列表倒过来。高亮还在原来的地点吗？
 
 <a name="组件"></a><a name="ui"></a><a name="框架"></a><a name="库"></a>
 
@@ -109,7 +109,9 @@
   <img src="examples/first-list/after.png" width="30%" alt="倒序后，落日码头移到第 4 站，仍显示已选">
 </p>
 
-**直接试用**　[查看示例和运行说明](examples/first-list/README.md) · [下载项目包](https://github.com/crazycodeboy/react-native-awesome/releases/tag/v2026.12.1)
+**直接试用**　[下载 ZIP](https://github.com/crazycodeboy/react-native-awesome/releases/download/v2026.12.1/rn-first-list-sdk58.zip) · [运行说明](examples/first-list/README.md)
+
+解压后进入含 `package.json` 的目录，运行 `npm ci` 和 `npm start`。[查看环境与校验值](https://github.com/crazycodeboy/react-native-awesome/releases/tag/v2026.12.1)
 
 **从头创建**　准备 [Node.js LTS](https://nodejs.org/) 和[与 SDK 58 匹配的 Expo Go](https://expo.dev/go)，在空目录中创建一个[空白项目](https://docs.expo.dev/more/create-expo/#--template)。
 

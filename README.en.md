@@ -42,7 +42,9 @@ Try a four-stop city walk. This example uses the Expo SDK 58 blank template and 
   <img src="examples/first-list/after.png" width="30%" alt="Sunset Pier still selected in the last row after sorting">
 </p>
 
-[Get the project archive](https://github.com/crazycodeboy/react-native-awesome/releases/tag/v2026.12.1) or [run the included project](examples/first-list/README.md#quick-start). To start from scratch, use [Node.js LTS](https://nodejs.org/) and [Expo Go for SDK 58](https://expo.dev/go).
+Use [Node.js LTS](https://nodejs.org/) and [Expo Go for SDK 58](https://expo.dev/go). [Download the ZIP](https://github.com/crazycodeboy/react-native-awesome/releases/download/v2026.12.1/rn-first-list-sdk58.zip), unzip it, then run `npm ci` and `npm start` next to `package.json`. See the [quick start](examples/first-list/README.md#quick-start) or [release checksum](https://github.com/crazycodeboy/react-native-awesome/releases/tag/v2026.12.1).
+
+To start from a blank template instead, create the app first.
 
 ```sh
 npx create-expo-app@5.0.0 rn-first-list --template expo-template-blank@58.0.39
