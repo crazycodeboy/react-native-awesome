@@ -14,9 +14,9 @@
 <p align="center"><strong>React Native Awesome</strong><br>A curated collection of components, tutorials, tools, open-source apps and news.</p>
 
 <p align="center">
-  <a href="#components"><strong>15</strong> categories</a> ·
-  <a href="docs/field-guide.md" title="Hands-on exercises in Chinese"><strong>10</strong> exercises</a> ·
-  <a href="#community-milestones"><img src="https://img.shields.io/github/stars/crazycodeboy/react-native-awesome?style=flat&amp;label=%E2%98%85&amp;labelColor=172849&amp;color=09716A" alt="GitHub Stars · Community milestones" height="20" title="Community milestones" align="absmiddle"></a>
+  <a href="#components" title="Component categories"><strong>15</strong> UI topics</a> ·
+  <a href="docs/field-guide.md" title="Hands-on exercises in Chinese"><strong>10</strong> exercises</a>
+  <a href="#community-milestones"><img src="https://img.shields.io/github/stars/crazycodeboy/react-native-awesome?style=flat&amp;label=%E2%98%85&amp;labelColor=172849&amp;color=09716A" alt="GitHub Stars · Community milestones" height="18" title="Community milestones" align="absmiddle"></a>
 </p>
 
 ## Start here

@@ -15,8 +15,8 @@
 
 <p align="center">
   <a href="#组件"><strong>15</strong> 类组件</a> ·
-  <a href="#实战练习"><strong>10</strong> 个实战练习</a> ·
-  <a href="#社区足迹"><img src="https://img.shields.io/github/stars/crazycodeboy/react-native-awesome?style=flat&amp;label=%E2%98%85&amp;labelColor=172849&amp;color=09716A" alt="GitHub Stars · 查看社区足迹" height="20" title="查看社区足迹" align="absmiddle"></a>
+  <a href="#实战练习"><strong>10</strong> 个实战练习</a>
+  <a href="#社区足迹"><img src="https://img.shields.io/github/stars/crazycodeboy/react-native-awesome?style=flat&amp;label=%E2%98%85&amp;labelColor=172849&amp;color=09716A" alt="GitHub Stars · 查看社区足迹" height="18" title="查看社区足迹" align="absmiddle"></a>
 </p>
 
 <a name="目录"></a><a name="资源目录"></a>
