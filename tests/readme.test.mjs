@@ -27,11 +27,17 @@ test('navigation images have a text alternative and a destination', () => {
   }
 });
 
-test('each badge leads to the intended language or contents page', () => {
+test('intro badges link to the ranking method, contents and language pages', () => {
   for (const page of ['README.md','README.en.md']) {
-    const body = stripComments(text(page)).replace(/<details[\s\S]*?<\/details>/gi,'');
-    for (const [key,url] of [['awesome',page==='README.md'?'#资源目录':'#start-here'],['chinese','README.md'],['english','README.en.md']]) {
-      assert.ok(body.includes('<a href="'+url+'"><img src="docs/art/badges/'+key+'.svg"'),page+' '+key);
+    const intro = stripComments(text(page)).split(/^## /m)[0];
+    const zh = page === 'README.md';
+    for (const [key,url] of [
+      zh ? ['topic-stars', 'docs/topic-stars.md'] : ['topic-stars.en', 'docs/topic-stars.md#english'],
+      ['awesome', zh ? '#资源目录' : '#start-here'],
+      ['chinese', 'README.md'],
+      ['english', 'README.en.md'],
+    ]) {
+      assert.ok(intro.includes('<a href="'+url+'"><img src="docs/art/badges/'+key+'.svg"'),page+' '+key);
     }
   }
 });

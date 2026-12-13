@@ -6,6 +6,7 @@
 </p>
 
 <p align="center">
+  <a href="docs/topic-stars.md"><img src="docs/art/badges/topic-stars.svg" width="320" alt="GitHub React Native 话题 · Star 数前 0.5% · 2026-12-13" title="在 70,130 个仓库中排名第 288 · 查看统计方法"></a><br>
   <a href="#资源目录"><img src="docs/art/badges/awesome.svg" alt="awesome" height="19"></a>
   <a href="README.md"><img src="docs/art/badges/chinese.svg" alt="中文" height="19"></a>
   <a href="README.en.md"><img src="docs/art/badges/english.svg" alt="English" height="19"></a>

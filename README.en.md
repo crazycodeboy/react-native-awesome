@@ -6,6 +6,7 @@
 </p>
 
 <p align="center">
+  <a href="docs/topic-stars.md#english"><img src="docs/art/badges/topic-stars.en.svg" width="320" alt="Top 0.5% by stars in the GitHub React Native topic · 2026-12-13" title="288th of 70,130 repositories · How we counted"></a><br>
   <a href="#start-here"><img src="docs/art/badges/awesome.svg" alt="awesome" height="19"></a>
   <a href="README.md"><img src="docs/art/badges/chinese.svg" alt="中文" height="19"></a>
   <a href="README.en.md"><img src="docs/art/badges/english.svg" alt="English" height="19"></a>
