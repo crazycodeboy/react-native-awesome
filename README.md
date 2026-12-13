@@ -15,20 +15,24 @@
 <p align="center"><strong>React Native 学习资源精选仓库</strong><br>汇聚知识，分享精华</p>
 
 <p align="center">
+  <a href="https://github.com/crazycodeboy" title="在 GitHub 主页关注 CrazyCodeBoy"><picture>
+    <source media="(max-width: 380px)" srcset="https://img.shields.io/github/followers/crazycodeboy?label=Follow&amp;style=flat&amp;logo=github&amp;logoColor=white&amp;labelColor=172849&amp;color=65E6CB">
+    <img src="https://img.shields.io/github/followers/crazycodeboy?label=Follow%20%40crazycodeboy&amp;style=flat&amp;logo=github&amp;logoColor=white&amp;labelColor=172849&amp;color=65E6CB" alt="Follow @crazycodeboy" height="20"></picture></a>
+  <a href="https://github.com/crazycodeboy/react-native-awesome" title="在仓库顶部点 Star 收藏这份清单"><img src="https://img.shields.io/github/stars/crazycodeboy/react-native-awesome?label=%E2%98%85%20Star&amp;style=flat&amp;labelColor=172849&amp;color=FFD258" alt="Star 收藏 React Native Awesome" height="20"></a><br>
   <a href="#组件"><strong>15</strong> 类组件</a> ·
   <a href="#实战练习"><strong>10</strong> 个实战练习</a>
-  <a href="#社区足迹"><img src="https://img.shields.io/github/stars/crazycodeboy/react-native-awesome?style=flat&amp;label=%E2%98%85&amp;labelColor=172849&amp;color=09716A" alt="GitHub Stars · 查看社区足迹" height="18" title="查看社区足迹" align="absmiddle"></a>
+  <a href="#社区足迹" title="查看社区足迹">🏆排名</a>
 </p>
 
 <a name="目录"></a><a name="资源目录"></a>
 
-**[组件](#组件)**　[导航](#底部导航) · [列表](#长列表) · [轮播](#翻页与轮播) · [侧滑](#侧滑删除) · [UI](#ui) · [表单](#输入与表单) · [弹框](#弹框与提示) · [富文本](#文字与富文本) · [音视频](#音视频) · [图片](#照片与相机) · [图标](#图标与样式) · [启动屏](#启动屏) · [动画](#动画与手势) · [地图](#地图与定位) · [图表](#图表与绘图)
+🧩 **[组件](#组件)**　[导航](#底部导航) · [列表](#长列表) · [轮播](#翻页与轮播) · [侧滑](#侧滑删除) · [UI](#ui) · [表单](#输入与表单) · [弹框](#弹框与提示) · [富文本](#文字与富文本) · [音视频](#音视频) · [图片](#照片与相机) · [图标](#图标与样式) · [启动屏](#启动屏) · [动画](#动画与手势) · [地图](#地图与定位) · [图表](#图表与绘图)
 
-**开发**　[框架](#框架) · [工具](#工具) · [跨端](#跨端开发) · [网络](#网络与状态管理) · [库](#库) · [存储](#本地存储) · [通知](#通知与分享) · [设备](#设备与权限) · [开源 App](#开源-app)
+🛠️ **开发**　[框架](#框架) · [工具](#工具) · [跨端](#跨端开发) · [网络](#网络与状态管理) · [库](#库) · [存储](#本地存储) · [通知](#通知与分享) · [设备](#设备与权限) · [开源 App](#开源-app)
 
-**学习**　[网站](#资源网站) · [教程](#教程) · [视频](#视频) · [新闻](#新闻与讨论) · [作者专栏](#作者专栏) · [下载](#资源下载) · [历年资料 120 条](docs/collection.md)
+📚 **学习**　[网站](#资源网站) · [教程](#教程) · [视频](#视频) · [新闻](#新闻与讨论) · [作者专栏](#作者专栏) · [下载](#资源下载) · [历年资料 120 条](docs/collection.md)
 
-**[实践](#实战练习)**　[练习集](docs/field-guide.md) · [示例](#新建应用) · [源码挑战](#源码挑战) · [AI 辅助](#ai-辅助开发) · [选型](#组件选型) · [升级](#升级旧项目) · [调试发布](#调试与发布)
+🚀 **[实践](#实战练习)**　[练习集](docs/field-guide.md) · [示例](#新建应用) · [源码挑战](#源码挑战) · [AI 辅助](#ai-辅助开发) · [选型](#组件选型) · [升级](#升级旧项目) · [调试发布](#调试与发布)
 
 ## 组件
 
@@ -364,8 +368,8 @@
 
 ## 资源下载
 
-- [周末去哪儿？ · Expo 列表示例 ZIP](https://github.com/crazycodeboy/react-native-awesome/releases/download/v2026.12.1/rn-first-list-sdk58.zip) · [源码](examples/first-list/App.js) · [运行说明](examples/first-list/README.md)
-- [React Native 升级核对表](tools/README.md) · [下载离线 HTML](https://github.com/crazycodeboy/react-native-awesome/releases/download/v2026.12/rn-check.html)
+- 📦 [周末去哪儿？ · Expo 列表示例 ZIP](https://github.com/crazycodeboy/react-native-awesome/releases/download/v2026.12.1/rn-first-list-sdk58.zip) · [源码](examples/first-list/App.js) · [运行说明](examples/first-list/README.md)
+- ✅ [React Native 升级核对表](tools/README.md) · [下载离线 HTML](https://github.com/crazycodeboy/react-native-awesome/releases/download/v2026.12/rn-check.html)
 - [深入浅出 ES6](resource/download/%28%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BAES6%29ES6-in-depth.pdf) · PDF
 - [JavaScript Promise 迷你书（中文版）](resource/download/%28JavaScript%20Promise%E8%BF%B7%E4%BD%A0%E4%B9%A6%28%E4%B8%AD%E6%96%87%E7%89%88%29%29javascript-promise-book.pdf) · PDF
 - [React Native API 电子书 · UIExplorer](resource/download/UIExplorer.zip) · 旧版 Mac 资料，仅供历史研究
@@ -605,7 +609,7 @@ cd rn-first-list
   <a href="https://github.com/crazycodeboy/react-native-awesome/forks"><img src="docs/art/forks.svg" width="32%" alt="404 Forks · 查看派生仓库"></a>
 </p>
 
-**GitHub `react-native` 话题 · Star 数前 0.5%**
+🏆 **GitHub `react-native` 话题 · Star 数前 0.5%**
 
 2026 年 12 月，按 Star 数统计，这份清单在该话题的 70,130 个公开非 Fork 仓库中排名 **第 288**。[统计方法](docs/topic-stars.md)
 
@@ -616,4 +620,4 @@ cd rn-first-list
 
 [推荐资源或纠错](CONTRIBUTING.md) · [历年资料索引](docs/collection.md) · [下载与更新](https://github.com/crazycodeboy/react-native-awesome/releases) · [↑ 返回目录](#资源目录)
 
-感谢社区投稿 #10、#12、#13、#19、#20。点一下 **Star** 收藏这份清单，下次选组件或查资料时就能快速找到它。
+💛 [感谢社区投稿](https://github.com/crazycodeboy/react-native-awesome/graphs/contributors) #10、#12、#13、#19、#20。点一下 **Star** 收藏这份清单，下次选组件或查资料时就能快速找到它。
