@@ -1,8 +1,8 @@
 # React Native 实战任务库
 
-[返回中文首页](../README.md) · [作者课程](../README.md#作者课程) · [往期资源全集](collection.md)
+[返回中文首页](../README.md) · [作者专栏](../README.md#作者专栏) · [源码挑战](../README.md#源码挑战) · [往期资源全集](collection.md)
 
-挑一件你今天需要做的事。每节先给一条最短的阅读路线，再给一个能暴露问题的小实验。链接指向原始文档，实验是建议的验收方法。
+挑一个今天想做的功能，照着文档动手，再试试每节里的验证步骤。第一次来，可以从[调换两条收藏](#调换两条收藏)开始。
 
 [第一屏](#第一屏) · [导航与深链](#导航与深链) · [请求与状态](#请求与状态) · [照片日记](#照片日记) · [通知](#通知) · [交互](#交互与无障碍) · [原生能力](#原生能力) · [测试](#发布前回归) · [分发](#构建与分发) · [AI](#用-ai-读项目)
 
@@ -13,6 +13,24 @@
 1. 从 [Flexbox](https://reactnative.dev/docs/flexbox) 和 [尺寸](https://reactnative.dev/docs/height-and-width) 读起，让头像保持大小，把剩下的宽度给姓名。
 2. 给姓名换上真实的长文本。比较 [Text](https://reactnative.dev/docs/text) 的换行设置和 [useWindowDimensions](https://reactnative.dev/docs/usewindowdimensions) 返回的窗口信息。
 3. 在窄屏、横屏和大字体下检查头像、姓名和编辑按钮。跨平台差异可查[平台专用代码](https://reactnative.dev/docs/platform-specific-code)。
+
+### 调换两条收藏
+
+在个人资料页下方放一个[项目列表](https://reactnative.dev/docs/flatlist)，显示编号 `42` 和 `7`。选中第一项，再交换两项的位置。高亮应该跟着项目 `42` 移到第二行。
+
+先用这段 JavaScript 验证思路。把选中的 ID 单独保存，排序后再用它找到对应的行。
+
+```js
+const rows = [{id: 42, name: 'demo/first'}, {id: 7, name: 'demo/second'}];
+const selectedId = rows[0].id;
+const reversed = [...rows].reverse();
+const activeRow = reversed.findIndex(item => item.id === selectedId);
+console.log(activeRow + 1, reversed[activeRow].name); // 2 'demo/first'
+```
+
+接入 `FlatList` 时，用 `keyExtractor={item => String(item.id)}` 提供稳定的键。如果高亮取决于列表外的 `selectedId`，通过 `extraData={selectedId}` 把它传给列表。
+
+**再试一步**　只存选中的行号，重复刚才的操作，看看高亮落到了哪个项目上。对照[状态结构](https://zh-hans.react.dev/learn/choosing-the-state-structure)和[数组更新](https://zh-hans.react.dev/learn/updating-arrays-in-state)检查原因。想知道重启后如何找回收藏，可以继续读[存储实现](github-popular.md#先保住一条收藏)。
 
 ## 导航与深链
 

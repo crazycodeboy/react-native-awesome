@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(max-width: 600px)" srcset="docs/art/cover-small.svg">
-    <img src="docs/art/cover.svg" width="100%" alt="React Native Awesome by CrazyCodeBoy">
+    <source media="(max-width: 600px)" srcset="docs/art/cover-small.webp">
+    <img src="docs/art/cover.webp" width="100%" alt="React Native Awesome by CrazyCodeBoy">
   </picture>
 </p>
 
@@ -11,9 +11,9 @@
   <a href="README.en.md"><img src="docs/art/badges/english.svg" alt="English" height="20"></a>
 </p>
 
-# React Native Awesome
+**Learn React Native by tracing real apps.** Follow a tap from a list item to local storage, see what survives an upgrade, then try the same checks in your project.
 
-A hands-on reading list by [CrazyCodeBoy](https://github.com/crazycodeboy). Start with a problem, read the relevant source, and try a small test in your own app. This is a short English guide to the [full Chinese collection](README.md).
+[Read the Chinese guide](README.md) · [Explore 120 resources](docs/collection.md) · [Try 10 exercises](docs/field-guide.md)
 
 ## Start here
 
@@ -44,8 +44,8 @@ The checklist has a Chinese interface. Open the HTML file locally, select your a
 - [Mattermost](https://github.com/mattermost/mattermost-mobile/blob/f6ff1dae95d4880809b20141346681cfeb39c416/app/screens/global_drafts/components/draft_and_scheduled_post_swipe_actions.test.tsx#L102-L154) · Check how a swipe action leads to a confirmation.
 - [GitHubPopular](https://github.com/crazycodeboy/GitHubPopular) · Read the original React Native client and its storage code.
 
-## Chinese courses and resources
+## More from CrazyCodeBoy
 
-[CrazyCodeBoy](https://www.imooc.com/t/4951150) teaches both courses. The [introductory course](https://www.imooc.com/learn/808) is listed as discontinued and [the React Native + Redux project course](https://coding.imooc.com/class/304.html) shows full enrollment. You can still browse the [chapter list](https://coding.imooc.com/class/chapter/304.html) and [free study notes](https://github.com/crazycodeboy/RNStudyNotes).
+Explore [React Native notes](https://github.com/crazycodeboy/RNStudyNotes), [project tutorials](https://www.geekailab.com/tags/#React%20Native) and [mobile development courses](https://www.imooc.com/t/4951150/courses) in Chinese.
 
-[More courses by CrazyCodeBoy](https://www.imooc.com/t/4951150/courses) · [Hands-on exercises](docs/field-guide.md) · [Earlier resources](docs/collection.md) · [Contribute](CONTRIBUTING.md)
+[Follow CrazyCodeBoy](https://github.com/crazycodeboy) · [Suggest a resource](CONTRIBUTING.md)

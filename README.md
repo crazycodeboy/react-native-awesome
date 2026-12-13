@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(max-width: 600px)" srcset="docs/art/cover-small.svg">
-    <img src="docs/art/cover.svg" width="100%" alt="React Native Awesome · CrazyCodeBoy 的中文教程、源码实战与升级指南">
+    <source media="(max-width: 600px)" srcset="docs/art/cover-small.webp">
+    <img src="docs/art/cover.webp" width="100%" alt="React Native Awesome · CrazyCodeBoy 的中文开发指南">
   </picture>
 </p>
 
@@ -11,35 +11,43 @@
   <a href="README.en.md"><img src="docs/art/badges/english.svg" alt="English" height="20"></a>
 </p>
 
-<p align="center"><strong>跟着开源项目，从第一屏到上线</strong></p>
+<p align="center"><strong>选组件、读源码、升级旧项目</strong></p>
 
 <p align="center">
-  <a href="#作者专栏"><picture><source media="(max-width: 600px)" srcset="docs/art/start-small.svg"><img src="docs/art/start.svg" width="30%" alt="读免费教程"></picture></a>
-  <a href="#作者课程"><picture><source media="(max-width: 600px)" srcset="docs/art/build-small.svg"><img src="docs/art/build.svg" width="30%" alt="看作者课程"></picture></a>
-  <a href="https://github.com/crazycodeboy/react-native-awesome/releases/download/v2026.12/rn-check.html"><picture><source media="(max-width: 600px)" srcset="docs/art/check-small.svg"><img src="docs/art/check.svg" width="30%" alt="下载升级核对表"></picture></a>
+  <a href="#作者专栏"><picture><source media="(max-width: 600px)" srcset="docs/art/notes-small.svg"><img src="docs/art/notes.svg" width="30%" alt="读作者专栏"></picture></a>
+  <a href="#源码挑战"><picture><source media="(max-width: 600px)" srcset="docs/art/challenge-small.svg"><img src="docs/art/challenge.svg" width="30%" alt="做源码挑战"></picture></a>
+  <a href="https://github.com/crazycodeboy/react-native-awesome/releases/download/v2026.12/rn-check.html"><picture><source media="(max-width: 600px)" srcset="docs/art/check-small.svg"><img src="docs/art/check.svg" width="30%" alt="下载离线升级核对表"></picture></a>
 </p>
 
 <p align="center">
-  <a href="docs/collection.md"><strong>117 条资源</strong></a> ·
+  <a href="docs/collection.md"><strong>120 条资源</strong></a> ·
   <a href="docs/field-guide.md"><strong>10 个练习</strong></a> ·
-  <a href="#源码挑战"><strong>源码挑战</strong></a>
+  <a href="#资源目录"><strong>分类导航</strong></a>
 </p>
 
-## 作者课程
+## 源码挑战
 
-**[React Native + Redux 打造高质量上线 App](https://coding.imooc.com/class/304.html)**<br>
-实战课 · 3,197 人学习 · 报名已满
+**两条收藏都复制了，重启后能看到几条？**
 
-用 GitHub 客户端学开发。第 6 章搭 Redux 框架，第 9 章做收藏，第 17 章讲升级。[看章节](https://coding.imooc.com/class/chapter/304.html) · [读源码](https://github.com/crazycodeboy/GitHubPopular)
+在 [GitHubPopular](https://github.com/crazycodeboy/GitHubPopular) 里，收藏夹用一份索引记录项目顺序。假设升级时只复制了 `42` 和 `7` 这两条项目数据，漏掉了索引。先猜一下结果。
 
-**[React Native 入门与进阶](https://www.imooc.com/learn/808)**<br>
-免费课 · 70,416 人学习 · 视频已下架
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/art/puzzle-small.svg">
+  <img src="docs/art/puzzle.svg" width="100%" alt="升级前有收藏索引 [42, 7] 和两条项目数据。升级后两条数据仍在，索引缺失。">
+</picture>
 
-从开发环境到第一个组件，按[课程笔记](https://www.imooc.com/note/808?sort=last&page=1)回顾，再用[新版建项步骤](#新建应用)在真机上跑通第一屏。
+<details>
+<summary><strong>揭晓答案，跟着源码验证</strong></summary>
 
-两门课均由 [CrazyCodeBoy](https://www.imooc.com/t/4951150) 主讲，人数和状态取自 2026 年 12 月 13 日的慕课网课程页。
+**0 条。** [FavoriteDao](https://github.com/crazycodeboy/GitHubPopular/blob/6579440ee8748991be9baee3e5491ae5a4a6773b/js/expand/dao/FavoriteDao.js#L71-L97) 先查 `favorite_popular`，再按索引中的 ID 批量取项目。找不到索引，就会返回空列表。
 
-[查看作者其他课程](https://www.imooc.com/t/4951150/courses) · [免费读作者专栏](#作者专栏) · [试做第 9 章收藏功能](#源码挑战)
+用[三行模拟数据](docs/github-popular.md#先保住一条收藏)做个对照实验。在测试副本里移除索引，检查空列表。再把索引恢复为 `[42, 7]`，断网重启，确认两条收藏按原顺序出现。
+
+[追踪一次收藏操作](docs/github-popular.md) · [试试列表重新排序](docs/field-guide.md#调换两条收藏)
+
+</details>
+
+**给自己的项目做一次检查**　用浏览器打开[离线升级核对表](https://github.com/crazycodeboy/react-native-awesome/releases/download/v2026.12/rn-check.html)，选取 `package.json`，导出 Markdown 清单。文件在本机解析。[查看示例](tools/README.md)
 
 ## 资源目录
 
@@ -47,30 +55,9 @@
 
 [作者专栏](#作者专栏) · [实战任务库](docs/field-guide.md) · [往期资源全集](docs/collection.md) · [电子书与下载](#电子书与下载) · [投稿](CONTRIBUTING.md)
 
-## 源码挑战
-
-**这次升级能保住几条收藏？**
-
-下面用三个键模拟旧版 GitHubPopular 的收藏数据。假设迁移时只复制了 `42` 和 `7`，重启后页面上会显示几条收藏？
-
-![旧版收藏索引 favorite_popular 指向编号 42 和 7。迁移时复制了两条正文，漏掉了索引。](docs/art/puzzle.svg)
-
-<details>
-<summary><strong>点开看答案和复现步骤</strong></summary>
-
-**答案是 0 条。** [FavoriteDao](https://github.com/crazycodeboy/GitHubPopular/blob/6579440ee8748991be9baee3e5491ae5a4a6773b/js/expand/dao/FavoriteDao.js#L71-L97) 先读 `favorite_popular`，拿到 ID 列表才批量取正文。索引缺失时，即使两条正文都在，也会返回空数组。
-
-用[三行模拟数据](docs/github-popular.md#先保住一条收藏)做一次离线回归。在测试副本里只保留正文，观察空列表。恢复索引，再重启两次，核对 `42 → 7` 的顺序和数量。
-
-[完整源码走读](docs/github-popular.md) · [实战课第 9 章](https://coding.imooc.com/class/chapter/304.html)
-
-</details>
-
-**换你的项目试试**　[下载离线核对表](https://github.com/crazycodeboy/react-native-awesome/releases/download/v2026.12/rn-check.html)，用浏览器打开，选择 `package.json`，即可导出 Markdown 清单。文件只在本机解析。[预览工具与用法](tools/README.md)
-
 ## 作者专栏
 
-[React Native 研究与实践](https://github.com/crazycodeboy/RNStudyNotes)　/　[每日一学](https://github.com/crazycodeboy/RNStudyNotes/tree/master/React%20Native%20%E6%AF%8F%E6%97%A5%E4%B8%80%E5%AD%A6)　/　[全部博客文章](https://www.geekailab.com/tags/#React%20Native)
+[CrazyCodeBoy 的开发笔记](https://github.com/crazycodeboy/RNStudyNotes) · [每日一学](https://github.com/crazycodeboy/RNStudyNotes/tree/master/React%20Native%20%E6%AF%8F%E6%97%A5%E4%B8%80%E5%AD%A6) · [博客文章](https://www.geekailab.com/tags/#React%20Native) · [更多移动开发课程](https://www.imooc.com/t/4951150/courses)
 
 - **第一屏**　[React 基础](https://www.geekailab.com/2019/03/03/react-basis-for-react-native/) → [布局详解](https://www.geekailab.com/2020/08/09/React-Native-Layout/) → [FlatList 实战](https://www.geekailab.com/2019/05/19/flatlist/)
 - **状态管理**　[Redux 原理](https://www.imooc.com/article/281446) → [RN 接入 Redux](https://www.imooc.com/article/283047) → [接入导航](https://www.imooc.com/article/283337)
@@ -93,6 +80,10 @@
 ## 组件选型
 
 先在 [React Native Directory](https://reactnative.directory/) 查平台支持，再按[原生集成方式](https://reactnative.dev/docs/libraries)验证。这里给出具体的阅读起点，未逐一做双端构建。
+
+**列表与滚动**　短表单用 [ScrollView](https://reactnative.dev/docs/scrollview)，长列表从 [FlatList](https://reactnative.dev/docs/flatlist) 开始，按日期分组时看 [SectionList](https://reactnative.dev/docs/sectionlist)。滚动回来后选中状态丢了？检查 [VirtualizedList 的渲染窗口](https://reactnative.dev/docs/virtualizedlist)和[选中项存放的位置](https://zh-hans.react.dev/learn/choosing-the-state-structure)。
+
+**排序与高亮**　先看[怎样更新数组](https://zh-hans.react.dev/learn/updating-arrays-in-state)，再[调换两条收藏](docs/field-guide.md#调换两条收藏)。如果顺序变了，高亮还停在第一行，检查你保存的是项目 ID 还是行号。
 
 **弹层与消息**　需要确认时看 [Modal](https://reactnative.dev/docs/modal)。短暂提示可读作者的 [react-native-easy-toast](https://github.com/crazycodeboy/react-native-easy-toast)。提示盖住按钮时，检查 [pointerEvents](https://reactnative.dev/docs/view#pointerevents)，测试显示和淡出时能否点到底层。
 
@@ -130,7 +121,7 @@
 
 - **Expo SDK 管理版本**　按 [SDK 升级指南](https://docs.expo.dev/workflow/upgrading-expo-sdk-walkthrough/) 逐个大版本推进。每步核对依赖并重建需要原生改动的客户端。
 - **手动维护原生工程**　按 [RN 升级指南](https://reactnative.dev/docs/upgrading) 比较起点和终点的模板差异，分开记录模板改动与业务定制。
-- **准备跨过 RN 0.82**　[从 0.82 起仅支持新架构](https://reactnative.dev/blog/2025/10/08/react-native-0.82)。先验证用到的原生模块，再切换目标版本。
+- **准备跨过 RN 0.82**　[从 0.82 起仅支持新架构](https://reactnative.dev/blog/2025/10/08/react-native-0.82)。先对照[新架构说明与大会演讲](https://reactnative.dev/blog/2024/10/23/the-new-architecture-is-here)梳理原生模块，再验证兼容性。
 - **AI 辅助改造**　让代码助手先提交[带文件和行号的审查清单](docs/github-popular.md#给代码助手的审查任务)，选一条业务路径验证。保留原始测试数据，便于对比。
 
 ### 旧教程里的关键词

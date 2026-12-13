@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="242" viewBox="0 0 480 242" role="img" aria-labelledby="puzzle">
+  <title id="puzzle">两条项目记录都迁移了，索引没有迁移。重启时会显示几条收藏？</title>
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".4">
+      <stop stop-color="#0b1736"/><stop offset="1" stop-color="#0f2141"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="242" rx="20" fill="url(#sky)"/>
+  <g font-family="PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif" font-weight="600">
+  <g transform="translate(14 0)">
+    <text fill="#f8fdff" font-weight="700" font-size="26" x="4" y="42">升级前</text>
+    <rect y="59" width="195" height="45" rx="10" fill="#0c4149" stroke="#2fb5a7" stroke-width="1.4"/>
+    <text x="8" y="90" fill="#72ffe1" font-size="21">索引 [42, 7]</text>
+    <g transform="translate(0 114)">
+      <rect width="195" height="45" rx="10" fill="#1b3259"/>
+      <path d="M23 10L27 18L36 19L29.5 25.5L31 34.5L23 30L15 34.5L16.5 25.5L10 19L19 18Z" fill="#ffc566"/>
+      <text x="48" y="31" fill="#fff" font-size="24">项目 42</text>
+    </g>
+    <g transform="translate(0 169)">
+      <rect width="195" height="45" rx="10" fill="#1b3259"/>
+      <path d="M23 10L27 18L36 19L29.5 25.5L31 34.5L23 30L15 34.5L16.5 25.5L10 19L19 18Z" fill="#ffc566"/>
+      <text x="48" y="31" fill="#fff" font-size="24">项目 7</text>
+    </g>
+  </g>
+  <g transform="translate(271 0)">
+    <text fill="#63efd6" font-weight="700" font-size="26" x="4" y="42">升级后</text>
+    <rect y="59" width="195" height="45" rx="10" fill="#32243a" stroke="#fd9e86" stroke-width="1.4" stroke-dasharray="6 5"/>
+    <text x="18" y="90" fill="#ffc1a8" font-size="23">索引缺失</text>
+    <g transform="translate(0 114)">
+      <rect width="195" height="45" rx="10" fill="#1b3259"/>
+      <path d="M23 10L27 18L36 19L29.5 25.5L31 34.5L23 30L15 34.5L16.5 25.5L10 19L19 18Z" fill="#ffc566"/>
+      <text x="48" y="31" fill="#fff" font-size="24">项目 42</text>
+    </g>
+    <g transform="translate(0 169)">
+      <rect width="195" height="45" rx="10" fill="#1b3259"/>
+      <path d="M23 10L27 18L36 19L29.5 25.5L31 34.5L23 30L15 34.5L16.5 25.5L10 19L19 18Z" fill="#ffc566"/>
+      <text x="48" y="31" fill="#fff" font-size="24">项目 7</text>
+    </g>
+  </g>
+  <g transform="translate(240 81)">
+    <circle r="17" fill="#542d42"/>
+    <path d="M-6-6L6 6M6-6L-6 6" stroke="#ffb090" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <path transform="translate(240 137)" d="M-17 0H17m-10-9 10 9-10 9" stroke="#50ebd1" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path transform="translate(240 192)" d="M-17 0H17m-10-9 10 9-10 9" stroke="#50ebd1" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+</svg>
