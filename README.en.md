@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="docs/art/cover-small.webp">
-    <img src="docs/art/cover.webp" width="76%" alt="React Native Awesome by CrazyCodeBoy">
+    <img src="docs/art/cover.webp" width="100%" alt="React Native Awesome by CrazyCodeBoy">
   </picture>
 </p>
 

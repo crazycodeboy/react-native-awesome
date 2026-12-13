@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="docs/art/cover-small.webp">
-    <img src="docs/art/cover.webp" width="76%" alt="React Native Awesome · 学习资源精选仓库">
+    <img src="docs/art/cover.webp" width="100%" alt="React Native Awesome · 学习资源精选仓库">
   </picture>
 </p>
 
