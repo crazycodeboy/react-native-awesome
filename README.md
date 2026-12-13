@@ -11,25 +11,35 @@
   <a href="README.en.md"><img src="docs/art/badges/english.svg" alt="English" height="20"></a>
 </p>
 
-<p align="center"><strong>从第一屏到正式上线，跟着真实项目学 React Native。</strong></p>
+<p align="center"><strong>跟着开源项目，从第一屏做到正式上线。</strong></p>
 
 <p align="center">
-  <a href="#作者专栏"><img src="docs/art/start.svg" width="30%" alt="读免费教程"></a>
-  <a href="#作者课程"><img src="docs/art/build.svg" width="30%" alt="看作者课程"></a>
-  <a href="https://github.com/crazycodeboy/react-native-awesome/releases/download/v2026.12/rn-check.html"><img src="docs/art/check.svg" width="30%" alt="下载升级核对表"></a>
+  <a href="#作者专栏"><picture><source media="(max-width: 600px)" srcset="docs/art/start-small.svg"><img src="docs/art/start.svg" width="30%" alt="读免费教程"></picture></a>
+  <a href="#作者课程"><picture><source media="(max-width: 600px)" srcset="docs/art/build-small.svg"><img src="docs/art/build.svg" width="30%" alt="看作者课程"></picture></a>
+  <a href="https://github.com/crazycodeboy/react-native-awesome/releases/download/v2026.12/rn-check.html"><picture><source media="(max-width: 600px)" srcset="docs/art/check-small.svg"><img src="docs/art/check.svg" width="30%" alt="下载升级核对表"></picture></a>
+</p>
+
+<p align="center">
+  <a href="docs/collection.md"><strong>117 条资源</strong></a> ·
+  <a href="docs/field-guide.md"><strong>10 个实战任务</strong></a> ·
+  <a href="#源码挑战"><strong>源码挑战</strong></a>
 </p>
 
 ## 作者课程
 
-**[React Native + Redux 打造高质量上线 App](https://coding.imooc.com/class/304.html)** · 实战课 · 3,197 人学习
+**[React Native + Redux 打造高质量上线 App](https://coding.imooc.com/class/304.html)**<br>
+实战课 · 3,197 人学习 · 报名已满
 
-[CrazyCodeBoy](https://www.imooc.com/t/4951150) 带你拆解 GitHub 客户端。第 6 章搭 Redux 框架，第 9 章做收藏，第 17 章讲升级适配。[看章节目录](https://coding.imooc.com/class/chapter/304.html) · [读旧版源码](https://github.com/crazycodeboy/GitHubPopular)
+用 GitHub 客户端学开发。第 6 章搭 Redux 框架，第 9 章做收藏，第 17 章讲升级。[看章节](https://coding.imooc.com/class/chapter/304.html) · [读源码](https://github.com/crazycodeboy/GitHubPopular)
 
-**[React Native 入门与进阶](https://www.imooc.com/learn/808)** · 原免费课 · 70,416 人学习
+**[React Native 入门与进阶](https://www.imooc.com/learn/808)**<br>
+免费课 · 70,416 人学习 · 视频已下架
 
 从开发环境到第一个组件，按[课程笔记](https://www.imooc.com/note/808?sort=last&page=1)回顾，再用[新版建项步骤](#新建应用)在真机上跑通第一屏。
 
-> 两门课均由 CrazyCodeBoy 主讲。人数取自 2026 年 12 月 13 日慕课网课程页，实战课显示报名已满，免费课已下架。现在就想动手，可以直接读[作者的免费教程](#作者专栏)或试试下面的源码题。
+两门课均由 [CrazyCodeBoy](https://www.imooc.com/t/4951150) 主讲，人数和状态取自 2026 年 12 月 13 日的慕课网课程页。
+
+[查看作者其他课程](https://www.imooc.com/t/4951150/courses) · [免费读作者专栏](#作者专栏) · [试做第 9 章收藏功能](#源码挑战)
 
 ## 资源目录
 

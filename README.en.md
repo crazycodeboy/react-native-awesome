@@ -48,4 +48,4 @@ The checklist has a Chinese interface. Open the HTML file locally, select your a
 
 [CrazyCodeBoy](https://www.imooc.com/t/4951150) teaches both courses. The [introductory course](https://www.imooc.com/learn/808) is listed as discontinued and [the React Native + Redux project course](https://coding.imooc.com/class/304.html) shows full enrollment. You can still browse the [chapter list](https://coding.imooc.com/class/chapter/304.html) and [free study notes](https://github.com/crazycodeboy/RNStudyNotes).
 
-[Hands-on exercises](docs/field-guide.md) · [Earlier resources](docs/collection.md) · [Contribute](CONTRIBUTING.md)
+[More courses by CrazyCodeBoy](https://www.imooc.com/t/4951150/courses) · [Hands-on exercises](docs/field-guide.md) · [Earlier resources](docs/collection.md) · [Contribute](CONTRIBUTING.md)

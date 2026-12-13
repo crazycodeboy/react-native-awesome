@@ -25,6 +25,10 @@ test('the author courses remain visible on the Chinese homepage, with working ro
   }
   assert.ok(visible.indexOf('## 作者课程') < visible.indexOf('## 资源目录'));
   assert.match(courses, /CrazyCodeBoy/);
+  for (const url of ['https://www.imooc.com/t/4951150','https://www.imooc.com/t/4951150/courses',
+    'https://coding.imooc.com/class/chapter/304.html','https://www.imooc.com/note/808?sort=last&page=1']) {
+    assert.ok(references(courses).includes(url),url);
+  }
   for (const url of ['https://github.com/crazycodeboy/RNStudyNotes','https://github.com/crazycodeboy/GitHubPopular',
     'https://github.com/crazycodeboy/react-native-easy-toast','https://github.com/crazycodeboy/react-native-splash-screen',
     'https://github.com/crazycodeboy']) assert.ok(references(visible).includes(url),url);
@@ -32,7 +36,7 @@ test('the author courses remain visible on the Chinese homepage, with working ro
 
 test('each badge leads to the intended language or contents page', () => {
   for (const page of ['README.md','README.en.md']) {
-    const body = text(page);
+    const body = stripComments(text(page)).replace(/<details[\s\S]*?<\/details>/gi,'');
     for (const [key,url] of [['awesome',page==='README.md'?'#资源目录':'#start-here'],['chinese','README.md'],['english','README.en.md']]) {
       assert.ok(body.includes('<a href="'+url+'"><img src="docs/art/badges/'+key+'.svg"'),page+' '+key);
     }
@@ -50,8 +54,16 @@ test('all published sections and downloads remain reachable from the homepage', 
   assert.match(homepage,/releases\/download\/[^/]+\/rn-check\.html/);
   const indexed = collection.match(/^- .+$/gm) || [];
   assert.ok(indexed.length >= 117, 'Review removed records against the original collection before revising this baseline');
-  for (const name of ['开源 App','开发调试与发布','组件','系列教程','资源下载']) assert.ok(collection.includes('## '+name));
-  assert.ok(anchors(text('docs/field-guide.md')).length>=11);
+  for (const name of ['网站与文档','项目实践与教程','React 与布局','开发调试与发布','ES6 与 ES7','系列教程',
+    '开源 App','组件','框架与库','工具','视频与讨论','跨端开发','资源下载']) {
+    assert.ok(collection.includes('## '+name),name);
+  }
+  const tasks = text('docs/field-guide.md').match(/^## .+$/gm) || [];
+  assert.ok(tasks.length >= 10);
+  const firstScreen = homepage.split('## 作者课程')[0];
+  assert.ok(firstScreen.includes('href="docs/collection.md"><strong>'+indexed.length+' 条资源'));
+  assert.ok(firstScreen.includes('href="docs/field-guide.md"><strong>'+tasks.length+' 个实战任务'));
+  assert.ok(firstScreen.includes('href="#源码挑战"'));
 });
 
 test('internal links, headings and illustrations resolve on a case-sensitive checkout', () => {
@@ -68,7 +80,7 @@ test('internal links, headings and illustrations resolve on a case-sensitive che
 });
 
 test('course platform links are reviewed by URL, not approved by hostname alone', () => {
-  const allowed = new Set(['https://www.imooc.com/t/4951150','https://www.imooc.com/learn/808',
+  const allowed = new Set(['https://www.imooc.com/t/4951150','https://www.imooc.com/t/4951150/courses','https://www.imooc.com/learn/808',
     'https://www.imooc.com/note/808?sort=last&page=1','https://coding.imooc.com/class/304.html',
     'https://coding.imooc.com/class/chapter/304.html', ...[281446,283337,283047,279228,273065,271652,
       269529,267857,268381].map(id=>'https://www.imooc.com/article/'+id)]);
