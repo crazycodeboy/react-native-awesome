@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="206" height="50" viewBox="0 0 206 50" role="img" aria-label="作者课程">
-  <rect x="1" y="1" width="204" height="48" rx="13" fill="#235ce9" stroke="#235ce9" stroke-width="1.5"/>
-  <g transform="translate(45 25) scale(.74)" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><circle r="14"/><path d="M-4-6 6 0-4 6Z" stroke-width="2" fill="#fff"/></g>
-  <text x="119" y="32" font-family="PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif" font-size="21" text-anchor="middle" font-weight="700" fill="#fff">作者课程</text>
-</svg>

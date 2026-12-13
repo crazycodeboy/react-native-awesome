@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="60" viewBox="0 0 256 60" role="img" aria-label="作者专栏">
+  <defs>
+    <linearGradient id="surface" x2="1" y2="1">
+      <stop stop-color="#d8faf5"/><stop offset="1" stop-color="#c8f1ed"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="254" height="58" rx="15" fill="url(#surface)" stroke="#80d3c5" stroke-width="1.6"/>
+  <g transform="translate(57 30)" fill="none" stroke="#04695f" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-13-10Q-6-13 0-8Q6-13 13-10V10Q6 7 0 12Q-6 7-13 10ZM0-8V11"/><path d="M-9-4L-5-3M-9 1L-5 2M9-4L5-3M9 1L5 2" stroke-width="1.7"/>
+  </g>
+  <text x="149" y="38" fill="#094e50" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif" font-size="23" font-weight="700">作者专栏</text>
+</svg>

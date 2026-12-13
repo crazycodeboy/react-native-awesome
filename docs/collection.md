@@ -2,7 +2,7 @@
 
 [返回首页](../README.md) · [从实际任务找新文档](field-guide.md) · [作者教程](../README.md#作者专栏)
 
-这里按 13 个主题整理了 117 条资料。维护旧项目时，可以从组件名、框架或文章标题查找当时的实现。
+这里按 13 个主题整理了 120 条资料。想做一个收藏夹，可以先看[列表组件](#组件)，再读[开源 App](#开源-app) 里的实际用法。
 
 部分文章和示例对应早期版本，运行前请核对依赖。标有“替读”的链接指向同一主题的其他资料。
 
@@ -21,7 +21,8 @@
 
 ## 项目实践与教程
 
-- [React Native + Redux 打造高质量上线 App](https://coding.imooc.com/class/304.html) · CrazyCodeBoy 主讲，涵盖状态管理、收藏功能与版本升级。平台显示报名已满
+- [选择合适的状态结构](https://zh-hans.react.dev/learn/choosing-the-state-structure) · 做项目选择器时，比较保存选中项和只保存 ID 的区别
+- [更新数组状态](https://zh-hans.react.dev/learn/updating-arrays-in-state) · 试着插入、删除和重排收藏，再观察列表是否同步更新
 - [Redux开发实用教程](https://www.imooc.com/article/281446)
 - [React Native+react-navigation+redux开发实用教程](https://www.imooc.com/article/283337)
 - [React Native+Redux开发实用教程](https://www.imooc.com/article/283047)
@@ -39,7 +40,6 @@
 - [React Native 分享与第三方登录模块开发（iOS）](https://www.geekailab.com/2017/09/30/React-Native-integration-share-third-party-login-function-ios/)
 - [React Native 分享与第三方登录模块开发（Android）](https://www.geekailab.com/2017/09/10/React-Native-integration-share-third-party-login-function/)
 - [在 React Native 中集成统计](https://www.geekailab.com/2017/09/03/React-Native-Integrated-analysis-function/)
-- [React Native 入门与进阶](https://www.imooc.com/learn/808) · CrazyCodeBoy 主讲，从环境搭建到第一个组件。视频已下架，可阅读[学习笔记](https://www.imooc.com/note/808?sort=last&page=1)
 - [快速创建React Native App](https://www.geekailab.com/2017/07/12/quickly-create-react-native-app/)
 - [手把手教你构建运行React Native官方Examples](https://www.geekailab.com/2017/06/01/Construction-of-React-Native-Official/)
 - React Native for Android 项目实战总结 · 原微信正文需验证，替读 [作者 Android 混合开发篇](https://www.geekailab.com/2018/08/26/React-Native-Hybrid-Android/)
@@ -110,6 +110,9 @@
 
 ## 组件
 
+- [ScrollView](https://reactnative.dev/docs/scrollview) · 从短表单和长列表的差异入手，理解一次渲染全部子项的开销
+- [SectionList](https://reactnative.dev/docs/sectionlist) · 按日期给收藏分组，为每组定义标题和列表项
+- [VirtualizedList](https://reactnative.dev/docs/virtualizedlist) · 了解渲染窗口，排查列表项滚出屏幕后再回来时丢失的状态
 - [react-native-vector-icons](https://github.com/oblador/react-native-vector-icons) · 字体图标
 - [react-native-router-flux](https://github.com/aksonov/react-native-router-flux) · 旧路由框架
 - [react-native-navbar](https://github.com/Kureev/react-native-navbar) · 导航栏
@@ -149,7 +152,7 @@
 
 ## 视频与讨论
 
-- [React Native 入门与进阶 · 学习笔记](https://www.imooc.com/note/808?sort=last&page=1) · 原免费课已下架
+- [React Native 新架构与大会演讲](https://reactnative.dev/blog/2024/10/23/the-new-architecture-is-here) · 从文首的演讲回看渲染器、原生模块和事件循环的演进
 - [React.js Conf 2016](https://www.youtube.com/playlist?list=PLb0IAmt7-GS0M8Q95RIc2lOM6nc77q1IY)
 - ReactJS 真的好吗？ · 旧讨论未能核实，替读 [React 设计思路](https://zh-hans.react.dev/learn/thinking-in-react)
 

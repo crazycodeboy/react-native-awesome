@@ -55,6 +55,10 @@ test('all published sections and downloads remain reachable from the homepage', 
   assert.ok(firstScreen.includes('href="docs/collection.md"><strong>'+indexed.length+' 条资源'));
   assert.ok(firstScreen.includes('href="docs/field-guide.md"><strong>'+tasks.length+' 个练习'));
   assert.ok(firstScreen.includes('href="#源码挑战"'));
+  const english = text('README.en.md');
+  assert.ok(english.includes(indexed.length+' resources](docs/collection.md)'));
+  assert.ok(english.includes(tasks.length+' exercises](docs/field-guide.md)'));
+  assert.ok(collection.includes(sections.length+' 个主题整理了 '+indexed.length+' 条资料'));
 });
 
 test('internal links, headings and illustrations resolve on a case-sensitive checkout', () => {
