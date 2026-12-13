@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="name" width="920" height="236" viewBox="0 0 920 236">
+  <title id="name">升级前有索引和两条记录，升级后只复制了两条记录。会显示几条收藏？</title>
+  <rect width="920" height="236" rx="20" fill="#0f1b35"/>
+  <g font-family="PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif" font-size="23" font-weight="600">
+    <text x="32" y="44" fill="#f0f6ff">升级前</text><text x="566" y="44" fill="#f0f6ff">升级后</text>
+    <text x="883" y="44" text-anchor="end" fill="#83eaff">收藏 · ?</text>
+  </g>
+  <path d="M32 62H425M565 62H888" stroke="#344463" stroke-width="2"/>
+  <g font-family="Consolas,Menlo,monospace" font-size="23">
+    <text x="33" y="104" fill="#ffd583">favorite_popular<tspan fill="#fff">  [42, 7]</tspan></text>
+    <text x="33" y="154" fill="#5de6e6">42<tspan dx="22" fill="#f0f6ff">demo/first</tspan></text>
+    <text x="33" y="204" fill="#5de6e6">7<tspan dx="34.5" fill="#f0f6ff">demo/second</tspan></text>
+    <text x="565" y="154" fill="#5de6e6">42<tspan dx="22" fill="#f0f6ff">demo/first</tspan></text>
+    <text x="565" y="204" fill="#5de6e6">7<tspan dx="34.5" fill="#f0f6ff">demo/second</tspan></text>
+  </g>
+  <g fill="none" stroke-width="2" stroke-dasharray="5 6"><rect x="565" y="78" width="320" height="37" rx="7" stroke="#9d8356"/></g>
+  <path d="M445 96H500" fill="none" stroke="#c3a16a" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5">
+    <path d="M507 88L523 104M507 104L523 88" stroke="#ffd48c"/>
+    <path d="M445 146H524L515 137M524 146L515 155M445 196H524L515 187M524 196L515 205" stroke="#57e7e5"/>
+  </g>
+</svg>

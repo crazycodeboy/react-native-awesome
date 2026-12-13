@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="206" height="50" viewBox="0 0 206 50" role="img" aria-label="免费教程">
+  <rect x="1" y="1" width="204" height="48" rx="13" fill="#e6f6ff" stroke="#abd8f9" stroke-width="1.5"/>
+  <g transform="translate(45 25) scale(.74)" fill="none" stroke="#0c507e" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-14-11Q-5-13 0-8Q5-13 14-11V10Q6 8 0 12Q-6 8-14 10ZM0-8V11"/></g>
+  <text x="119" y="32" font-family="PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif" font-size="21" text-anchor="middle" font-weight="700" fill="#0c507e">免费教程</text>
+</svg>
