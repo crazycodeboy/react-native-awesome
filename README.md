@@ -19,7 +19,7 @@
 
 **开发**　[框架](#框架) · [工具](#工具) · [跨端](#跨端开发) · [网络](#网络与状态管理) · [库](#库) · [存储](#本地存储) · [通知](#通知与分享) · [设备](#设备与权限) · [开源 App](#开源-app)
 
-**学习**　[教程](#教程) · [历年资料 120 条](docs/collection.md) · [视频](#视频) · [下载](#资源下载) · [资源网站](#资源网站) · [作者专栏](#作者专栏) · [新闻与讨论](#新闻与讨论)
+**学习**　[网站](#资源网站) · [教程](#教程) · [视频](#视频) · [新闻](#新闻与讨论) · [作者专栏](#作者专栏) · [下载](#资源下载) · [历年资料 120 条](docs/collection.md)
 
 **[实践](#实战练习)**　[10 个练习](docs/field-guide.md) · [示例](#新建应用) · [源码挑战](#源码挑战) · [AI 辅助](#ai-辅助开发) · [选型](#组件选型) · [升级](#升级旧项目) · [调试发布](#调试与发布)
 
@@ -424,7 +424,7 @@ cd rn-first-list
 想在「首页」与「收藏」之间切换？先看应用里谁在管理页面。
 
 - **项目用 Expo Router**　用文件组织页面时，从 [Tabs 布局](https://docs.expo.dev/router/advanced/tabs/)开始。它基于 React Navigation 的底部标签。需要平台原生样式，再看 [Native tabs](https://docs.expo.dev/router/advanced/native-tabs/) 的版本和平台要求。
-- **直接使用 React Navigation**　核对项目中的主版本，照对应版本的 [Bottom Tabs Navigator](https://reactnavigation.org/docs/bottom-tab-navigator/) 配置页面。要在顶部滑动切换分类，看 [Material Top Tabs](https://reactnavigation.org/docs/material-top-tab-navigator/)。
+- **React Navigation**　先核对项目中的主版本，照对应版本的 [Bottom Tabs Navigator](https://reactnavigation.org/docs/bottom-tab-navigator/) 配置页面。要在顶部滑动切换分类，看 [Material Top Tabs](https://reactnavigation.org/docs/material-top-tab-navigator/)。
 - **试一试**　「收藏」滚到第 20 行，切去「首页」再回来，看看选中的标签和第一条可见内容是否符合预期。再从[外部链接打开详情页](docs/field-guide.md#导航与深链)，检查返回时落在哪一页。
 
 ### 列表如何选
