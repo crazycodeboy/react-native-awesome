@@ -32,7 +32,7 @@ test('intro badges link to the ranking method, contents and language pages', () 
     const intro = stripComments(text(page)).split(/^## /m)[0];
     const zh = page === 'README.md';
     for (const [key,url] of [
-      zh ? ['topic-stars', 'docs/topic-stars.md'] : ['topic-stars.en', 'docs/topic-stars.md#english'],
+      zh ? ['topic-stars-2026-12', 'docs/topic-stars.md'] : ['topic-stars-2026-12.en', 'docs/topic-stars.md#english'],
       ['awesome', zh ? '#资源目录' : '#start-here'],
       ['chinese', 'README.md'],
       ['english', 'README.en.md'],
