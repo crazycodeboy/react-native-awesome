@@ -24,6 +24,8 @@
   <a href="#社区足迹" title="查看社区足迹">🏆排名</a>
 </p>
 
+> 🤖 **用 Claude Code / Cursor / Codex 写 React Native？** 欢迎试用作者新开源的 **[awesome-mobile-agent-skills](https://github.com/crazycodeboy/awesome-mobile-agent-skills)**（含 RN 新架构体检、原生桥接护卫、静态资源瘦身与双商店提审预检：`npx skills add crazycodeboy/awesome-mobile-agent-skills`）。
+
 <a name="目录"></a><a name="资源目录"></a>
 
 🧩 **[组件](#组件)**　[导航](#底部导航) · [列表](#长列表) · [轮播](#翻页与轮播) · [侧滑](#侧滑删除) · [UI](#ui) · [表单](#输入与表单) · [弹框](#弹框与提示) · [富文本](#文字与富文本) · [音视频](#音视频) · [图片](#照片与相机) · [图标](#图标与样式) · [启动屏](#启动屏) · [动画](#动画与手势) · [地图](#地图与定位) · [图表](#图表与绘图)

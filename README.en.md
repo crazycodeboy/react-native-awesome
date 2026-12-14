@@ -24,6 +24,8 @@
   <a href="#community-milestones" title="Community milestones">🏆Rank</a>
 </p>
 
+> 🤖 **Building React Native apps with Claude Code, Cursor, or Codex?** Try **[awesome-mobile-agent-skills](https://github.com/crazycodeboy/awesome-mobile-agent-skills)** — New Architecture readiness checks, native bridge guardrails, asset/bundle diet &amp; store preflight (`npx skills add crazycodeboy/awesome-mobile-agent-skills`).
+
 ## Start here
 
 🧩 **[Components](#components)** · [UI](#ui-kits) · [Icons](#icons-and-styling) · [Navigation](#tabs-and-navigation) · [Carousels](#pagers-and-carousels) · [Lists](#lists-and-scrolling) · [Swipe actions](#swipe-actions) · [Forms](#inputs-and-forms) · [Text](#text-and-rich-content) · [Dialogs](#dialogs-and-feedback) · [Animation](#animation-and-gestures) · [Photos](#images-and-cameras) · [Video](#audio-and-video) · [Maps](#maps-and-location) · [Charts](#charts-and-drawing) · [Splash screens](#splash-screens)
