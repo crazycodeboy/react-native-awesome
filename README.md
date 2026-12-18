@@ -160,6 +160,7 @@
 - [react-native-svg](https://github.com/software-mansion/react-native-svg) · 矢量图形、路径和渐变
 - [React Native Skia](https://github.com/wcandillon/react-native-skia) · 在画布上绘制二维图形
 - [Victory Native](https://github.com/FormidableLabs/victory-native-xl) · 折线、柱状等交互式图表
+- [Bklit UI](https://github.com/bklit/bklit-ui) · 基于 Skia 和 Reanimated 的动画图表组件，React Native 版本处于 beta 阶段
 
 ### 启动屏
 

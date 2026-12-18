@@ -150,6 +150,7 @@ Check platform support in [React Native Directory](https://reactnative.directory
 - [react-native-svg](https://github.com/software-mansion/react-native-svg) · Vector paths, shapes and gradients
 - [React Native Skia](https://github.com/wcandillon/react-native-skia) · Draw 2D graphics on a canvas
 - [Victory Native](https://github.com/FormidableLabs/victory-native-xl) · Interactive line and bar charts
+- [Bklit UI](https://github.com/bklit/bklit-ui) · Animated chart components built on Skia and Reanimated (React Native support is in beta)
 
 ### Splash screens
 
