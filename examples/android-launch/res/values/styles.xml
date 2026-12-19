@@ -1,0 +1,7 @@
+<resources>
+  <style name="Trail" parent="@android:style/Theme.Material.NoActionBar">
+    <item name="android:windowSplashScreenBackground">#5943C7</item>
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/summit</item>
+    <item name="android:windowBackground">#111B36</item>
+  </style>
+</resources>

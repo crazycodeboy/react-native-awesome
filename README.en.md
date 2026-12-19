@@ -40,6 +40,8 @@
 
 ## Component previews and quick picks
 
+**13 interaction GIFs** · [Timing, spring and drag](#animation-and-gestures) · [Swipe and undo](#swipe-actions) · [Alert and modal](#dialogs-and-feedback) · [Run 12 RN demos](examples/trail-motion/README.md#english) · [Android cold start](#splash-screens)
+
 **Trail guide** · Explore four interactions in one app. Each link leads to Android screenshots and code. [Run the demo](examples/component-gallery/README.md#english).
 
 | Demo | Which to choose |
@@ -55,6 +57,12 @@ Check platform support in [React Native Directory](https://reactnative.directory
 
 ### UI kits
 
+<p align="center">
+  <img src="docs/art/motion/chips.gif" width="304" alt="Select Lake and Forest, watch the count reach two, then clear both">
+</p>
+
+**Stacking filters** · Paper `Chip` keeps multiple choices visible. For a single sort order, try a [radio group in a modal](#dialogs-and-feedback). [Source](examples/trail-motion/Explore.js)
+
 - **Native controls** · [Expo UI](https://docs.expo.dev/versions/latest/sdk/ui/) · [SwiftUI](https://docs.expo.dev/versions/latest/sdk/ui/swift-ui/) · [Jetpack Compose](https://docs.expo.dev/versions/latest/sdk/ui/jetpack-compose/). Check type, spacing and interaction on each platform.
 - **Translucent surfaces** · [BlurView](https://docs.expo.dev/versions/latest/sdk/blur-view/) blurs the backdrop. Use [GlassEffect](https://docs.expo.dev/versions/latest/sdk/glass-effect/) on supported iOS devices and provide a solid fallback.
 
@@ -66,6 +74,12 @@ Check platform support in [React Native Directory](https://reactnative.directory
 
 ### Icons and styling
 
+<p align="center">
+  <img src="docs/art/motion/theme.gif" width="304" alt="Switch between sun and moon icons with matching day and night palettes">
+</p>
+
+**Day and night** · Recolor a Feather icon set to match the background. Swap the sun for a moon so the state is recognizable without color. [Source](examples/trail-motion/Explore.js)
+
 - **Icons and masks** · [Expo icons](https://docs.expo.dev/guides/icons/) · [Symbols](https://docs.expo.dev/versions/latest/sdk/symbols/) · [MaskedView](https://docs.expo.dev/versions/latest/sdk/masked-view/) for effects such as text filled with a gradient.
 - **Themes** · [Appearance](https://reactnative.dev/docs/appearance) reads the current preference. [PlatformColor](https://reactnative.dev/docs/platformcolor) uses system colors. [DynamicColorIOS](https://reactnative.dev/docs/dynamiccolorios) sets light and dark variants on iOS.
 
@@ -76,6 +90,12 @@ Check platform support in [React Native Directory](https://reactnative.directory
 - **Insets and status bars** · [Safe Area Context](https://github.com/AppAndFlow/react-native-safe-area-context) · [StatusBar](https://reactnative.dev/docs/statusbar)
 
 ### Tabs and navigation
+
+<p align="center">
+  <img src="docs/art/motion/tabs.gif" width="304" alt="Cycle through Explore, Saved and Journal with matching tab highlights">
+</p>
+
+**Content switch or navigation?** Paper’s `BottomNavigation.Bar` and a local index switch this view. Use a navigator when each tab needs its own history. [Source](examples/trail-motion/Explore.js)
 
 - **One screen or separate histories?** Try [Tab View](https://reactnavigation.org/docs/tab-view/) for All / Saved filters on one screen. Choose a navigator when tabs need separate histories. [Custom tabs in Expo Router](https://docs.expo.dev/router/advanced/custom-tabs/) let you design the tab bar.
 - **Sign-in and back navigation** · [Protected routes](https://docs.expo.dev/router/advanced/protected/) · [Auth flow](https://reactnavigation.org/docs/auth-flow/) · [Unsaved changes](https://reactnavigation.org/docs/preventing-going-back/) · [Navigation tests](https://reactnavigation.org/docs/testing/)
@@ -126,6 +146,12 @@ Check platform support in [React Native Directory](https://reactnative.directory
 
 ### Swipe actions
 
+<p align="center">
+  <img src="docs/art/motion/swipe.gif" width="304" alt="Swipe right and tap Save, swipe left and tap Hide, then undo with the saved state intact">
+</p>
+
+**Reveal first, then tap** · `ReanimatedSwipeable` exposes Save on the rightward swipe and Hide on the leftward swipe. Undo restores the saved row. For permanent removal, consider [confirmation](#dialogs-and-feedback). [Source](examples/trail-motion/Actions.js)
+
 - **Swipe or scroll?** Configure activation offsets in a [pan gesture](https://docs.swmansion.com/react-native-gesture-handler/docs/gestures/use-pan-gesture/). Try slow diagonal drags and fast vertical scrolling to check that only a sideways swipe reveals actions.
 - **Accessible alternatives** · Provide [accessibility actions](https://reactnative.dev/docs/accessibility#accessibility-actions) or a visible menu for people who cannot swipe.
 
@@ -155,6 +181,12 @@ Check platform support in [React Native Directory](https://reactnative.directory
 
 ### Text and rich content
 
+<p align="center">
+  <img src="docs/art/motion/text.gif" width="304" alt="Expand a two-line preview, keep place names highlighted, then collapse it">
+</p>
+
+**Preview and full text** · Toggle `numberOfLines` for a two-line summary. Nested `Text` highlights place names without parsing HTML. [Source](examples/trail-motion/Explore.js)
+
 - **Read or edit?** [Enriched Markdown](https://github.com/software-mansion/enriched-markdown) renders structured Markdown. [Enriched HTML](https://github.com/software-mansion/react-native-enriched-html) is a rich text editor with HTML input and output that requires the New Architecture. Test a nested list with a link before choosing.
 - **Reading** · [Right-to-left layouts](https://reactnative.dev/docs/i18nmanager) · [Accessibility labels](https://reactnative.dev/docs/accessibility) · [Copy text to the clipboard](https://github.com/react-native-clipboard/clipboard)
 
@@ -164,6 +196,13 @@ Check platform support in [React Native Directory](https://reactnative.directory
 - **Earlier HTML rendering** · [react-native-htmlview](https://github.com/jsdf/react-native-htmlview) · [Render HTML (archived)](https://github.com/meliorence/react-native-render-html)
 
 ### Dialogs and feedback
+
+<p align="center">
+  <img src="docs/art/motion/alert.gif" width="304" alt="Cancel the Android alert, confirm removal on a second try, then undo">
+  <img src="docs/art/motion/modal.gif" width="304" alt="Choose Elevation in a custom modal, reopen it and dismiss with Android Back">
+</p>
+
+**`Alert` or `Modal`?** Use a system alert to confirm removal. A custom modal can show the current sort order and preserve it when Android Back dismisses the panel. [Source](examples/trail-motion/Actions.js)
 
 - **Pick an action** · [Expo Action Sheet](https://github.com/expo/react-native-action-sheet) works across platforms. [ActionSheetIOS](https://reactnative.dev/docs/actionsheetios) is iOS-specific. For a form, use [Modal](https://reactnative.dev/docs/modal) and check how Android back dismisses it.
 - **Progress** · [React Native Progress](https://github.com/oblador/react-native-progress) offers bars and rings. Show a percentage for a measurable upload and a spinner for an unknown duration.
@@ -177,6 +216,13 @@ Check platform support in [React Native Directory](https://reactnative.directory
 
 ### Animation and gestures
 
+<p align="center">
+  <img src="docs/art/motion/timing.gif" width="304" alt="The purple marker moves linearly while the green one overshoots and springs back to the same line">
+  <img src="docs/art/motion/drag.gif" width="304" alt="Drag the pin up and right, then down and left. Each release returns it to center">
+</p>
+
+**What drives the motion?** `Animated.timing` with `Easing.linear` reaches the line in 1.2 seconds. `Animated.spring` overshoots and settles. For direct manipulation, `PanResponder` tracks the drag and starts the spring on release. [Source](examples/trail-motion/Motion.js)
+
 - **Build an animation** · [First shared value](https://docs.swmansion.com/react-native-reanimated/docs/fundamentals/your-first-animation/) · [Animated styles](https://docs.swmansion.com/react-native-reanimated/docs/core/useAnimatedStyle/) · [Enter and exit](https://docs.swmansion.com/react-native-reanimated/docs/layout-animations/entering-exiting-animations/) · [Respect reduced motion](https://docs.swmansion.com/react-native-reanimated/docs/device/useReducedMotion/)
 - **Photo gestures** · [Pinch](https://docs.swmansion.com/react-native-gesture-handler/docs/gestures/use-pinch-gesture/) · [Rotate](https://docs.swmansion.com/react-native-gesture-handler/docs/gestures/use-rotation-gesture/) · [Pan](https://docs.swmansion.com/react-native-gesture-handler/docs/gestures/use-pan-gesture/). Lift your fingers, then check that each gesture resumes from the previous transform.
 - **Versions** · [Reanimated compatibility](https://docs.swmansion.com/react-native-reanimated/docs/guides/compatibility/) · [Expo animation setup](https://docs.expo.dev/versions/latest/sdk/reanimated/) · [Expo gesture setup](https://docs.expo.dev/versions/latest/sdk/gesture-handler/)
@@ -189,6 +235,12 @@ Check platform support in [React Native Directory](https://reactnative.directory
 
 ### Images and cameras
 
+<p align="center">
+  <img src="docs/art/motion/photo.gif" width="304" alt="Switch the same trail card between contain and cover and watch the distance label">
+</p>
+
+**Watch the distance label** · `Image` with `contain` keeps the full card visible. `cover` fills the frame but can crop edge text. Use it for thumbnails where trimming is safe. [Source](examples/trail-motion/Explore.js)
+
 - **Crop a photo or export a card?** Use [ImageManipulator](https://docs.expo.dev/versions/latest/sdk/imagemanipulator/) to crop, rotate or resize a file. To include overlays such as a trail name and distance, wait for the photo to load and capture the entire view with [ViewShot](https://docs.expo.dev/versions/latest/sdk/captureRef/).
 - **Build a photo editor** · [Pick an image](https://docs.expo.dev/tutorial/image-picker/) → [Add a modal](https://docs.expo.dev/tutorial/create-a-modal/) → [Move a sticker](https://docs.expo.dev/tutorial/gestures/) → [Save the composition](https://docs.expo.dev/tutorial/screenshot/)
 - **Photo library** · [CameraRoll](https://github.com/react-native-cameraroll/react-native-cameraroll) · [Permissions](https://docs.expo.dev/guides/permissions/) · [Image sizing and loading](https://reactnative.dev/docs/images)
@@ -200,6 +252,12 @@ Check platform support in [React Native Directory](https://reactnative.directory
 
 ### Audio and video
 
+<p align="center">
+  <img src="docs/art/motion/video.gif" width="304" alt="Pause a local video mid-race and resume to see both markers reach the line">
+</p>
+
+**Pause and resume** · `expo-video` plays a local clip with a button tied to playback state. For a silent preview that just loops, a GIF like this one may suffice. [Source](examples/trail-motion/Explore.js)
+
 - **Speech and audio processing** · Use [Expo Speech](https://docs.expo.dev/versions/latest/sdk/speech/) to read text aloud or [React Native Audio API](https://github.com/software-mansion/react-native-audio-api) to connect and process audio sources.
 - **Playback lifecycle** · [Keep awake](https://docs.expo.dev/versions/latest/sdk/keep-awake/) · [Screen orientation](https://docs.expo.dev/versions/latest/sdk/screen-orientation/) · [AppState](https://reactnative.dev/docs/appstate). Check that orientation and sleep settings are restored when leaving the player.
 
@@ -208,6 +266,12 @@ Check platform support in [React Native Directory](https://reactnative.directory
 - [React Native Agora](https://github.com/AgoraIO-Extensions/react-native-agora/blob/515832945193aea1b0442ac7988b7c7facd566c3/examples/expo/app/examples/basic/JoinChannelVideo/JoinChannelVideo.tsx) · Video calling example that requires service configuration to run
 
 ### Maps and location
+
+<p align="center">
+  <img src="docs/art/motion/map.gif" width="304" alt="Tap three stops on an offline diagram to update the highlighted point, name and distance">
+</p>
+
+**Diagram or geographic map?** `react-native-svg` draws a fixed route. `Pressable` selects stops with preset distances. For geographic coordinates, zoom or live location, see the map and location libraries below. [Source](examples/trail-motion/Explore.js)
 
 - **Map styling** · Start with [react-native-maps setup](https://docs.expo.dev/versions/latest/sdk/map-view/) for pins and routes. For custom vector map styles, consider [MapLibre React Native](https://github.com/maplibre/maplibre-react-native). Supply a style and a map data source.
 - **Location fallback** · [Configure permissions](https://docs.expo.dev/guides/permissions/) and test browsing and manual pin placement with location denied.
@@ -233,6 +297,12 @@ Check platform support in [React Native Directory](https://reactnative.directory
 - [Victory Native](https://github.com/FormidableLabs/victory-native-xl) · Interactive line and bar charts
 
 ### Splash screens
+
+<p align="center">
+  <img src="docs/art/motion/launch.gif" width="304" alt="Android cold start with a mountain icon fading into the Pine Lake screen">
+</p>
+
+**From icon to first screen** · This native Android `SplashScreen` recording shows a cold start with a 520 ms fade. For Expo, try `expo-splash-screen` and check the transition in a release build. [Source](examples/android-launch/README.md#english)
 
 - **Native splash screen** · [BootSplash](https://github.com/zoontek/react-native-bootsplash) generates assets and controls dismissal. After [configuring the splash screen and icon](https://docs.expo.dev/tutorial/configuration/), cold-start a release build and check for a blank frame.
 

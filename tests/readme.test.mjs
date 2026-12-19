@@ -8,6 +8,7 @@ import { anchors } from './doc-anchors.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const text = name => fs.readFileSync(path.join(root,name), 'utf8');
 const pages = ['README.md', 'README.en.md', 'CONTRIBUTING.md', 'tools/README.md',
+  'examples/trail-motion/README.md', 'examples/android-launch/README.md',
   'docs/github-popular.md', 'docs/collection.md', 'docs/field-guide.md', 'examples/first-list/README.md',
   'examples/component-gallery/README.md', 'docs/topic-stars.md', '.github/pull_request_template.md'];
 const homepage = text('README.md');
@@ -52,6 +53,44 @@ test('each gallery scene has two distinct, equally sized previews in both langua
       assert.ok(references(scene).includes(gallery+'Scenes.js'));
       assert.ok(references(scene).some(ref => ref.split('#')[0] === gallery+'README.md'));
     }
+  }
+});
+
+test('component previews stay visible and the two languages pair each GIF with its source', () => {
+  const directory = 'docs/art/motion/';
+  const sources = {
+    'launch.gif': 'android-launch/README.md',
+    'timing.gif': 'trail-motion/Motion.js',
+    'drag.gif': 'trail-motion/Motion.js',
+    'swipe.gif': 'trail-motion/Actions.js',
+    'alert.gif': 'trail-motion/Actions.js',
+    'modal.gif': 'trail-motion/Actions.js',
+  };
+  const demos = fs.readdirSync(path.join(root, directory)).filter(name => name.endsWith('.gif')).sort();
+  assert.ok(demos.length >= 13);
+  for (const file of demos) {
+    const gif = fs.readFileSync(path.join(root, directory, file));
+    assert.equal(gif.toString('ascii', 0, 6), 'GIF89a', file);
+    assert.ok(gif.readUInt16LE(6) >= 304, file);
+    assert.ok(gif.includes('NETSCAPE2.0'), file);
+    // Each frame in the exported recordings has its own graphic control extension.
+    assert.ok(gif.toString('latin1').split('\x21\xf9\x04').length > 2, file);
+  }
+  for (const page of ['README.md', 'README.en.md']) {
+    const components = stripComments(text(page)).split(/^## (?:组件|Components)\r?\n/m)[1].split(/^## /m)[0];
+    const found = [];
+    for (const section of components.split(/^### /m).slice(1)) {
+      const label = page+' '+section.split(/\r?\n/)[0];
+      const previews = [...section.matchAll(/<img\b[^>]*src="docs\/art\/motion\/([^"]+\.gif)"[^>]*>/g)];
+      assert.ok(previews.length || section.includes('src="examples/component-gallery/'), label);
+      for (const [image, file] of previews) {
+        assert.match(image, /alt="[^"]*\S[^"]*"/, label);
+        const source = sources[file] ?? 'trail-motion/Explore.js';
+        assert.ok(references(section).some(ref => ref.split('#')[0] === 'examples/'+source), label);
+        found.push(file);
+      }
+    }
+    assert.deepEqual(found.sort(), demos, page);
   }
 });
 
