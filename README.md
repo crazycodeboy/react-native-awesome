@@ -34,18 +34,18 @@
 
 📚 **学习**　[网站](#资源网站) · [教程](#教程) · [视频](#视频) · [新闻](#新闻与讨论) · [作者专栏](#作者专栏) · [下载](#资源下载) · [历年资料 120 条](docs/collection.md)
 
-🚀 **[实践](#实战练习)**　[组件效果图](#组件效果图与选型速查) · [练习集](docs/field-guide.md) · [示例](#新建应用) · [源码挑战](#源码挑战) · [AI 辅助](#ai-辅助开发) · [选型](#组件选型) · [升级](#升级旧项目) · [调试发布](#调试与发布)
+🚀 **[实践](#实战练习)**　[组件效果图](#组件效果与选型) · [练习集](docs/field-guide.md) · [示例](#新建应用) · [源码挑战](#源码挑战) · [AI 辅助](#ai-辅助开发) · [选型](#组件选型) · [升级](#升级旧项目) · [调试发布](#调试与发布)
 
-## 组件效果图与选型速查
+## 组件效果与选型
 
 **周末徒步** · 用一个小应用看四种交互。点击场景看 Android 实测效果和实现，或直接[运行示例](examples/component-gallery/README.md)。
 
-| 场景 | 怎么选 |
+| 示例 | 怎么选 |
 | --- | --- |
-| [左右翻页](#翻页与轮播) | 几张等宽卡片用 ScrollView。需要跳到指定页、跟踪当前页用 PagerView。 |
-| [路线列表](#长列表) | 同类条目用 FlatList。按距离或日期分组用 SectionList。 |
-| [距离筛选](#输入与表单) | 拖动试范围用 Slider。要输入精确数值用 TextInput。 |
-| [一周里程](#图表与绘图) | 比每天走了多远看柱高。看一周走势用折线。 |
+| [翻页](#翻页与轮播)<br>Pager | 几张等宽卡片用 ScrollView。需要跳到指定页、跟踪当前页用 PagerView。 |
+| [列表](#长列表)<br>Lists | 同类条目用 FlatList。按距离或日期分组用 SectionList。 |
+| [筛选](#输入与表单)<br>Filter | 拖动试范围用 Slider。要输入精确数值用 TextInput。 |
+| [图表](#图表与绘图)<br>Chart | 比每天走了多远看柱高。看一周走势用折线。 |
 
 ## 组件
 
@@ -147,7 +147,7 @@
   <img src="examples/component-gallery/filtered.png" width="304" alt="拖到 8 公里后，保留 4 和 8 公里的两条路线">
 </p>
 
-**上限从 12 调到 8，刚好 8 公里的路线还在。** [Slider](https://docs.expo.dev/versions/latest/sdk/slider/) 用 `step=https://docs.expo.dev/versions/latest/sdk/masked-view/` 设置步长，筛选条件包含上限。若允许输入 7.5 公里，用 [TextInput](https://reactnative.dev/docs/textinput)，并处理空值和小数。[筛选源码](examples/component-gallery/Scenes.js) · [运行示例](examples/component-gallery/README.md)
+**上限从 12 调到 8，刚好 8 公里的路线还在。** [Slider](https://docs.expo.dev/versions/latest/sdk/slider/) 用 `step={4}` 设置步长，筛选条件包含上限。若允许输入 7.5 公里，用 [TextInput](https://reactnative.dev/docs/textinput)，并处理空值和小数。[筛选源码](examples/component-gallery/Scenes.js) · [运行示例](examples/component-gallery/README.md)
 
 - **单选与多选**　少量互斥选项用 [Segmented Control](https://docs.expo.dev/versions/latest/sdk/segmented-control/)，较长清单看 [Picker](https://docs.expo.dev/versions/latest/sdk/picker/)，可同时选中多项用 [Checkbox](https://docs.expo.dev/versions/latest/sdk/checkbox/)。
 - **表单被键盘挡住**　[处理输入](https://reactnative.dev/docs/handling-text-input) · [键盘与滚动布局](https://docs.expo.dev/guides/keyboard-handling/) · [未保存时拦截返回](https://reactnavigation.org/docs/preventing-going-back/)
@@ -528,13 +528,11 @@ cd rn-first-list
 
 准备把[徒步示例](examples/component-gallery/README.md)里的控件搬进项目？下面区分 Android 模拟器实测和文档核对。版本以 Expo SDK 58 为例。
 
-| 组件 | 接入前先看什么 |
-| --- | --- |
-| FlatList / SectionList | RN 内置。先按是否分组选择。实测同一组路线可以共用行组件。 |
-| [PagerView](https://docs.expo.dev/versions/latest/sdk/view-pager/) | Expo Go 实测 9.0.7。旧项目先核对[新架构要求](https://github.com/callstack/react-native-pager-view)，少量等宽页也能用 ScrollView。 |
-| [Slider](https://docs.expo.dev/versions/latest/sdk/slider/) | Expo Go 实测 5.2.1。拖动时用 `onValueChange` 预览，松手后用 `onSlidingComplete` 提交耗时操作。 |
-| [SVG](https://docs.expo.dev/versions/latest/sdk/svg/) | Expo Go 实测 15.16.0。少量柱子和折线直接绘制即可。要坐标轴和提示框，先比较[现成图表](#图表与绘图)。 |
-| [FlashList v2](https://github.com/Shopify/flash-list) | 文档核对，要求新架构。先在发布构建复现列表瓶颈，再用相同数据比较空白区域和响应时间。 |
+- **FlatList / SectionList**　RN 内置。先按是否分组选择。实测同一组路线可以共用行组件。
+- **[PagerView](https://docs.expo.dev/versions/latest/sdk/view-pager/)**　Expo Go 实测 9.0.7。旧项目先核对[新架构要求](https://github.com/callstack/react-native-pager-view)，少量等宽页也能用 ScrollView。
+- **[Slider](https://docs.expo.dev/versions/latest/sdk/slider/)**　Expo Go 实测 5.2.1。拖动时用 `onValueChange` 预览，松手后用 `onSlidingComplete` 提交耗时操作。
+- **[SVG](https://docs.expo.dev/versions/latest/sdk/svg/)**　Expo Go 实测 15.16.0。少量柱子和折线直接绘制即可。要坐标轴和提示框，先比较[现成图表](#图表与绘图)。
+- **[FlashList v2](https://github.com/Shopify/flash-list)**　文档核对，要求新架构。先在发布构建复现列表瓶颈，再用相同数据比较空白区域和响应时间。
 
 ### 导航与标签
 

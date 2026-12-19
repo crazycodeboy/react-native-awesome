@@ -1,6 +1,6 @@
 # 周末徒步 · Trail guide
 
-[中文首页](../../README.md#组件效果图与选型速查) · [English](#english) · [界面代码](Scenes.js) · [路线插画](Landscape.js)
+[中文首页](../../README.md#组件效果与选型) · [English](#english) · [界面代码](Scenes.js) · [路线插画](Landscape.js)
 
 滑动看路线、按长度分组、拖动筛选，再用两种图表读一周的里程。示例内置数据和矢量插画，无需地图密钥、定位权限或远程图片。
 

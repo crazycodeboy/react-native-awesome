@@ -55,6 +55,15 @@ test('each gallery scene has two distinct, equally sized previews in both langua
   }
 });
 
+test('the slider step in the guides matches the running example', () => {
+  const source = text('examples/component-gallery/Scenes.js');
+  const step = source.match(/<Slider\b[^>]*?\b(step=\{\d+\})/)?.[1];
+  assert.ok(step);
+  for (const page of ['README.md','README.en.md']) {
+    assert.ok(text(page).includes('`'+step+'`'), page);
+  }
+});
+
 test('intro badges link to the ranking method, contents and language pages', () => {
   for (const page of ['README.md','README.en.md']) {
     const intro = stripComments(text(page)).split(/^## /m)[0];

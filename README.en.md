@@ -42,12 +42,12 @@
 
 **Trail guide** · Explore four interactions in one app. Each link leads to Android screenshots and code. [Run the demo](examples/component-gallery/README.md#english).
 
-| Task | Which to choose |
+| Demo | Which to choose |
 | --- | --- |
-| [Swipe through trails](#pagers-and-carousels) | ScrollView for a few equal-width cards. PagerView for page events and jumping to a page. |
-| [Browse routes](#lists-and-scrolling) | FlatList for one sequence. SectionList for groups by distance or date. |
-| [Filter by distance](#inputs-and-forms) | Slider to explore a range. TextInput to enter an exact value. |
-| [Compare daily distances](#charts-and-drawing) | Bars compare daily totals. A line shows how the week unfolded. |
+| [Pager](#pagers-and-carousels) | ScrollView for a few equal-width cards. PagerView for page events and jumping to a page. |
+| [Lists](#lists-and-scrolling) | FlatList for one sequence. SectionList for groups by distance or date. |
+| [Filter](#inputs-and-forms) | Slider to explore a range. TextInput to enter an exact value. |
+| [Chart](#charts-and-drawing) | Bars compare daily totals. A line shows how the week unfolded. |
 
 ## Components
 
@@ -141,7 +141,7 @@ Check platform support in [React Native Directory](https://reactnative.directory
   <img src="examples/component-gallery/filtered.png" width="304" alt="At 8 km, only the 4 km and 8 km routes remain">
 </p>
 
-**Lower the limit from 12 to 8 km.** The 8 km route stays visible because the filter includes the limit. [Slider](https://docs.expo.dev/versions/latest/sdk/slider/) uses `step=https://docs.expo.dev/versions/latest/sdk/masked-view/`. For values like 7.5 km, choose [TextInput](https://reactnative.dev/docs/textinput) and validate empty and decimal input. [Filter source](examples/component-gallery/Scenes.js) · [Run the demo](examples/component-gallery/README.md#english)
+**Lower the limit from 12 to 8 km.** The 8 km route stays visible because the filter includes the limit. [Slider](https://docs.expo.dev/versions/latest/sdk/slider/) uses `step={4}`. For values like 7.5 km, choose [TextInput](https://reactnative.dev/docs/textinput) and validate empty and decimal input. [Filter source](examples/component-gallery/Scenes.js) · [Run the demo](examples/component-gallery/README.md#english)
 
 - **Choices** · [Segmented Control](https://docs.expo.dev/versions/latest/sdk/segmented-control/) for a few exclusive options, [Picker](https://docs.expo.dev/versions/latest/sdk/picker/) for longer lists and [Checkbox](https://docs.expo.dev/versions/latest/sdk/checkbox/) for independent choices.
 - **Keyboard and editing** · [Text input](https://reactnative.dev/docs/handling-text-input) · [Keyboard layout](https://docs.expo.dev/guides/keyboard-handling/) · [Guard unsaved changes](https://reactnavigation.org/docs/preventing-going-back/)
@@ -389,13 +389,11 @@ Some of the earlier apps use older toolchains. Check their dependencies before r
 
 Moving a control from the [trail guide](examples/component-gallery/README.md#english) into an app? These checks use Expo SDK 58. The first four rows cover the Android emulator demo.
 
-| Component | What to check |
-| --- | --- |
-| FlatList / SectionList | Both ship with React Native. The demo uses the same row renderer with and without section headers. |
-| [PagerView](https://docs.expo.dev/versions/latest/sdk/view-pager/) | Tested in Expo Go with 9.0.7. Check [architecture requirements](https://github.com/callstack/react-native-pager-view) for older projects. ScrollView can page a few equal-width cards. |
-| [Slider](https://docs.expo.dev/versions/latest/sdk/slider/) | Tested in Expo Go with 5.2.1. Use `onValueChange` for previews and `onSlidingComplete` for expensive work after release. |
-| [SVG](https://docs.expo.dev/versions/latest/sdk/svg/) | Tested in Expo Go with 15.16.0. Draw simple bars and lines directly. For axes and tooltips, compare [chart libraries](#charts-and-drawing). |
-| [FlashList v2](https://github.com/Shopify/flash-list) | The docs require the New Architecture. Reproduce the bottleneck in a release build, then compare blank areas and responsiveness with identical data. |
+- **FlatList / SectionList** · Both ship with React Native. The demo uses the same row renderer with and without section headers.
+- **[PagerView](https://docs.expo.dev/versions/latest/sdk/view-pager/)** · Tested in Expo Go with 9.0.7. Check [architecture requirements](https://github.com/callstack/react-native-pager-view) for older projects. ScrollView can page a few equal-width cards.
+- **[Slider](https://docs.expo.dev/versions/latest/sdk/slider/)** · Tested in Expo Go with 5.2.1. Use `onValueChange` for previews and `onSlidingComplete` for expensive work after release.
+- **[SVG](https://docs.expo.dev/versions/latest/sdk/svg/)** · Tested in Expo Go with 15.16.0. Draw simple bars and lines directly. For axes and tooltips, compare [chart libraries](#charts-and-drawing).
+- **[FlashList v2](https://github.com/Shopify/flash-list)** · The docs require the New Architecture. Reproduce the bottleneck in a release build, then compare blank areas and responsiveness with identical data.
 
 ### Navigation, lists and interactions
 
