@@ -34,15 +34,29 @@
 
 📚 **Learning** · [Tutorials](#tutorials) · [Videos](#videos) · [News](#news-and-discussions) · [Downloads](#downloads) · [CrazyCodeBoy](#more-from-crazycodeboy)
 
-🚀 **Practice** · [Example app](#run-the-example) · [Upgrades](#upgrade-an-app) · [Practice guide in Chinese](docs/field-guide.md)
+🚀 **Practice** · [Component previews](#component-previews-and-quick-picks) · [Choosing a component](#choosing-a-component) · [Example app](#run-the-example) · [Upgrades](#upgrade-an-app) · [Practice guide in Chinese](docs/field-guide.md)
 
 [中文首页](README.md) · [Archive of 120 resources in Chinese](docs/collection.md)
+
+## Component previews and quick picks
+
+**Trail guide** · Explore four interactions in one app. Each link leads to Android screenshots and code. [Run the demo](examples/component-gallery/README.md#english).
+
+| Task | Which to choose |
+| --- | --- |
+| [Swipe through trails](#pagers-and-carousels) | ScrollView for a few equal-width cards. PagerView for page events and jumping to a page. |
+| [Browse routes](#lists-and-scrolling) | FlatList for one sequence. SectionList for groups by distance or date. |
+| [Filter by distance](#inputs-and-forms) | Slider to explore a range. TextInput to enter an exact value. |
+| [Compare daily distances](#charts-and-drawing) | Bars compare daily totals. A line shows how the week unfolded. |
 
 ## Components
 
 Check platform support in [React Native Directory](https://reactnative.directory/) or browse the [core components and APIs](https://reactnative.dev/docs/components-and-apis). Earlier and archived entries are included for reference when reading older apps.
 
 ### UI kits
+
+- **Native controls** · [Expo UI](https://docs.expo.dev/versions/latest/sdk/ui/) · [SwiftUI](https://docs.expo.dev/versions/latest/sdk/ui/swift-ui/) · [Jetpack Compose](https://docs.expo.dev/versions/latest/sdk/ui/jetpack-compose/). Check type, spacing and interaction on each platform.
+- **Translucent surfaces** · [BlurView](https://docs.expo.dev/versions/latest/sdk/blur-view/) blurs the backdrop. Use [GlassEffect](https://docs.expo.dev/versions/latest/sdk/glass-effect/) on supported iOS devices and provide a solid fallback.
 
 - [React Native Paper](https://oss.callstack.com/react-native-paper/) · Material Design buttons, cards and dialogs
 - [React Native Elements](https://github.com/react-native-elements/react-native-elements) · Avatars, search bars and badges
@@ -52,6 +66,9 @@ Check platform support in [React Native Directory](https://reactnative.directory
 
 ### Icons and styling
 
+- **Icons and masks** · [Expo icons](https://docs.expo.dev/guides/icons/) · [Symbols](https://docs.expo.dev/versions/latest/sdk/symbols/) · [MaskedView](https://docs.expo.dev/versions/latest/sdk/masked-view/) for effects such as text filled with a gradient.
+- **Themes** · [Appearance](https://reactnative.dev/docs/appearance) reads the current preference. [PlatformColor](https://reactnative.dev/docs/platformcolor) uses system colors. [DynamicColorIOS](https://reactnative.dev/docs/dynamiccolorios) sets light and dark variants on iOS.
+
 - [react-native-vector-icons](https://github.com/oblador/react-native-vector-icons) · Icon families for navigation and tab bars
 - **Initials as avatars** · [react-native-text-avatar](https://github.com/hicay/react-native-text-avatar/blob/08bdea871da75e7eba7f71794fe0c31fc7ad2c10/src/initials.ts) · [Tests for names and emoji](https://github.com/hicay/react-native-text-avatar/blob/08bdea871da75e7eba7f71794fe0c31fc7ad2c10/src/__tests__/initials.test.ts)
 - **Styles and themes** · [NativeWind](https://github.com/nativewind/nativewind) · [Restyle](https://github.com/Shopify/restyle) · [useColorScheme](https://reactnative.dev/docs/usecolorscheme)
@@ -59,6 +76,10 @@ Check platform support in [React Native Directory](https://reactnative.directory
 - **Insets and status bars** · [Safe Area Context](https://github.com/AppAndFlow/react-native-safe-area-context) · [StatusBar](https://reactnative.dev/docs/statusbar)
 
 ### Tabs and navigation
+
+- **One screen or separate histories?** Try [Tab View](https://reactnavigation.org/docs/tab-view/) for All / Saved filters on one screen. Choose a navigator when tabs need separate histories. [Custom tabs in Expo Router](https://docs.expo.dev/router/advanced/custom-tabs/) let you design the tab bar.
+- **Sign-in and back navigation** · [Protected routes](https://docs.expo.dev/router/advanced/protected/) · [Auth flow](https://reactnavigation.org/docs/auth-flow/) · [Unsaved changes](https://reactnavigation.org/docs/preventing-going-back/) · [Navigation tests](https://reactnavigation.org/docs/testing/)
+- **Drawers and overlays** · [Drawer layout](https://docs.expo.dev/router/advanced/drawer/) · [Modal routes](https://docs.expo.dev/router/advanced/modals/) · [Link into a screen](https://docs.expo.dev/linking/into-your-app/)
 
 - **File-based routing** · [Expo Router](https://docs.expo.dev/router/introduction/) · [Stack](https://docs.expo.dev/router/advanced/stack/) · [Tabs](https://docs.expo.dev/router/advanced/tabs/) · [Native tabs](https://docs.expo.dev/router/advanced/native-tabs/)
 - **React Navigation** · [Setup](https://reactnavigation.org/docs/getting-started/) · [Native Stack](https://reactnavigation.org/docs/native-stack-navigator/) · [Bottom Tabs](https://reactnavigation.org/docs/bottom-tab-navigator/) · [Material Top Tabs](https://reactnavigation.org/docs/material-top-tab-navigator/) · [Drawer](https://reactnavigation.org/docs/drawer-navigator/)
@@ -70,12 +91,29 @@ Check platform support in [React Native Directory](https://reactnative.directory
 
 ### Pagers and carousels
 
+<p align="center">
+  <img src="examples/component-gallery/pine.png" width="304" alt="Page one, Pine Lake, 4 km, first dot active">
+  <img src="examples/component-gallery/bay.png" width="304" alt="After swiping left, Glacier Bay, 8 km, second dot active">
+</p>
+
+**What changes on a swipe?** PagerView’s `onPageSelected` drives the name, distance and active dot together. Cancel a swipe halfway and check that all three stay in sync. [Expo setup](https://docs.expo.dev/versions/latest/sdk/view-pager/) · [Pager source](examples/component-gallery/Scenes.js) · [Run the demo](examples/component-gallery/README.md#english)
+
 - [react-native-pager-view](https://github.com/callstack/react-native-pager-view) · Native paged views for horizontal swiping
 - [react-native-reanimated-carousel](https://github.com/dohooo/react-native-reanimated-carousel) · Carousels with custom transitions
 - [ScrollView · pagingEnabled](https://reactnative.dev/docs/scrollview#pagingenabled) · Snap a short set of cards to page boundaries
 - **Earlier carousels** · [react-native-swiper](https://github.com/leecade/react-native-swiper) · [react-native-looped-carousel](https://github.com/phil-r/react-native-looped-carousel)
 
 ### Lists and scrolling
+
+<p align="center">
+  <img src="examples/component-gallery/flat.png" width="304" alt="FlatList with three trails in order">
+  <img src="examples/component-gallery/grouped.png" width="304" alt="SectionList with a short group up to 5 km and a long group above 5 km">
+</p>
+
+**Same trails, different grouping.** FlatList takes one array. SectionList adds headers for trails up to 5 km and those over 5 km. Both use the trail ID as the row key. [List source](examples/component-gallery/Scenes.js) · [Run the demo](examples/component-gallery/README.md#english)
+
+- **Recycling** · [FlashList v2](https://github.com/Shopify/flash-list) requires the New Architecture. See [Expo setup](https://docs.expo.dev/versions/latest/sdk/flash-list/). [Legend List](https://github.com/LegendApp/legend-list) offers optional recycling via `recycleItems`. Scroll an expanded row off screen and check that another item never inherits its state.
+- **Scroll behavior** · [Tune the FlatList window](https://reactnative.dev/docs/optimizing-flatlist-configuration) · [List layout animations](https://docs.swmansion.com/react-native-reanimated/docs/layout-animations/list-layout-animations/) · [Scroll events](https://docs.swmansion.com/react-native-reanimated/docs/scroll/useAnimatedScrollHandler/)
 
 - [FlatList](https://reactnative.dev/docs/flatlist) · Render long feeds of similar rows
 - [SectionList](https://reactnative.dev/docs/sectionlist) · Group rows under section headers
@@ -88,12 +126,25 @@ Check platform support in [React Native Directory](https://reactnative.directory
 
 ### Swipe actions
 
+- **Swipe or scroll?** Configure activation offsets in a [pan gesture](https://docs.swmansion.com/react-native-gesture-handler/docs/gestures/use-pan-gesture/). Try slow diagonal drags and fast vertical scrolling to check that only a sideways swipe reveals actions.
+- **Accessible alternatives** · Provide [accessibility actions](https://reactnative.dev/docs/accessibility#accessibility-actions) or a visible menu for people who cannot swipe.
+
 - [Reanimated Swipeable](https://docs.swmansion.com/react-native-gesture-handler/docs/components/reanimated_swipeable/) · Reveal row actions with gestures and animation
 - [react-native-swipe-list-view](https://github.com/jemise111/react-native-swipe-list-view) · Front and back views for swipeable rows
 - **Mattermost source** · [Swipe menu](https://github.com/mattermost/mattermost-mobile/blob/f6ff1dae95d4880809b20141346681cfeb39c416/app/screens/global_drafts/components/draft_and_scheduled_post_swipe_actions.tsx) · [Delete confirmation test](https://github.com/mattermost/mattermost-mobile/blob/f6ff1dae95d4880809b20141346681cfeb39c416/app/screens/global_drafts/components/draft_and_scheduled_post_swipe_actions.test.tsx#L102-L154)
 - [react-native-swipeout](https://github.com/dancormier/react-native-swipeout) · Archived implementation for earlier apps
 
 ### Inputs and forms
+
+<p align="center">
+  <img src="examples/component-gallery/all.png" width="304" alt="All three routes under a 12 km limit">
+  <img src="examples/component-gallery/filtered.png" width="304" alt="At 8 km, only the 4 km and 8 km routes remain">
+</p>
+
+**Lower the limit from 12 to 8 km.** The 8 km route stays visible because the filter includes the limit. [Slider](https://docs.expo.dev/versions/latest/sdk/slider/) uses `step=https://docs.expo.dev/versions/latest/sdk/masked-view/`. For values like 7.5 km, choose [TextInput](https://reactnative.dev/docs/textinput) and validate empty and decimal input. [Filter source](examples/component-gallery/Scenes.js) · [Run the demo](examples/component-gallery/README.md#english)
+
+- **Choices** · [Segmented Control](https://docs.expo.dev/versions/latest/sdk/segmented-control/) for a few exclusive options, [Picker](https://docs.expo.dev/versions/latest/sdk/picker/) for longer lists and [Checkbox](https://docs.expo.dev/versions/latest/sdk/checkbox/) for independent choices.
+- **Keyboard and editing** · [Text input](https://reactnative.dev/docs/handling-text-input) · [Keyboard layout](https://docs.expo.dev/guides/keyboard-handling/) · [Guard unsaved changes](https://reactnavigation.org/docs/preventing-going-back/)
 
 - **Core controls** · [TextInput](https://reactnative.dev/docs/textinput) · [Switch](https://reactnative.dev/docs/switch) · [Button](https://reactnative.dev/docs/button) · [Pressable](https://reactnative.dev/docs/pressable)
 - **Keyboard insets** · [KeyboardAvoidingView](https://reactnative.dev/docs/keyboardavoidingview) · [Keyboard Controller](https://github.com/kirillzyusko/react-native-keyboard-controller)
@@ -104,12 +155,18 @@ Check platform support in [React Native Directory](https://reactnative.directory
 
 ### Text and rich content
 
+- **Read or edit?** [Enriched Markdown](https://github.com/software-mansion/enriched-markdown) renders structured Markdown. [Enriched HTML](https://github.com/software-mansion/react-native-enriched-html) is a rich text editor with HTML input and output that requires the New Architecture. Test a nested list with a link before choosing.
+- **Reading** · [Right-to-left layouts](https://reactnative.dev/docs/i18nmanager) · [Accessibility labels](https://reactnative.dev/docs/accessibility) · [Copy text to the clipboard](https://github.com/react-native-clipboard/clipboard)
+
 - [Text](https://reactnative.dev/docs/text) · Nested styles, line limits and truncation
 - [react-native-live-markdown](https://github.com/Expensify/react-native-live-markdown) · Format Markdown as you type
 - [React Native WebView](https://github.com/react-native-webview/react-native-webview/blob/master/docs/Guide.md) · Embed pages and handle navigation and messages
 - **Earlier HTML rendering** · [react-native-htmlview](https://github.com/jsdf/react-native-htmlview) · [Render HTML (archived)](https://github.com/meliorence/react-native-render-html)
 
 ### Dialogs and feedback
+
+- **Pick an action** · [Expo Action Sheet](https://github.com/expo/react-native-action-sheet) works across platforms. [ActionSheetIOS](https://reactnative.dev/docs/actionsheetios) is iOS-specific. For a form, use [Modal](https://reactnative.dev/docs/modal) and check how Android back dismisses it.
+- **Progress** · [React Native Progress](https://github.com/oblador/react-native-progress) offers bars and rings. Show a percentage for a measurable upload and a spinner for an unknown duration.
 
 - [Alert](https://reactnative.dev/docs/alert) · System confirmation dialogs
 - [Modal](https://reactnative.dev/docs/modal) · Present custom content over the current view
@@ -120,6 +177,10 @@ Check platform support in [React Native Directory](https://reactnative.directory
 
 ### Animation and gestures
 
+- **Build an animation** · [First shared value](https://docs.swmansion.com/react-native-reanimated/docs/fundamentals/your-first-animation/) · [Animated styles](https://docs.swmansion.com/react-native-reanimated/docs/core/useAnimatedStyle/) · [Enter and exit](https://docs.swmansion.com/react-native-reanimated/docs/layout-animations/entering-exiting-animations/) · [Respect reduced motion](https://docs.swmansion.com/react-native-reanimated/docs/device/useReducedMotion/)
+- **Photo gestures** · [Pinch](https://docs.swmansion.com/react-native-gesture-handler/docs/gestures/use-pinch-gesture/) · [Rotate](https://docs.swmansion.com/react-native-gesture-handler/docs/gestures/use-rotation-gesture/) · [Pan](https://docs.swmansion.com/react-native-gesture-handler/docs/gestures/use-pan-gesture/). Lift your fingers, then check that each gesture resumes from the previous transform.
+- **Versions** · [Reanimated compatibility](https://docs.swmansion.com/react-native-reanimated/docs/guides/compatibility/) · [Expo animation setup](https://docs.expo.dev/versions/latest/sdk/reanimated/) · [Expo gesture setup](https://docs.expo.dev/versions/latest/sdk/gesture-handler/)
+
 - **Built-in motion** · [Animated](https://reactnative.dev/docs/animated) · [LayoutAnimation](https://reactnative.dev/docs/layoutanimation) · [Animation guide](https://reactnative.dev/docs/animations)
 - [Reanimated](https://docs.swmansion.com/react-native-reanimated/) · Drive animations from scrolling and gestures
 - **Pan and multi-touch** · [Gesture Handler](https://docs.swmansion.com/react-native-gesture-handler/) · [PanResponder](https://reactnative.dev/docs/panresponder)
@@ -128,6 +189,10 @@ Check platform support in [React Native Directory](https://reactnative.directory
 
 ### Images and cameras
 
+- **Crop a photo or export a card?** Use [ImageManipulator](https://docs.expo.dev/versions/latest/sdk/imagemanipulator/) to crop, rotate or resize a file. To include overlays such as a trail name and distance, wait for the photo to load and capture the entire view with [ViewShot](https://docs.expo.dev/versions/latest/sdk/captureRef/).
+- **Build a photo editor** · [Pick an image](https://docs.expo.dev/tutorial/image-picker/) → [Add a modal](https://docs.expo.dev/tutorial/create-a-modal/) → [Move a sticker](https://docs.expo.dev/tutorial/gestures/) → [Save the composition](https://docs.expo.dev/tutorial/screenshot/)
+- **Photo library** · [CameraRoll](https://github.com/react-native-cameraroll/react-native-cameraroll) · [Permissions](https://docs.expo.dev/guides/permissions/) · [Image sizing and loading](https://reactnative.dev/docs/images)
+
 - **Display and cache** · [Image](https://reactnative.dev/docs/image) · [Expo Image](https://docs.expo.dev/versions/latest/sdk/image/)
 - **System image pickers** · [Expo ImagePicker](https://docs.expo.dev/versions/latest/sdk/imagepicker/) · [react-native-image-picker](https://github.com/react-native-image-picker/react-native-image-picker)
 - **In-app camera previews** · [Expo Camera](https://docs.expo.dev/versions/latest/sdk/camera/) · [VisionCamera](https://github.com/margelo/react-native-vision-camera)
@@ -135,11 +200,17 @@ Check platform support in [React Native Directory](https://reactnative.directory
 
 ### Audio and video
 
+- **Speech and audio processing** · Use [Expo Speech](https://docs.expo.dev/versions/latest/sdk/speech/) to read text aloud or [React Native Audio API](https://github.com/software-mansion/react-native-audio-api) to connect and process audio sources.
+- **Playback lifecycle** · [Keep awake](https://docs.expo.dev/versions/latest/sdk/keep-awake/) · [Screen orientation](https://docs.expo.dev/versions/latest/sdk/screen-orientation/) · [AppState](https://reactnative.dev/docs/appstate). Check that orientation and sleep settings are restored when leaving the player.
+
 - [Expo Audio](https://docs.expo.dev/versions/latest/sdk/audio/) · Record and play audio
 - **Video playback** · [Expo Video](https://docs.expo.dev/versions/latest/sdk/video/) · [react-native-video](https://github.com/TheWidlarzGroup/react-native-video)
 - [React Native Agora](https://github.com/AgoraIO-Extensions/react-native-agora/blob/515832945193aea1b0442ac7988b7c7facd566c3/examples/expo/app/examples/basic/JoinChannelVideo/JoinChannelVideo.tsx) · Video calling example that requires service configuration to run
 
 ### Maps and location
+
+- **Map styling** · Start with [react-native-maps setup](https://docs.expo.dev/versions/latest/sdk/map-view/) for pins and routes. For custom vector map styles, consider [MapLibre React Native](https://github.com/maplibre/maplibre-react-native). Supply a style and a map data source.
+- **Location fallback** · [Configure permissions](https://docs.expo.dev/guides/permissions/) and test browsing and manual pin placement with location denied.
 
 - [react-native-maps](https://github.com/react-native-maps/react-native-maps) · Markers, polylines and overlays. Configure the provider for each platform
 - [Expo Location](https://docs.expo.dev/versions/latest/sdk/location/) · Read coordinates and subscribe to location changes
@@ -147,11 +218,23 @@ Check platform support in [React Native Directory](https://reactnative.directory
 
 ### Charts and drawing
 
+<p align="center">
+  <img src="examples/component-gallery/bars.png" width="304" alt="Bars compare daily distance, peaking at 12 km on Saturday">
+  <img src="examples/component-gallery/line.png" width="304" alt="The same seven values as a line, totalling 49 km">
+</p>
+
+**Which day was longest? How did the week change?** Bars compare totals and the line shows the trend. Both use the same scale and peak at 12 km on Saturday. This demo draws with [SVG](https://docs.expo.dev/versions/latest/sdk/svg/) and includes daily values and a screen reader label. [Chart source](examples/component-gallery/Scenes.js) · [Run the demo](examples/component-gallery/README.md#english)
+
+- **Ready-made charts** · [Gifted Charts](https://github.com/Abhinandan-Kushwaha/react-native-gifted-charts) includes bars, lines and pies. For custom axes, touch interaction and drawing layers, compare Victory Native below and the [Skia setup](https://docs.expo.dev/versions/latest/sdk/skia/).
+- **Inside an animated bar chart** · [Bklit UI bar chart source](https://github.com/bklit/bklit-ui/blob/2f2ea6283e0f41a21901c8f03b019c0803035ee8/packages/native/src/charts/bar-chart.tsx) · [Dependencies](https://github.com/bklit/bklit-ui/blob/2f2ea6283e0f41a21901c8f03b019c0803035ee8/packages/native/package.json). React Native support is in beta. Check the New Architecture and the required versions of Skia, Reanimated and Gesture Handler.
+
 - [react-native-svg](https://github.com/software-mansion/react-native-svg) · Vector paths, shapes and gradients
 - [React Native Skia](https://github.com/wcandillon/react-native-skia) · Draw 2D graphics on a canvas
 - [Victory Native](https://github.com/FormidableLabs/victory-native-xl) · Interactive line and bar charts
 
 ### Splash screens
+
+- **Native splash screen** · [BootSplash](https://github.com/zoontek/react-native-bootsplash) generates assets and controls dismissal. After [configuring the splash screen and icon](https://docs.expo.dev/tutorial/configuration/), cold-start a release build and check for a blank frame.
 
 - **Splash screen visibility** · [Expo SplashScreen](https://docs.expo.dev/versions/latest/sdk/splash-screen/) · [react-native-splash-screen](https://github.com/crazycodeboy/react-native-splash-screen) · [When to hide it](https://github.com/crazycodeboy/GitHubPopular/blob/6579440ee8748991be9baee3e5491ae5a4a6773b/js/page/WelcomePage.js#L18-L37)
 - [react-native-launch-image](https://github.com/reactnativecn/react-native-launch-image) · An earlier iOS launch image implementation
@@ -202,6 +285,9 @@ Check platform support in [React Native Directory](https://reactnative.directory
 ## Tools
 
 ### Development and debugging
+
+- **Investigate regressions** · [Debug native code](https://reactnative.dev/docs/debugging-native-code) · [Inspect bundle size with Expo Atlas](https://docs.expo.dev/guides/analyzing-bundles/) · [Compare component render timings with Reassure](https://github.com/callstack/reassure)
+- **Team setup** · [ESLint and Prettier](https://docs.expo.dev/guides/using-eslint/) · [Expo monorepos](https://docs.expo.dev/guides/monorepos/) · [Native module Codegen](https://reactnative.dev/docs/the-new-architecture/what-is-codegen)
 
 - **Editors and native projects** · [VS Code](https://code.visualstudio.com/) · [WebStorm](https://www.jetbrains.com/webstorm/) · [Android Studio](https://developer.android.com/studio) · [Xcode](https://developer.apple.com/xcode/)
 - **Tooling and runtime** · [Community CLI](https://github.com/react-native-community/cli) · [Hermes](https://reactnative.dev/docs/hermes) · [Expo Go](https://expo.dev/go)
@@ -266,6 +352,10 @@ Some of the earlier apps use older toolchains. Check their dependencies before r
 
 ## Tutorials
 
+- **From one screen to several** · [Create an app](https://docs.expo.dev/tutorial/create-your-first-app/) → [Add navigation](https://docs.expo.dev/tutorial/add-navigation/) → [Handle safe areas](https://docs.expo.dev/develop/user-interface/safe-areas/) → [Handle the keyboard](https://docs.expo.dev/guides/keyboard-handling/)
+- **Adapt the UI** · [Localization](https://docs.expo.dev/guides/localization/) · [Right-to-left layouts](https://reactnative.dev/docs/i18nmanager) · [Touch feedback](https://reactnative.dev/docs/handling-touches) · [Improving UX](https://reactnative.dev/docs/improvingux)
+- **Integration guides** · [New Architecture and libraries](https://docs.expo.dev/guides/new-architecture/) · [Development builds](https://docs.expo.dev/develop/development-builds/introduction/) · [Local storage options](https://docs.expo.dev/develop/user-interface/store-data/)
+
 - **Getting started** · [Core components](https://reactnative.dev/docs/intro-react-native-components) · [Layout](https://reactnative.dev/docs/flexbox) · [TypeScript](https://reactnative.dev/docs/typescript) · [Networking](https://reactnative.dev/docs/network)
 - **Native integration** · [Existing apps](https://reactnative.dev/docs/integration-with-existing-apps) · [Turbo Native Modules](https://reactnative.dev/docs/turbo-native-modules-introduction) · [Fabric components](https://reactnative.dev/docs/fabric-native-components-introduction) · [Expo Modules](https://docs.expo.dev/modules/overview/)
 - **Practice in Chinese** · [React and JavaScript](README.md#教程) · [Layouts](README.md#样式与布局) · [Native projects](README.md#项目实践与原生开发) · [Series](README.md#系列教程与早期实录)
@@ -294,6 +384,20 @@ Some of the earlier apps use older toolchains. Check their dependencies before r
 [↑ Back to contents](#start-here)
 
 ## Choosing a component
+
+### Expo Go and the New Architecture
+
+Moving a control from the [trail guide](examples/component-gallery/README.md#english) into an app? These checks use Expo SDK 58. The first four rows cover the Android emulator demo.
+
+| Component | What to check |
+| --- | --- |
+| FlatList / SectionList | Both ship with React Native. The demo uses the same row renderer with and without section headers. |
+| [PagerView](https://docs.expo.dev/versions/latest/sdk/view-pager/) | Tested in Expo Go with 9.0.7. Check [architecture requirements](https://github.com/callstack/react-native-pager-view) for older projects. ScrollView can page a few equal-width cards. |
+| [Slider](https://docs.expo.dev/versions/latest/sdk/slider/) | Tested in Expo Go with 5.2.1. Use `onValueChange` for previews and `onSlidingComplete` for expensive work after release. |
+| [SVG](https://docs.expo.dev/versions/latest/sdk/svg/) | Tested in Expo Go with 15.16.0. Draw simple bars and lines directly. For axes and tooltips, compare [chart libraries](#charts-and-drawing). |
+| [FlashList v2](https://github.com/Shopify/flash-list) | The docs require the New Architecture. Reproduce the bottleneck in a release build, then compare blank areas and responsiveness with identical data. |
+
+### Navigation, lists and interactions
 
 **Bottom tabs** · If your project uses Expo Router, start with [JavaScript tabs](https://docs.expo.dev/router/advanced/tabs/) or check the requirements for [native tabs](https://docs.expo.dev/router/advanced/native-tabs/). If you configure React Navigation directly, choose the [bottom tabs guide](https://reactnavigation.org/docs/bottom-tab-navigator/) that matches the installed version. Scroll to row 20 on one tab, switch tabs and come back. Check the active tab and the first visible row.
 
