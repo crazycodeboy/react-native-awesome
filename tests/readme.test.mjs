@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const text = name => fs.readFileSync(path.join(root,name), 'utf8');
 const pages = ['README.md', 'README.en.md', 'CONTRIBUTING.md', 'tools/README.md',
   'docs/github-popular.md', 'docs/collection.md', 'docs/field-guide.md', 'examples/first-list/README.md',
-  'docs/topic-stars.md', '.github/pull_request_template.md'];
+  'examples/component-gallery/README.md', 'docs/topic-stars.md', '.github/pull_request_template.md'];
 const homepage = text('README.md');
 const collection = text('docs/collection.md');
 const stripComments = s => s.replace(/<!--[\s\S]*?-->/g, '').replace(/```[\s\S]*?```/g, '');
@@ -24,6 +24,43 @@ test('navigation images have a text alternative and a destination', () => {
       assert.ok(link.trim(), page);
       assert.match(attrs, /\balt="[^"]*\S[^"]*"/, page+' '+link);
     }
+  }
+});
+
+test('each gallery scene has two distinct, equally sized previews in both languages', () => {
+  const gallery = 'examples/component-gallery/';
+  const scenes = [['pine','bay'], ['flat','grouped'], ['all','filtered'], ['bars','line']];
+  const guide = text(gallery+'README.md');
+  for (const pair of scenes) {
+    const paths = pair.map(name => gallery + name + '.png');
+    const [before, after] = paths.map(name => fs.readFileSync(path.join(root, name)));
+    for (const png of [before, after]) {
+      assert.equal(png.subarray(0,8).toString('hex'), '89504e470d0a1a0a');
+      assert.ok(png.readUInt32BE(16) >= 304 && png.readUInt32BE(20) > 0);
+    }
+    assert.ok(before.subarray(16,24).equals(after.subarray(16,24)), pair.join(' / '));
+    assert.ok(!before.equals(after));
+    for (const page of ['README.md','README.en.md']) {
+      const sections = text(page).split(/^### /m);
+      const scene = sections.find(section => section.includes(paths[0]));
+      assert.ok(scene?.includes(paths[1]), page+' '+pair[1]);
+      for (const source of paths) {
+        const img = [...scene.matchAll(/<img\s+src="([^"]+)"[^>]+>/g)].find(m => m[1] === source);
+        assert.match(img?.[0] ?? '', /alt="[^"]*\S[^"]*"/, source);
+        assert.ok(references(guide).includes(path.basename(source)), source);
+      }
+      assert.ok(references(scene).includes(gallery+'Scenes.js'));
+      assert.ok(references(scene).some(ref => ref.split('#')[0] === gallery+'README.md'));
+    }
+  }
+});
+
+test('the slider step in the guides matches the running example', () => {
+  const source = text('examples/component-gallery/Scenes.js');
+  const step = source.match(/<Slider\b[^>]*?\b(step=\{\d+\})/)?.[1];
+  assert.ok(step);
+  for (const page of ['README.md','README.en.md']) {
+    assert.ok(text(page).includes('`'+step+'`'), page);
   }
 });
 

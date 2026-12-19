@@ -34,7 +34,18 @@
 
 📚 **学习**　[网站](#资源网站) · [教程](#教程) · [视频](#视频) · [新闻](#新闻与讨论) · [作者专栏](#作者专栏) · [下载](#资源下载) · [历年资料 120 条](docs/collection.md)
 
-🚀 **[实践](#实战练习)**　[练习集](docs/field-guide.md) · [示例](#新建应用) · [源码挑战](#源码挑战) · [AI 辅助](#ai-辅助开发) · [选型](#组件选型) · [升级](#升级旧项目) · [调试发布](#调试与发布)
+🚀 **[实践](#实战练习)**　[组件效果图](#组件效果与选型) · [练习集](docs/field-guide.md) · [示例](#新建应用) · [源码挑战](#源码挑战) · [AI 辅助](#ai-辅助开发) · [选型](#组件选型) · [升级](#升级旧项目) · [调试发布](#调试与发布)
+
+## 组件效果与选型
+
+**周末徒步** · 用一个小应用看四种交互。点击场景看 Android 实测效果和实现，或直接[运行示例](examples/component-gallery/README.md)。
+
+| 示例 | 怎么选 |
+| --- | --- |
+| [翻页](#翻页与轮播)<br>Pager | 几张等宽卡片用 ScrollView。需要跳到指定页、跟踪当前页用 PagerView。 |
+| [列表](#长列表)<br>Lists | 同类条目用 FlatList。按距离或日期分组用 SectionList。 |
+| [筛选](#输入与表单)<br>Filter | 拖动试范围用 Slider。要输入精确数值用 TextInput。 |
+| [图表](#图表与绘图)<br>Chart | 比每天走了多远看柱高。看一周走势用折线。 |
 
 ## 组件
 
@@ -44,6 +55,9 @@
 
 ### UI 组件库
 
+- **平台原生控件**　[Expo UI](https://docs.expo.dev/versions/latest/sdk/ui/) · [SwiftUI](https://docs.expo.dev/versions/latest/sdk/ui/swift-ui/) · [Jetpack Compose](https://docs.expo.dev/versions/latest/sdk/ui/jetpack-compose/)。同一份设计在两个系统上分别核对尺寸、字体与交互。
+- **磨砂与透明背景**　[BlurView](https://docs.expo.dev/versions/latest/sdk/blur-view/) 模糊背景 · [GlassEffect](https://docs.expo.dev/versions/latest/sdk/glass-effect/) 用于支持液态玻璃的 iOS 设备，其他环境预留纯色背景。
+
 - [React Native Paper](https://oss.callstack.com/react-native-paper/) · Material Design 按钮、卡片和对话框
 - [React Native Elements](https://github.com/react-native-elements/react-native-elements) · 头像、搜索框、徽标等通用控件
 - [Wix UI Lib](https://github.com/wix/react-native-ui-lib) · 用统一的颜色和排版搭建界面
@@ -51,6 +65,9 @@
 - **早期 Material 组件**　[mrn](https://github.com/binggg/mrn) · [react-native-material-design（已归档）](https://github.com/invertase/react-native-material-design)
 
 ### 图标与样式
+
+- **图标与遮罩**　[Expo 图标用法](https://docs.expo.dev/guides/icons/) · [Symbols](https://docs.expo.dev/versions/latest/sdk/symbols/) · [MaskedView](https://docs.expo.dev/versions/latest/sdk/masked-view/)，可用文字轮廓裁出渐变背景。
+- **深浅主题**　[Appearance](https://reactnative.dev/docs/appearance) 读取外观设置 · [PlatformColor](https://reactnative.dev/docs/platformcolor) 使用系统色 · [DynamicColorIOS](https://reactnative.dev/docs/dynamiccolorios) 指定 iOS 深浅配色。
 
 - [react-native-vector-icons](https://github.com/oblador/react-native-vector-icons) · 按图标集查找导航栏和标签栏图标
 - **文字头像**　[react-native-text-avatar](https://github.com/hicay/react-native-text-avatar/blob/08bdea871da75e7eba7f71794fe0c31fc7ad2c10/src/initials.ts) · [姓名与 emoji 测试](https://github.com/hicay/react-native-text-avatar/blob/08bdea871da75e7eba7f71794fe0c31fc7ad2c10/src/__tests__/initials.test.ts)
@@ -61,6 +78,10 @@
 <a name="navigation"></a><a name="tablayout"></a>
 
 ### 底部导航
+
+- **页内切换还是页面路由？** 同一页切换「全部 / 收藏」可用 [Tab View](https://reactnavigation.org/docs/tab-view/)。每个标签要保留独立页面历史时，选择导航器。需要自定义标签外观可看 [Expo Router 自定义标签](https://docs.expo.dev/router/advanced/custom-tabs/)。
+- **登录与返回**　[受保护路由](https://docs.expo.dev/router/advanced/protected/) · [登录流程](https://reactnavigation.org/docs/auth-flow/) · [离开前确认未保存的编辑](https://reactnavigation.org/docs/preventing-going-back/) · [导航测试](https://reactnavigation.org/docs/testing/)
+- **抽屉与弹层**　[Drawer 布局](https://docs.expo.dev/router/advanced/drawer/) · [模态路由](https://docs.expo.dev/router/advanced/modals/) · [打开指定页面](https://docs.expo.dev/linking/into-your-app/)
 
 - **Expo 文件路由**　[Expo Router](https://docs.expo.dev/router/introduction/) · [Stack](https://docs.expo.dev/router/advanced/stack/) · [Tabs](https://docs.expo.dev/router/advanced/tabs/) · [Native tabs](https://docs.expo.dev/router/advanced/native-tabs/)
 - **React Navigation**　[入门](https://reactnavigation.org/docs/getting-started/) · [Native Stack](https://reactnavigation.org/docs/native-stack-navigator/) · [Bottom Tabs](https://reactnavigation.org/docs/bottom-tab-navigator/) · [Material Top Tabs](https://reactnavigation.org/docs/material-top-tab-navigator/) · [Drawer](https://reactnavigation.org/docs/drawer-navigator/)
@@ -74,6 +95,13 @@
 
 ### 翻页与轮播
 
+<p align="center">
+  <img src="examples/component-gallery/pine.png" width="304" alt="第 1 页，松林湖路线 4 公里，第一个指示点高亮">
+  <img src="examples/component-gallery/bay.png" width="304" alt="向左滑到第 2 页，冰川湾路线 8 公里，第二个指示点高亮">
+</p>
+
+**滑一页，哪些内容要一起变？** 图中的路线名、公里数和指示点都读取 PagerView 的 `onPageSelected`。滑到一半又松手时，检查三处是否仍指向同一页。[Expo 接入](https://docs.expo.dev/versions/latest/sdk/view-pager/) · [翻页源码](examples/component-gallery/Scenes.js) · [运行示例](examples/component-gallery/README.md)
+
 - [react-native-pager-view](https://github.com/callstack/react-native-pager-view) · 原生分页容器，适合左右滑动的内容页
 - [react-native-reanimated-carousel](https://github.com/dohooo/react-native-reanimated-carousel) · 可自定义切换动画的轮播图
 - [ScrollView · pagingEnabled](https://reactnative.dev/docs/scrollview#pagingenabled) · 让少量卡片按屏停靠
@@ -82,6 +110,16 @@
 <a name="listviewscrollview"></a>
 
 ### 长列表
+
+<p align="center">
+  <img src="examples/component-gallery/flat.png" width="304" alt="FlatList 连续显示三条路线">
+  <img src="examples/component-gallery/grouped.png" width="304" alt="SectionList 按 5 公里分为短途和长途两组">
+</p>
+
+**同一批路线，两种排法。** FlatList 直接接收数组。SectionList 把 5 公里以内的路线放进短途组，用组标题隔开长途路线。两种写法都用路线 ID 识别行。[两种列表源码](examples/component-gallery/Scenes.js) · [运行示例](examples/component-gallery/README.md)
+
+- **列表复用**　[FlashList v2](https://github.com/Shopify/flash-list) 需要新架构，另见 [Expo 安装说明](https://docs.expo.dev/versions/latest/sdk/flash-list/)。[Legend List](https://github.com/LegendApp/legend-list) 可用 `recycleItems` 开启复用。滚动后检查已展开的行会不会串到别的条目。
+- **定位卡顿**　[调整 FlatList 渲染窗口](https://reactnative.dev/docs/optimizing-flatlist-configuration) · [列表布局动画](https://docs.swmansion.com/react-native-reanimated/docs/layout-animations/list-layout-animations/) · [监听滚动位置](https://docs.swmansion.com/react-native-reanimated/docs/scroll/useAnimatedScrollHandler/)
 
 - [FlatList](https://reactnative.dev/docs/flatlist) · 按需渲染商品、消息等重复行
 - [SectionList](https://reactnative.dev/docs/sectionlist) · 按日期、字母或业务分类分组
@@ -94,12 +132,25 @@
 
 ### 侧滑删除
 
+- **区分横滑和滚动**　[Pan 手势](https://docs.swmansion.com/react-native-gesture-handler/docs/gestures/use-pan-gesture/) 可设置开始识别的偏移量。拿一条长列表试慢速斜滑和快速上下滚动，确认操作按钮只在横滑时露出。
+- **无障碍操作**　为同一行提供[读屏操作](https://reactnative.dev/docs/accessibility#accessibility-actions)或可点击的菜单，让无法滑动的用户也能完成操作。
+
 - [Reanimated Swipeable](https://docs.swmansion.com/react-native-gesture-handler/docs/components/reanimated_swipeable/) · 左右滑动露出操作按钮，配合手势与动画库使用
 - [react-native-swipe-list-view](https://github.com/jemise111/react-native-swipe-list-view) · 为列表项配置前后两层视图
 - **Mattermost 源码**　[侧滑菜单](https://github.com/mattermost/mattermost-mobile/blob/f6ff1dae95d4880809b20141346681cfeb39c416/app/screens/global_drafts/components/draft_and_scheduled_post_swipe_actions.tsx) · [取消与确认删除](https://github.com/mattermost/mattermost-mobile/blob/f6ff1dae95d4880809b20141346681cfeb39c416/app/screens/global_drafts/components/draft_and_scheduled_post_swipe_actions.test.tsx#L102-L154)
 - [react-native-swipeout](https://github.com/dancormier/react-native-swipeout) · 已归档，适合对照旧版交互
 
 ### 输入与表单
+
+<p align="center">
+  <img src="examples/component-gallery/all.png" width="304" alt="距离上限 12 公里，显示三条路线">
+  <img src="examples/component-gallery/filtered.png" width="304" alt="拖到 8 公里后，保留 4 和 8 公里的两条路线">
+</p>
+
+**上限从 12 调到 8，刚好 8 公里的路线还在。** [Slider](https://docs.expo.dev/versions/latest/sdk/slider/) 用 `step={4}` 设置步长，筛选条件包含上限。若允许输入 7.5 公里，用 [TextInput](https://reactnative.dev/docs/textinput)，并处理空值和小数。[筛选源码](examples/component-gallery/Scenes.js) · [运行示例](examples/component-gallery/README.md)
+
+- **单选与多选**　少量互斥选项用 [Segmented Control](https://docs.expo.dev/versions/latest/sdk/segmented-control/)，较长清单看 [Picker](https://docs.expo.dev/versions/latest/sdk/picker/)，可同时选中多项用 [Checkbox](https://docs.expo.dev/versions/latest/sdk/checkbox/)。
+- **表单被键盘挡住**　[处理输入](https://reactnative.dev/docs/handling-text-input) · [键盘与滚动布局](https://docs.expo.dev/guides/keyboard-handling/) · [未保存时拦截返回](https://reactnavigation.org/docs/preventing-going-back/)
 
 - **基础控件**　[TextInput](https://reactnative.dev/docs/textinput) · [Switch](https://reactnative.dev/docs/switch) · [Button](https://reactnative.dev/docs/button) · [Pressable](https://reactnative.dev/docs/pressable)
 - **键盘避让**　[KeyboardAvoidingView](https://reactnative.dev/docs/keyboardavoidingview) · [Keyboard Controller](https://github.com/kirillzyusko/react-native-keyboard-controller)
@@ -112,6 +163,9 @@
 
 ### 文字与富文本
 
+- **读文章还是写文章？** 展示带标题、列表和代码块的 Markdown 可看 [Enriched Markdown](https://github.com/software-mansion/enriched-markdown)。需要编辑富文本并交换 HTML 时，看 [Enriched HTML](https://github.com/software-mansion/react-native-enriched-html) 的新架构要求。先用一段带链接的嵌套列表试读写。
+- **阅读体验**　[从右向左排版](https://reactnative.dev/docs/i18nmanager) · [系统字号与读屏标签](https://reactnative.dev/docs/accessibility) · [复制选中文字](https://github.com/react-native-clipboard/clipboard)
+
 - [Text](https://reactnative.dev/docs/text) · 嵌套文字样式、限制行数和处理截断
 - [react-native-live-markdown](https://github.com/Expensify/react-native-live-markdown) · 在输入时显示 Markdown 样式
 - [React Native WebView](https://github.com/react-native-webview/react-native-webview/blob/master/docs/Guide.md) · 嵌入网页、处理消息与页面导航
@@ -120,6 +174,9 @@
 <a name="弹框"></a>
 
 ### 弹框与提示
+
+- **从几项操作中选一个**　跨端用 [Expo Action Sheet](https://github.com/expo/react-native-action-sheet)，只做 iOS 可看 [ActionSheetIOS](https://reactnative.dev/docs/actionsheetios)。如果还要填表单，用 [Modal](https://reactnative.dev/docs/modal)，并在 Android 上验证返回键能关闭它。
+- **任务进度**　[React Native Progress](https://github.com/oblador/react-native-progress) 提供条形和环形进度。能计算上传比例时展示进度，耗时未知时用加载指示器。
 
 - [Alert](https://reactnative.dev/docs/alert) · 调用系统确认框
 - [Modal](https://reactnative.dev/docs/modal) · 在当前页面上方展示自定义内容
@@ -130,6 +187,10 @@
 
 ### 动画与手势
 
+- **动手写动画**　[第一个共享值动画](https://docs.swmansion.com/react-native-reanimated/docs/fundamentals/your-first-animation/) · [动态样式](https://docs.swmansion.com/react-native-reanimated/docs/core/useAnimatedStyle/) · [进出场动画](https://docs.swmansion.com/react-native-reanimated/docs/layout-animations/entering-exiting-animations/) · [跟随系统减少动态效果](https://docs.swmansion.com/react-native-reanimated/docs/device/useReducedMotion/)
+- **双指看图**　[缩放](https://docs.swmansion.com/react-native-gesture-handler/docs/gestures/use-pinch-gesture/) · [旋转](https://docs.swmansion.com/react-native-gesture-handler/docs/gestures/use-rotation-gesture/) · [拖动](https://docs.swmansion.com/react-native-gesture-handler/docs/gestures/use-pan-gesture/)。松手再操作一次，检查比例、角度和位置能否接着上一次变化。
+- **版本匹配**　[Reanimated 与 RN 兼容表](https://docs.swmansion.com/react-native-reanimated/docs/guides/compatibility/) · [Expo 安装动画库](https://docs.expo.dev/versions/latest/sdk/reanimated/) · [Expo 安装手势库](https://docs.expo.dev/versions/latest/sdk/gesture-handler/)
+
 - **内置动画**　[Animated](https://reactnative.dev/docs/animated) · [LayoutAnimation](https://reactnative.dev/docs/layoutanimation) · [动画指南](https://reactnative.dev/docs/animations)
 - [Reanimated](https://docs.swmansion.com/react-native-reanimated/) · 把动画与滚动、手势进度关联
 - **拖动与多点触控**　[Gesture Handler](https://docs.swmansion.com/react-native-gesture-handler/) · [PanResponder](https://reactnative.dev/docs/panresponder)
@@ -138,6 +199,10 @@
 
 ### 照片与相机
 
+- **裁照片还是生成分享卡？** 已经有图片文件，用 [ImageManipulator](https://docs.expo.dev/versions/latest/sdk/imagemanipulator/) 裁剪、旋转或缩小。照片上叠了昵称、路线和距离，要一起导出，用 [ViewShot](https://docs.expo.dev/versions/latest/sdk/captureRef/) 截取整个视图。先等图片加载完成。
+- **做一个图片编辑器**　[选图](https://docs.expo.dev/tutorial/image-picker/) → [添加操作面板](https://docs.expo.dev/tutorial/create-a-modal/) → [拖动贴纸](https://docs.expo.dev/tutorial/gestures/) → [保存合成图](https://docs.expo.dev/tutorial/screenshot/)
+- **管理相册**　[CameraRoll](https://github.com/react-native-cameraroll/react-native-cameraroll) · [权限配置](https://docs.expo.dev/guides/permissions/) · [图片尺寸与加载](https://reactnative.dev/docs/images)
+
 - **图片显示与缓存**　[Image](https://reactnative.dev/docs/image) · [Expo Image](https://docs.expo.dev/versions/latest/sdk/image/)
 - **调用系统选图**　[Expo ImagePicker](https://docs.expo.dev/versions/latest/sdk/imagepicker/) · [react-native-image-picker](https://github.com/react-native-image-picker/react-native-image-picker)
 - **应用内取景与拍摄**　[Expo Camera](https://docs.expo.dev/versions/latest/sdk/camera/) · [VisionCamera](https://github.com/margelo/react-native-vision-camera)
@@ -145,11 +210,17 @@
 
 ### 音视频
 
+- **语音与音效**　[Expo Speech](https://docs.expo.dev/versions/latest/sdk/speech/) 把文字读出来。要连接多个音源、处理音频信号，可看 [React Native Audio API](https://github.com/software-mansion/react-native-audio-api) 的音频节点。
+- **播放时的屏幕行为**　[保持唤醒](https://docs.expo.dev/versions/latest/sdk/keep-awake/) · [横竖屏切换](https://docs.expo.dev/versions/latest/sdk/screen-orientation/) · [AppState](https://reactnative.dev/docs/appstate)。退出播放器后，检查方向锁定和常亮是否已恢复。
+
 - [Expo Audio](https://docs.expo.dev/versions/latest/sdk/audio/) · 录音与音频播放
 - **视频播放**　[Expo Video](https://docs.expo.dev/versions/latest/sdk/video/) · [react-native-video](https://github.com/TheWidlarzGroup/react-native-video)
 - [React Native Agora](https://github.com/AgoraIO-Extensions/react-native-agora/blob/515832945193aea1b0442ac7988b7c7facd566c3/examples/expo/app/examples/basic/JoinChannelVideo/JoinChannelVideo.tsx) · 视频通话示例，运行时需要配置服务
 
 ### 地图与定位
+
+- **地图样式**　地图标记和路线可从 [react-native-maps 接入指南](https://docs.expo.dev/versions/latest/sdk/map-view/) 开始。需要用自有样式配置矢量地图时，看 [MapLibre React Native](https://github.com/maplibre/maplibre-react-native)，另行准备样式与地图数据源。
+- **单独测试定位**　[配置权限](https://docs.expo.dev/guides/permissions/)，拒绝定位后仍应能浏览地图和手动选点。
 
 - [react-native-maps](https://github.com/react-native-maps/react-native-maps) · 地图标记、路线与覆盖物，按平台配置地图服务
 - [Expo Location](https://docs.expo.dev/versions/latest/sdk/location/) · 获取坐标和订阅位置变化
@@ -157,11 +228,23 @@
 
 ### 图表与绘图
 
+<p align="center">
+  <img src="examples/component-gallery/bars.png" width="304" alt="柱状图比较七天里程，周六最高为 12 公里">
+  <img src="examples/component-gallery/line.png" width="304" alt="同一组数据绘制折线，一周合计 49 公里">
+</p>
+
+**哪天走得最远？这一周是怎么变化的？** 柱高方便对比每天的里程，折线能看出走势。两图共用同一组数据和纵轴范围，周六都是 12 公里。示例用 [SVG](https://docs.expo.dev/versions/latest/sdk/svg/) 绘制，同时保留每天的数字和读屏说明。[绘图源码](examples/component-gallery/Scenes.js) · [运行示例](examples/component-gallery/README.md)
+
+- **现成图表**　[Gifted Charts](https://github.com/Abhinandan-Kushwaha/react-native-gifted-charts) 可从柱状图、折线图和饼图起步。要自定义坐标、触摸反馈与绘制图层，对比下方 Victory Native 和 [Skia 接入条件](https://docs.expo.dev/versions/latest/sdk/skia/)。
+- **读一个动画柱状图的实现**　[Bklit UI 柱状图源码](https://github.com/bklit/bklit-ui/blob/2f2ea6283e0f41a21901c8f03b019c0803035ee8/packages/native/src/charts/bar-chart.tsx) · [依赖清单](https://github.com/bklit/bklit-ui/blob/2f2ea6283e0f41a21901c8f03b019c0803035ee8/packages/native/package.json)。React Native 支持仍为 beta，使用 Skia、Reanimated 和 Gesture Handler，接入前先核对新架构与依赖版本。
+
 - [react-native-svg](https://github.com/software-mansion/react-native-svg) · 矢量图形、路径和渐变
 - [React Native Skia](https://github.com/wcandillon/react-native-skia) · 在画布上绘制二维图形
 - [Victory Native](https://github.com/FormidableLabs/victory-native-xl) · 折线、柱状等交互式图表
 
 ### 启动屏
+
+- **原生启动屏**　[BootSplash](https://github.com/zoontek/react-native-bootsplash) 可生成启动资源并控制隐藏时机。[配置启动图和应用图标](https://docs.expo.dev/tutorial/configuration/)后，用发布构建冷启动，检查第一帧切换时有无白屏。
 
 - **启动界面**　[Expo SplashScreen](https://docs.expo.dev/versions/latest/sdk/splash-screen/) · [react-native-splash-screen](https://github.com/crazycodeboy/react-native-splash-screen) · [隐藏时机示例](https://github.com/crazycodeboy/GitHubPopular/blob/6579440ee8748991be9baee3e5491ae5a4a6773b/js/page/WelcomePage.js#L18-L37)
 - [react-native-launch-image](https://github.com/reactnativecn/react-native-launch-image) · 早期 iOS 启动图控制
@@ -214,6 +297,9 @@
 <a name="ide"></a>
 
 ### 开发与调试
+
+- **定位问题**　[调试原生代码](https://reactnative.dev/docs/debugging-native-code) · [用 Expo Atlas 看哪些包占空间](https://docs.expo.dev/guides/analyzing-bundles/) · [Reassure 对比组件渲染耗时](https://github.com/callstack/reassure)
+- **项目协作**　[ESLint 与 Prettier](https://docs.expo.dev/guides/using-eslint/) · [Expo monorepo 配置](https://docs.expo.dev/guides/monorepos/) · [原生模块 Codegen](https://reactnative.dev/docs/the-new-architecture/what-is-codegen)
 
 - **编辑器与原生工程**　[VS Code](https://code.visualstudio.com/) · [WebStorm](https://www.jetbrains.com/webstorm/) · [Android Studio](https://developer.android.com/studio) · [Xcode](https://developer.apple.com/xcode/)
 - **项目与运行时**　[Community CLI](https://github.com/react-native-community/cli) · [Hermes](https://reactnative.dev/docs/hermes) · [Expo Go](https://expo.dev/go)
@@ -285,6 +371,10 @@
 <a name="reactjs-1"></a><a name="react-native-1"></a>
 
 ## 教程
+
+- **从一屏到多屏**　[创建应用](https://docs.expo.dev/tutorial/create-your-first-app/) → [添加导航](https://docs.expo.dev/tutorial/add-navigation/) → [处理安全区](https://docs.expo.dev/develop/user-interface/safe-areas/) → [适配键盘](https://docs.expo.dev/guides/keyboard-handling/)
+- **适配不同用户**　[本地化](https://docs.expo.dev/guides/localization/) · [双向布局](https://reactnative.dev/docs/i18nmanager) · [触摸反馈](https://reactnative.dev/docs/handling-touches) · [改善交互体验](https://reactnative.dev/docs/improvingux)
+- **查接入条件**　[新架构与库兼容性](https://docs.expo.dev/guides/new-architecture/) · [开发构建](https://docs.expo.dev/develop/development-builds/introduction/) · [选择本地存储](https://docs.expo.dev/develop/user-interface/store-data/)
 
 ### React 与 JavaScript
 
@@ -433,6 +523,16 @@ cd rn-first-list
 [↑ 返回目录](#资源目录)
 
 ## 组件选型
+
+### Expo Go 与新架构
+
+准备把[徒步示例](examples/component-gallery/README.md)里的控件搬进项目？下面区分 Android 模拟器实测和文档核对。版本以 Expo SDK 58 为例。
+
+- **FlatList / SectionList**　RN 内置。先按是否分组选择。实测同一组路线可以共用行组件。
+- **[PagerView](https://docs.expo.dev/versions/latest/sdk/view-pager/)**　Expo Go 实测 9.0.7。旧项目先核对[新架构要求](https://github.com/callstack/react-native-pager-view)，少量等宽页也能用 ScrollView。
+- **[Slider](https://docs.expo.dev/versions/latest/sdk/slider/)**　Expo Go 实测 5.2.1。拖动时用 `onValueChange` 预览，松手后用 `onSlidingComplete` 提交耗时操作。
+- **[SVG](https://docs.expo.dev/versions/latest/sdk/svg/)**　Expo Go 实测 15.16.0。少量柱子和折线直接绘制即可。要坐标轴和提示框，先比较[现成图表](#图表与绘图)。
+- **[FlashList v2](https://github.com/Shopify/flash-list)**　文档核对，要求新架构。先在发布构建复现列表瓶颈，再用相同数据比较空白区域和响应时间。
 
 ### 导航与标签
 
