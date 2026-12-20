@@ -231,6 +231,7 @@ Check platform support in [React Native Directory](https://reactnative.directory
 - [Reanimated](https://docs.swmansion.com/react-native-reanimated/) · Drive animations from scrolling and gestures
 - **Pan and multi-touch** · [Gesture Handler](https://docs.swmansion.com/react-native-gesture-handler/) · [PanResponder](https://reactnative.dev/docs/panresponder)
 - [Lottie](https://github.com/lottie-react-native/lottie-react-native) · Play exported motion graphics
+- [svg2lottie](https://github.com/XueHua-s/svg2lottie) · Compile SVG + CSS `@keyframes` into Lottie v5 JSON locally with Rust + WebAssembly for `lottie-react-native` and Expo ([React Native guide](https://svg2lottie.pages.dev/react-native/) · [mobile playback checks](https://github.com/XueHua-s/svg2lottie/blob/main/docs/mobile-playback.md))
 - **Haptics and accessibility** · [Haptics](https://docs.expo.dev/versions/latest/sdk/haptics/) · [AccessibilityInfo](https://reactnative.dev/docs/accessibilityinfo) · [Screen reader labels](https://reactnative.dev/docs/accessibility)
 
 ### Images and cameras

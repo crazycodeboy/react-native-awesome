@@ -241,6 +241,7 @@
 - [Reanimated](https://docs.swmansion.com/react-native-reanimated/) · 把动画与滚动、手势进度关联
 - **拖动与多点触控**　[Gesture Handler](https://docs.swmansion.com/react-native-gesture-handler/) · [PanResponder](https://reactnative.dev/docs/panresponder)
 - [Lottie](https://github.com/lottie-react-native/lottie-react-native) · 播放设计工具导出的动画
+- [svg2lottie](https://github.com/XueHua-s/svg2lottie) · 本地用 Rust + WebAssembly 将 SVG + CSS `@keyframes` 编译为 Lottie v5 JSON，配合 `lottie-react-native` 和 Expo 使用（[React Native 指南](https://svg2lottie.pages.dev/react-native/) · [移动端回放兼容说明](https://github.com/XueHua-s/svg2lottie/blob/main/docs/mobile-playback.md)）
 - **触觉与无障碍**　[Haptics](https://docs.expo.dev/versions/latest/sdk/haptics/) · [AccessibilityInfo](https://reactnative.dev/docs/accessibilityinfo) · [读屏属性](https://reactnative.dev/docs/accessibility)
 
 ### 照片与相机
