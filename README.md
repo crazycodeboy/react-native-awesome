@@ -375,6 +375,7 @@
 - **项目与运行时**　[Community CLI](https://github.com/react-native-community/cli) · [Hermes](https://reactnative.dev/docs/hermes) · [Expo Go](https://expo.dev/go)
 - [React Native DevTools](https://reactnative.dev/docs/react-native-devtools) · 检查组件、设置断点和分析性能
 - [Reactotron](https://github.com/infinitered/reactotron) · 在桌面查看应用状态和请求
+- [DroidXRay](https://github.com/XueHua-s/DroidXRay/blob/b0417c8d49d755652f4ed01abbe0f87a044bf08f/docs/cross-platform.zh-CN.md#react-native-073--expo) · 在电脑浏览器和 AI MCP 中查改 Android `AsyncStorage`（`RKStorage`）/ MMKV，并免重编在线 Mock React Native `fetch`/`axios` 请求（[免连真机在线试玩](https://droidxray.pages.dev/demo/?lang=zh-CN#login-401)）
 - [Storybook](https://github.com/storybookjs/react-native) · 单独预览各个组件的不同状态
 - [Nuclide](https://github.com/facebookarchive/nuclide) · 已归档，早期基于 Atom 的开发工具
 
