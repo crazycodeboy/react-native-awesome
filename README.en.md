@@ -363,6 +363,7 @@ Check platform support in [React Native Directory](https://reactnative.directory
 - **Tooling and runtime** · [Community CLI](https://github.com/react-native-community/cli) · [Hermes](https://reactnative.dev/docs/hermes) · [Expo Go](https://expo.dev/go)
 - [React Native DevTools](https://reactnative.dev/docs/react-native-devtools) · Inspect components, set breakpoints and profile code
 - [Reactotron](https://github.com/infinitered/reactotron) · Inspect app state and requests on the desktop
+- [DroidXRay](https://github.com/XueHua-s/DroidXRay/blob/b0417c8d49d755652f4ed01abbe0f87a044bf08f/docs/cross-platform.md#react-native-073--expo) · Inspect and edit Android `AsyncStorage` (`RKStorage`) / MMKV and live-mock React Native `fetch`/`axios` calls without rebuilding from a browser workbench or AI MCP ([try live sandbox](https://droidxray.pages.dev/demo/#login-401))
 - [Storybook](https://github.com/storybookjs/react-native) · Preview components in isolation
 - [Nuclide](https://github.com/facebookarchive/nuclide) · Archived developer tools for Atom
 
