@@ -385,6 +385,7 @@
 - **构建与分发**　[EAS Build](https://docs.expo.dev/build/introduction/) · [内部分发](https://docs.expo.dev/build/internal-distribution/) · [提交商店](https://docs.expo.dev/deploy/submit-to-app-stores/)
 - **模板差异**　[Upgrade Helper](https://github.com/react-native-community/upgrade-helper) · [rn-diff-purge](https://github.com/react-native-community/rn-diff-purge)
 - **应用更新**　[EAS Update](https://docs.expo.dev/eas-update/introduction/) · [CodePush（已归档）](https://github.com/microsoft/react-native-code-push)
+- [Foldable Screenshots for Google Play](https://norynta.com/foldable-screenshots/) · 检查并生成 Google Play 要求的 3 张折叠屏截图，可在模拟器上测试折叠
 
 <a name="一次学习随处可写"></a>
 
