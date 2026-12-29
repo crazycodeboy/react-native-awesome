@@ -385,6 +385,7 @@
 - **构建与分发**　[EAS Build](https://docs.expo.dev/build/introduction/) · [内部分发](https://docs.expo.dev/build/internal-distribution/) · [提交商店](https://docs.expo.dev/deploy/submit-to-app-stores/)
 - **模板差异**　[Upgrade Helper](https://github.com/react-native-community/upgrade-helper) · [rn-diff-purge](https://github.com/react-native-community/rn-diff-purge)
 - **应用更新**　[EAS Update](https://docs.expo.dev/eas-update/introduction/) · [CodePush（已归档）](https://github.com/microsoft/react-native-code-push)
+- [Android 16 KB Check](https://norynta.com/play-16kb-fix/) · 在浏览器中检查 APK/AAB 里不支持 16 KB 内存页的原生库，并列出对应包名和修改线索
 
 <a name="一次学习随处可写"></a>
 
