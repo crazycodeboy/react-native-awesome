@@ -376,6 +376,7 @@
 - [React Native DevTools](https://reactnative.dev/docs/react-native-devtools) · 检查组件、设置断点和分析性能
 - [Reactotron](https://github.com/infinitered/reactotron) · 在桌面查看应用状态和请求
 - [Storybook](https://github.com/storybookjs/react-native) · 单独预览各个组件的不同状态
+- [LogBrew React Native SDK](https://github.com/LogBrewCo/sdk/tree/main/js/logbrew-react-native) · MIT 开源的 React Native 与 Expo 错误追踪、原生崩溃、结构化日志和分布式追踪 SDK，支持通过 CLI 与 MCP 接入 AI 编程助手，提供慷慨的免费额度且无需绑卡（[中文文档](https://docs.logbrew.co/zh-Hans/guides/react-native)）
 - [Nuclide](https://github.com/facebookarchive/nuclide) · 已归档，早期基于 Atom 的开发工具
 
 ### 测试与发布
