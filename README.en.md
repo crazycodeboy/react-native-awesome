@@ -364,6 +364,7 @@ Check platform support in [React Native Directory](https://reactnative.directory
 - [React Native DevTools](https://reactnative.dev/docs/react-native-devtools) · Inspect components, set breakpoints and profile code
 - [Reactotron](https://github.com/infinitered/reactotron) · Inspect app state and requests on the desktop
 - [Storybook](https://github.com/storybookjs/react-native) · Preview components in isolation
+- [LogBrew React Native SDK](https://github.com/LogBrewCo/sdk/tree/main/js/logbrew-react-native) · MIT-licensed React Native and Expo SDK for error tracking, crash reporting, logs, and distributed tracing with a generous free tier, no card needed ([Docs](https://docs.logbrew.co/guides/react-native))
 - [Nuclide](https://github.com/facebookarchive/nuclide) · Archived developer tools for Atom
 
 ### Testing and delivery
