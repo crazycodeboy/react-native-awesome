@@ -412,6 +412,7 @@
 - [Expensify](https://github.com/Expensify/App) · 费用与报销应用，查看多端共享的界面代码
 - [Rocket.Chat](https://github.com/RocketChat/Rocket.Chat.ReactNative) · 开源聊天客户端
 - [Waifu Deck](https://github.com/fancydirty/waifu-deck/blob/1544c09cfbe92ed61a2aab475e732c2e5b435ea8/src/components/swipe-card.tsx#L202-L225) · 滑卡组件，观察开启减少动态效果时的回弹处理
+- [Quock](https://github.com/matteocelani/quock/blob/c068632d8b02cb98cc256f65063ab3b214e1aa24/src/modules/chat/api/jsonl.ts#L31-L70) · Ollama Cloud 的 iPhone 客户端（Expo），看流式 JSONL 回复如何跨数据块拼接多字节字符和半行 JSON，并在连接卡住时超时（本人是作者）
 
 ### 官方示例
 

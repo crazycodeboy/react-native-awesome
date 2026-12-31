@@ -396,6 +396,7 @@ Some of the earlier apps use older toolchains. Check their dependencies before r
 - [Expensify](https://github.com/Expensify/App) · Shared interfaces for expense tracking
 - [Rocket.Chat](https://github.com/RocketChat/Rocket.Chat.ReactNative) · Open-source chat client
 - [Waifu Deck](https://github.com/fancydirty/waifu-deck/blob/1544c09cfbe92ed61a2aab475e732c2e5b435ea8/src/components/swipe-card.tsx#L202-L225) · Card gestures and reduced motion
+- [Quock](https://github.com/matteocelani/quock/blob/c068632d8b02cb98cc256f65063ab3b214e1aa24/src/modules/chat/api/jsonl.ts#L31-L70) · Streaming JSONL chat replies in an Expo app: buffering split UTF-8 and partial lines across chunks, plus an idle timeout (I'm the author)
 
 ### Example projects
 
